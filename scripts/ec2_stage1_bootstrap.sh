@@ -57,8 +57,18 @@ PY=/opt/venv/bin/python
 # registry/ is repo-relative, so run from the repo root (see accelscan/registry.py)
 RV_ARGS=${REGISTRY_VERSION:+--registry-version $REGISTRY_VERSION}
 $PY -m accelscan.arxiv_scan --dry-run --yymm "$YYMM_RANGE" $RV_ARGS | tail -25
-$PY -m accelscan.arxiv_scan --yymm "$YYMM_RANGE" --max-workers "$(nproc)" $RV_ARGS \
-  2>&1 | tee "/var/log/arxiv_scan_${YYMM_RANGE}.log"
-
-echo "stage 1 complete for $YYMM_RANGE; outputs are on MSI S3 under accelscan/arxiv/"
+# Up to 3 passes: a pass exits non-zero if any tar failed, and the next pass scans
+# only tars still missing a .done marker. The failures this absorbs are transient
+# writes to MSI S3 (the 2026-11 run lost ~2% of tars to intermittent
+# CERTIFICATE_VERIFY_FAILED from s3.msi.umn.edu, not reproducible from MSI).
+for attempt in 1 2 3; do
+  if $PY -m accelscan.arxiv_scan --yymm "$YYMM_RANGE" --max-workers "$(nproc)" $RV_ARGS \
+      2>&1 | tee -a "/var/log/arxiv_scan_${YYMM_RANGE}.log"; then
+    echo "stage 1 complete for $YYMM_RANGE; outputs are on MSI S3 under accelscan/arxiv/"
+    exit 0
+  fi
+  echo "pass $attempt left failed tars; retrying those without a .done marker" >&2
+done
+echo "stage 1 INCOMPLETE for $YYMM_RANGE after 3 passes; relaunch the same range" >&2
+exit 1
 # shutdown -h now   # uncomment for fire-and-forget spot instances

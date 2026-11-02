@@ -48,28 +48,40 @@ from accelscan.paths import arxiv_metadata_key
 
 BATCH = 200_000
 META_DIR = 'output/arxiv_meta'      # gitignored; delete once the parquet is on S3
-HF_BASE = ('https://huggingface.co/datasets/librarian-bots/arxiv-metadata-snapshot'
-           '/resolve/main/data')
-N_SHARDS = 10
-SHARD = 'train-{i:05d}-of-{n:05d}.parquet'
+HF_REPO = 'librarian-bots/arxiv-metadata-snapshot'
+HF_API = f'https://huggingface.co/api/datasets/{HF_REPO}'
 
 
-def _remote_size(url: str) -> int:
-    req = urllib.request.Request(url, method='HEAD')
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return int(r.headers.get('Content-Length') or 0)
+def _get_json(url: str):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return orjson.loads(r.read())
 
 
-def fetch_shard(i: int, dest: Path, n: int = N_SHARDS) -> str:
-    """Download one shard, resuming a partial file. -> status line.
+def snapshot_files() -> tuple[str, list[tuple[str, int]]]:
+    """(revision sha, [(repo path, bytes)]) of the snapshot's current parquet shards.
+
+    Listed rather than assumed: the mirror re-shards as it grows (10 shards in
+    2026-08, 11 by 2026-10), and a hardcoded count 404s on the first refresh after.
+    """
+    sha = _get_json(HF_API)['sha']
+    tree = _get_json(f'{HF_API}/tree/{sha}/data')
+    files = sorted((f['path'], (f.get('lfs') or {}).get('size', f['size']))
+                   for f in tree if f['path'].endswith('.parquet'))
+    if not files:
+        raise RuntimeError(f'no parquet shards under data/ at {HF_REPO}@{sha}')
+    return sha, files
+
+
+def fetch_shard(path: str, want: int, sha: str, dest: Path) -> str:
+    """Download one shard at revision `sha`, resuming a partial file. -> status line.
 
     A short file is silent data loss -- parquet only fails at the footer -- so the
-    remote length is checked first and the local file is only accepted when it
-    matches exactly.
+    local file is only accepted when it matches the listed length exactly. `dest` is
+    per-revision (see `download`), so a partial file is only ever resumed against
+    the same remote bytes it started from.
     """
-    name = SHARD.format(i=i, n=n)
-    url, out = f'{HF_BASE}/{name}', dest / name
-    want = _remote_size(url)
+    name = Path(path).name
+    url, out = f'https://huggingface.co/datasets/{HF_REPO}/resolve/{sha}/{path}', dest / name
     have = out.stat().st_size if out.exists() else 0
     if have == want and want:
         return f'{name}: already complete ({want / 1e6:.0f} MB)'
@@ -85,12 +97,20 @@ def fetch_shard(i: int, dest: Path, n: int = N_SHARDS) -> str:
     return f'{name}: {"resumed" if have else "fetched"} -> {got / 1e6:.0f} MB'
 
 
-def download(dest: str = META_DIR, workers: int = N_SHARDS) -> Path:
-    """Fetch all shards in parallel. One stream measured ~450 KB/s; ten is ~10x."""
-    d = Path(dest)
+def download(dest: str = META_DIR) -> Path:
+    """Fetch the current snapshot into `dest/<revision>/`. -> that directory.
+
+    One directory per revision: the mirror is refreshed in place, so resuming a
+    previous revision's file against the new one would splice two different files
+    into a corrupt shard. One stream measured ~450 KB/s, so shards download in
+    parallel.
+    """
+    sha, files = snapshot_files()
+    d = Path(dest) / sha[:12]
     d.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        futures = {ex.submit(fetch_shard, i, d): i for i in range(N_SHARDS)}
+    print(f'{HF_REPO}@{sha[:12]}: {len(files)} shards -> {d}', file=sys.stderr)
+    with ThreadPoolExecutor(max_workers=len(files)) as ex:
+        futures = {ex.submit(fetch_shard, p, n, sha, d): p for p, n in files}
         for fut in as_completed(futures):
             print(f'  {fut.result()}', file=sys.stderr)
     return d
@@ -230,7 +250,8 @@ def report(df: pl.DataFrame) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('--input', default=META_DIR,
-                    help=f'parquet dir/glob or JSONL(.gz) (default {META_DIR})')
+                    help=f'parquet dir/glob or JSONL(.gz) (default: download the current '
+                         f'snapshot into {META_DIR}/<revision>/)')
     ap.add_argument('--limit', type=int, help='dev: first N records')
     ap.add_argument('--local-out', help='write here instead of S3')
     ap.add_argument('--upload', action='store_true', help='write to MSI S3')
@@ -239,7 +260,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if not args.no_download and args.input == META_DIR:
-        download(args.input)
+        args.input = str(download(args.input))
     df = build(args.input, args.limit)
     report(df)
 
