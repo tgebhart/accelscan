@@ -25,6 +25,7 @@ field from the arXiv metadata snapshot. arXiv produces no `citations` table.
 
   python -m accelscan.denominator                     # all three -> S3
   python -m accelscan.denominator --skip-citations    # faster
+  python -m accelscan.denominator --citations-only    # rebuild citations from S3 tables
   python -m accelscan.denominator --corpus arxiv      # no citations table
 """
 
@@ -137,7 +138,7 @@ def build_citations(so: dict, client, focal: pl.DataFrame) -> pl.DataFrame:
     ones) stay present with nulls and are flagged.
     """
     focal = focal.filter(pl.col('year').is_not_null()).select('corpusid', 'year')
-    keep = ['i_2', 'i_3', 'i_5']
+    keep = ['i_1', 'i_2', 'i_3', 'i_5']
     oc = (pl.scan_parquet(OUTCOMES_PATH)
           .select(['record_id'] + keep)
           .with_columns(corpusid=pl.col('record_id').cast(pl.Int64, strict=False))
@@ -164,6 +165,9 @@ def main() -> None:
     ap.add_argument('--model-tag', default='qwen3-14b')
     ap.add_argument('--prompt-version', default='p1')
     ap.add_argument('--skip-citations', action='store_true')
+    ap.add_argument('--citations-only', action='store_true',
+                    help='rebuild only citations.parquet, taking the focal set from '
+                         'the denominator/paper_flags tables already on S3')
     ap.add_argument('--local-out')
     ap.add_argument('--corpus', default='s2orc', choices=['s2orc', 'arxiv'])
     args = ap.parse_args()
@@ -175,12 +179,19 @@ def main() -> None:
     rv = load_registry().version
     base = analytic_base(c, rv, args.prompt_version, args.model_tag)
 
-    den = build_denominator(so, client, c)
-    flags = build_paper_flags(so, args.model_tag, args.prompt_version, c)
+    if args.citations_only:
+        den = pl.read_parquet(f's3://{BUCKET}/{base}/denominator.parquet',
+                              storage_options=so, columns=[c.key, 'year'])
+        flags = pl.read_parquet(f's3://{BUCKET}/{base}/paper_flags.parquet',
+                                storage_options=so, columns=[c.key])
+        outputs = {}
+    else:
+        den = build_denominator(so, client, c)
+        flags = build_paper_flags(so, args.model_tag, args.prompt_version, c)
+        outputs = {'denominator': den, 'paper_flags': flags}
     print(f'denominator {den.height:,} | flagged accelerator papers {flags.height:,}',
           file=sys.stderr)
 
-    outputs = {'denominator': den, 'paper_flags': flags}
     # Citations come from a Semantic-Scholar-keyed outcomes table, and the arXiv
     # corpus deliberately carries no S2 identifiers -- so there is no arXiv
     # citation table and the arXiv notebooks drop those analyses entirely.

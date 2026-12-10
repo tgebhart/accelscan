@@ -9,7 +9,7 @@ from the code. A row whose exemplars stop behaving as documented fails the build
     python -m accelscan.scripts.matching_table            # verify + write table
     python -m accelscan.scripts.matching_table --stdout
 
-Output: docs/tables/matching_conventions.tex, \\input by docs/methods.tex.
+Output: paper/tables/matching_conventions.tex, \\input by paper/main.tex.
 """
 
 import argparse
@@ -18,32 +18,32 @@ from pathlib import Path
 
 from accelscan.registry import load_registry
 
-OUT_PATH = Path('docs/tables/matching_conventions.tex')
+OUT_PATH = Path('paper/tables/matching_conventions.tex')
 
 # (convention, alias, passage, model id the passage must resolve to or None for
 # "no model"). A convention repeated on consecutive rows prints its label once.
 # Every passage carries GPU context, so a row that resolves to nothing does so
 # because of the convention under test rather than an unsatisfied context gate.
 ROWS = [
-    ('Word boundary, optional plural', 'V100',
+    ('Word boundary, optional plurality', 'V100',
      'eight V100s on the GPU cluster', 'nvidia-v100'),
-    ('Word boundary, optional plural', 'V100',
+    ('Word boundary, optional plurality', 'V100',
      'the CV100x sensor on the GPU node', None),
-    ('Separator optional', 'RTX 3090',
+    ('Separators optional', 'RTX 3090',
      'an RTX-3090 card', 'nvidia-geforce-rtx-3090'),
-    ('Separator optional', 'Tesla V100',
+    ('Separators optional', 'Tesla V100',
      'a TeslaV100 node', 'nvidia-v100'),
-    ('Longest span wins', 'RTX 3090 Ti',
+    ('Take longest span', 'RTX 3090 Ti',
      'an RTX 3090 Ti card', 'nvidia-geforce-rtx-3090-ti'),
-    ('Upper-case alias is case-sensitive', 'K80',
+    ('Some aliases are case-sensitive', 'K80',
      'K80 cards in a GPU node', 'nvidia-k80'),
-    ('Upper-case alias is case-sensitive', 'K80',
+    ('Some aliases are case-sensitive', 'K80',
      'k80 cards in a gpu node', None),
-    ('Vendor-led alias is not', 'NVIDIA L4',
+    ('Vendor-led aliases are case-insensitive', 'NVIDIA L4',
      'a Nvidia L4 GPU', 'nvidia-l4'),
-    ('Tier-B alias needs context', 'A100',
+    ('Tier-B aliases require context gating', 'A100',
      'we used an A100 GPU for training', 'nvidia-a100'),
-    ('Tier-B alias needs context', 'A100',
+    ('Tier-B aliases require context gating', 'A100',
      'A100 antibody staining of the section', None),
 ]
 
@@ -74,12 +74,10 @@ def latex(reg) -> str:
         r'% Every exemplar is run through the live matcher before this file is',
         r'% written, so the table cannot drift from registry.py.',
         r'\begin{table}[t]',
-        r'\centering\small',
-        r'\caption{Alias-matching conventions, each with an exemplar and the '
-        r'entry it resolves to. Every exemplar carries GPU context, so a row '
-        r'resolving to no model does so because of the convention under test and '
-        r'not an unsatisfied context gate. Generated and verified against the live '
-        r'matcher.}',
+        r'\centering\footnotesize',
+        r'\caption{Examples of hardware alias-matching conventions. Each alias and '
+        r'resolution is derived by passing the exemplar passage through the regex '
+        r'and gating process.}',
         r'\label{tab:matching-conventions}',
         r'\begin{tabular}{l l p{0.30\linewidth} l}',
         r'\hline',
@@ -89,6 +87,8 @@ def latex(reg) -> str:
     prev = None
     for name, alias, passage, want in ROWS:
         shown = '' if name == prev else name
+        if prev is not None and name != prev:
+            lines.append(r'\hline')            # rule between conventions
         prev = name
         target = reg.models[want].display if want else r'\emph{no model}'
         lines.append(f'{shown} & \\texttt{{{alias}}} & {passage} & {target} \\\\')

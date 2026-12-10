@@ -28,7 +28,7 @@ bucket and never need a global frame. Peak memory is one bucket.
 implemented here -- use `outcomes.py` for it, on a focal-scoped subset.
 
     python -m accelscan.semanticscholar.fast_outcomes
-    python -m accelscan.semanticscholar.fast_outcomes --time_horizons 2 3 5 10 --cd_types i bcites
+    python -m accelscan.semanticscholar.fast_outcomes --time_horizons 1 2 3 5 10 --cd_types i bcites
 """
 
 import argparse
@@ -49,7 +49,7 @@ from accelscan.semanticscholar.outcomes import (CITATION_LOC, CITED_VAR,
 # beat many small ones: pass 1 writes one file per (input part, bucket), so 64
 # buckets would mean 25,792 files on a shared filesystem.
 N_BUCKETS = 16
-HORIZONS = (2, 3, 5)
+HORIZONS = (1, 2, 3, 5)
 
 
 def _filtered(path: str, end_year: int) -> pl.DataFrame:

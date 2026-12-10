@@ -36,8 +36,9 @@ import re
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.ticker import (LogLocator, MaxNLocator, NullFormatter,
-                              NullLocator, PercentFormatter)
+from matplotlib.ticker import (Formatter, LogLocator, MaxNLocator, NullFormatter,
+                              NullLocator, PercentFormatter, FuncFormatter)
+from matplotlib.text import Text
 
 YEAR_LO, YEAR_HI = 1980, 2040
 # An axis whose label opens with one of these carries a percentage/share, so the
@@ -113,6 +114,51 @@ def clean_log_axes(fig) -> None:
             ax.grid(False, which='minor', axis=name)
 
 
+# Display names for labels that are too long for legends and tick labels. Applied to
+# every exported figure, so a field reads the same in every chart.
+DISPLAY_NAMES = {'Environmental Science': 'Env. Science'}
+
+
+class _ShortFormatter(Formatter):
+    """Wraps a tick formatter and shortens its output. Tick locations and the axis
+    are forwarded, because ScalarFormatter and friends pick their decimal places from
+    them; a bare FuncFormatter wrapper hides them, giving blank or rounded labels."""
+    def __init__(self, inner, short):
+        self.inner, self.short = inner, short
+
+    def set_axis(self, axis):
+        super().set_axis(axis)
+        self.inner.set_axis(axis)
+
+    def set_locs(self, locs):
+        super().set_locs(locs)
+        self.inner.set_locs(locs)
+
+    def __call__(self, v, pos=None):
+        return self.short(self.inner(v, pos))
+
+    def get_offset(self):
+        return self.inner.get_offset()
+
+
+def display_labels(fig) -> None:
+    """Shorten long names (DISPLAY_NAMES) in every text and fixed tick label of `fig`."""
+    def short(t: str) -> str:
+        for old, new in DISPLAY_NAMES.items():
+            t = t.replace(old, new)
+        return t
+    for txt in fig.findobj(Text):
+        if any(k in txt.get_text() for k in DISPLAY_NAMES):
+            txt.set_text(short(txt.get_text()))
+    # tick labels are re-drawn from the formatter at draw time, not from the Text
+    # objects, so the formatter itself is wrapped (once)
+    for ax in _all_axes(fig):
+        for axis in (ax.xaxis, ax.yaxis):
+            fmt = axis.get_major_formatter()
+            if not isinstance(fmt, _ShortFormatter):
+                axis.set_major_formatter(_ShortFormatter(fmt, short))
+
+
 def percent_tick_labels(fig) -> None:
     """Put a % on the ticks of every axis whose label declares a percentage.
 
@@ -127,6 +173,10 @@ def percent_tick_labels(fig) -> None:
             if not PCT_LABEL.match(label):
                 continue
             xmax = 100 if label.lower().lstrip().startswith('percentage') else 1
+            if axis.get_scale() == 'log':
+                # a log axis spans decades, so one decimal count cannot fit every tick
+                axis.set_major_formatter(FuncFormatter(lambda v, _: f'{100 * v / xmax:g}%'))
+                continue
             # Decimals from the visible span, not matplotlib's default guess, which
             # gives "0.0%" on one axis and "0%" on another in the same notebook.
             # Prevalence axes span a couple of percent and do need a decimal.
@@ -224,6 +274,7 @@ def setup_figures(notebook: str | None = None) -> None:
             integerize_year_ticks(fig)
             clean_log_axes(fig)
             percent_tick_labels(fig)
+            display_labels(fig)
             save_figure(fig)
         return _show(*a, **kw)
 

@@ -15,4 +15,10 @@ set -a; source .env; set +a
 source activate accelscan
 
 # Writes the joined table denominator.py reads, so aggregate.py is not needed.
-python -m accelscan.semanticscholar.fast_outcomes --cd_types i --time_horizons 2 3 5
+# --reuse-buckets skips pass 1 (edge bucketing, horizon-independent) and reuses
+# <save_loc>/_buckets from the 2026-08-07 run; drop it to rebuild from the edge list.
+python -m accelscan.semanticscholar.fast_outcomes --cd_types i --time_horizons 1 2 3 5 --reuse-buckets
+
+# Refresh analytic/.../citations.parquet from the new outcomes table without
+# rebuilding denominator/paper_flags (the focal set is read back from S3).
+python -m accelscan.denominator --corpus s2orc --citations-only

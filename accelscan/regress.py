@@ -243,3 +243,51 @@ def delta_citations(beta, baseline: float):
         b = beta if isinstance(beta, expr) else pl.lit(beta)
         return (1 + baseline) * (b.exp() - 1)
     return (1 + baseline) * np.expm1(np.asarray(beta, dtype=float))
+
+
+def _stars(p: float) -> str:
+    return '^{***}' if p < 0.01 else '^{**}' if p < 0.05 else '^{*}' if p < 0.1 else ''
+
+
+def latex_coef_table(columns: dict, terms: dict, *, caption: str, label: str,
+                     fe_rows: list[str] = (), note: str = '', digits: int = 3,
+                     size: str = 'small') -> str:
+    """Side-by-side regression table: one column per model, SEs under coefficients.
+
+    `columns` is `{header: model}`; `terms` is `{term: row label}`, in display
+    order -- a term a model does not carry leaves its cell blank. `fe_rows`
+    adds a checkmarked row per absorbed effect (every column is assumed to carry
+    them). Plain `tabular` + `\\hline`, like the repo's other generated tables.
+    `size` is the LaTeX font-size command applied to the whole table.
+    """
+    tidied = {h: tidy(m, pct=False) for h, m in columns.items()}
+    k = len(columns)
+    lines = [r'\begin{table}[t]', rf'\centering\{size}', rf'\caption{{{caption}}}',
+             rf'\label{{{label}}}', rf'\begin{{tabular}}{{l {"c " * k}}}'.replace(' }', '}'),
+             r'\hline',
+             ' & ' + ' & '.join(f'({i})' for i in range(1, k + 1)) + r' \\',
+             ' & ' + ' & '.join(columns) + r' \\', r'\hline']
+    for term, row_label in terms.items():
+        coef, se = [], []
+        for t in tidied.values():
+            r = t.filter(pl.col('term') == term)
+            if r.height:
+                coef.append(f'${r["beta"][0]:.{digits}f}{_stars(r["p"][0])}$')
+                se.append(f'({r["se"][0]:.{digits}f})')
+            else:
+                coef.append('')
+                se.append('')
+        lines.append(f'{row_label} & ' + ' & '.join(coef) + r' \\')
+        lines.append(' & ' + ' & '.join(se) + r' \\')
+    lines.append(r'\hline')
+    for fe in fe_rows:
+        lines.append(f'{fe} & ' + ' & '.join([r'\checkmark'] * k) + r' \\')
+    first = list(tidied.values())
+    lines.append('Observations & ' + ' & '.join(f'{t["n"][0]:,}' for t in first) + r' \\')
+    lines.append(r'Within $R^2$ & ' + ' & '.join(f'{t["r2_within"][0]:.3f}' for t in first)
+                 + r' \\')
+    lines += [r'\hline', r'\end{tabular}']
+    if note:
+        lines += ['', r'\vspace{0.5em}', rf'\parbox{{\linewidth}}{{\footnotesize {note}}}']
+    lines += [r'\end{table}', '']
+    return '\n'.join(lines)

@@ -254,3 +254,19 @@ def test_delta_citations_accepts_polars_expressions():
     assert got['fixed'].to_list() == pytest.approx([0.0, 14 * (np.exp(0.113) - 1)])
     assert got['per_row'][0] == 0.0
     assert got['per_row'][1] == pytest.approx(101 * (np.exp(0.113) - 1))
+
+
+# --- LaTeX coefficient table --------------------------------------------------
+def test_latex_coef_table_aligns_terms_and_blanks_missing_cells():
+    d = _panel().with_columns(z=pl.col('x') ** 2)
+    m1 = _feols(d, 'y ~ x | field + year_f')
+    m2 = _feols(d, 'y ~ x + z | field + year_f')
+    tex = rg.latex_coef_table({'A': m1, 'B': m2}, {'x': 'x', 'z': 'z'},
+                              caption='cap', label='tab:t', fe_rows=['Field FE'])
+    rows = tex.split('\n')
+    z_row = next(r for r in rows if r.startswith('z & '))
+    assert z_row.split(' & ')[1] == ''                     # m1 has no z
+    assert '^{***}' in next(r for r in rows if r.startswith('x & '))
+    assert r'\begin{tabular}{l c c}' in tex
+    assert 'Field FE & \\checkmark & \\checkmark' in tex
+    assert f'Observations & {d.height:,} & {d.height:,}' in tex

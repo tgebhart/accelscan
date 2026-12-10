@@ -131,3 +131,52 @@ def test_capacity_is_monotone_in_device_count(mentions):
     j = base.join(more, on='corpusid', how='inner', suffix='_more')
     grew = j.filter(pl.col('reported_fp32_gflops').is_not_null())
     assert (grew['reported_fp32_gflops_more'] >= grew['reported_fp32_gflops']).all()
+
+
+def test_partial_spec_nulls_the_axis(mentions):
+    """A paper with one spec'd and one unspec'd model must not publish the
+    partial sum as its capacity."""
+    m = pl.concat([mentions, pl.DataFrame({
+        'corpusid': [6, 6], 'canonical_model': ['nvidia-v100', 'no-spec-model'],
+        'device_count': [2, 2], 'device_count_basis': ['explicit', 'explicit'],
+        'memory_gb': [None, None], 'year': [2019, 2019]}, schema=mentions.schema)])
+    row = cp.paper_capacity(cp.winsorize_counts(m), SPECS).filter(pl.col('corpusid') == 6)
+    assert row['spec_missing_fp32'].item() is True
+    assert row['reported_fp32_gflops'].item() is None
+    assert row['total_devices'].item() == 4.0
+
+
+def test_restrict_to_models():
+    """Generic/architecture entries and not-an-accelerator mentions are dropped;
+    `explicit` keeps a paper only when every model has an explicit count."""
+    m = pl.DataFrame({
+        'corpusid': [1, 1, 2, 3, 3, 4],
+        'canonical_model': ['nvidia-v100', 'generic-gpu', 'nvidia-v100', 'nvidia-v100',
+                            'nvidia-a100', 'nvidia-v100'],
+        'canonical_kind': ['model', 'generic', 'model', 'model', 'model', 'model'],
+        'accelerator_subtype': ['datacenter-gpu', 'generic-gpu', 'not-an-accelerator',
+                                'datacenter-gpu', 'datacenter-gpu', None],
+        'device_count_basis': ['explicit', 'explicit', 'explicit', 'explicit', None,
+                               'explicit']})
+    f = cp.restrict_to_models(m, 'corpusid')
+    assert f['corpusid'].to_list() == [1, 3, 3, 4]
+    e = cp.restrict_to_models(m, 'corpusid', policy='explicit')
+    assert sorted(set(e['corpusid'].to_list())) == [1, 4], 'paper 3 has an A100 without a count'
+
+
+def test_paper_models_rows_sum_to_paper_capacity(mentions):
+    """The per-(paper, model) rows published in the author panel are exactly the
+    rows `paper_capacity` sums: one row per model, and n_dev x spec adds up."""
+    w = cp.winsorize_counts(mentions)
+    pm = cp.paper_models(w, SPECS)
+    assert pm.select('corpusid', 'canonical_model').is_duplicated().sum() == 0
+    cap = cp.paper_capacity(w, SPECS)
+    s = (pm.group_by('corpusid')
+         .agg(fp32=(pl.col('n_dev') * pl.col('fp32_gflops')).sum(),
+              vram=(pl.col('n_dev') * pl.col('vram_eff')).sum(),
+              devices=pl.col('n_dev').sum())
+         .join(cap, on='corpusid'))
+    ok = s.filter(~pl.col('spec_missing_fp32'))
+    assert (ok['fp32'] == ok['reported_fp32_gflops']).all()
+    assert (ok['vram'] == ok['reported_vram_gb']).all()
+    assert (s['devices'] == s['total_devices']).all()

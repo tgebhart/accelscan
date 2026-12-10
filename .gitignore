@@ -5,6 +5,7 @@ __pycache__/
 .env
 data/
 output/
+paper/
 slurm/slurm-*.out
 site_data/
 site/public/data

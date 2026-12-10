@@ -42,6 +42,10 @@ YEAR_MIN, YEAR_MAX = 2010, 2025   # matches trends.ipynb/capacity.ipynb's S2ORC 
 MIN_PAPERS_USE = 100         # field-year support floor, matches trends.ipynb `fd`
 MIN_PAPERS_CAPACITY = 10     # matches capacity.ipynb `by_field()`
 OTHER = 'Other fields'
+ALL = 'All papers'   # every paper with a field, pooled into one series
+# non-overlapping sub-periods for the growth-over-time table (does a field's
+# adoption growth slow, or is it still accelerating?)
+PERIODS = [(2010, 2013), (2014, 2017), (2018, 2021), (2022, 2025)]
 # TDP is computed alongside FP32/VRAM (same growth_summary/growth_table
 # machinery) but reported in a separate appendix table, not the main one --
 # it is a nameplate power rating, not measured energy, and the least
@@ -53,7 +57,7 @@ CAP_AXES = [('reported_fp32_gflops', 'spec_missing_fp32', 'FP32'),
            ('reported_tdp_w', 'spec_missing_tdp', 'TDP')]
 MAIN_AXES = ['FP32', 'VRAM']
 APPENDIX_AXES = ['TDP']
-OUT_DIR = Path('docs/tables')
+OUT_DIR = Path('paper/tables')
 
 
 def growth_summary(year, value) -> dict | None:
@@ -109,6 +113,29 @@ def usage_growth_by_field(papers: pl.DataFrame, top_fields: list[str]) -> dict:
     for f in top_fields + [OTHER]:
         s = fd.filter(pl.col('seg') == f)
         out[f] = growth_summary(s['year'], s['used']) if s.height > 2 else None
+    return out
+
+
+def usage_growth_by_period(papers: pl.DataFrame, top_fields: list[str],
+                           periods=PERIODS) -> dict:
+    """{field: {(y0, y1): growth_summary or None}, plus 'share_<y>' levels} --
+    the OLS log-linear growth of reported-use share within each sub-period, on the
+    same field-year series (and support floor) as `usage_growth_by_field`. A
+    period needs at least 3 supported years."""
+    fd = (papers.filter(pl.col('field').is_not_null())
+          .with_columns(seg=pl.when(pl.col('field').is_in(top_fields))
+                              .then(pl.col('field')).otherwise(pl.lit(OTHER)))
+          .group_by('seg', 'year').agg(n=pl.len(), used=pl.col('accel_used').mean())
+          .filter(pl.col('n') >= MIN_PAPERS_USE).sort('year'))
+    out = {}
+    for f in top_fields + [OTHER]:
+        s = fd.filter(pl.col('seg') == f)
+        r = {'share_end': (s.filter(pl.col('year') == periods[-1][1])['used'].to_list()
+                           or [None])[0]}
+        for a, b in periods:
+            w = s.filter(pl.col('year').is_between(a, b) & (pl.col('used') > 0))
+            r[(a, b)] = growth_summary(w['year'], w['used']) if w.height >= 3 else None
+        out[f] = r
     return out
 
 
@@ -174,16 +201,28 @@ def collect(corpus_name: str, prompt_version: str, model_tag: str,
         cap = cap.join(fields, on=key, how='left')
     cap = cap.filter(pl.col('year').is_between(YEAR_MIN, YEAR_MAX))
 
-    return {
+    st = {
         'corpus': corpus_name, 'top_fields': top_fields,
         'usage': usage_growth_by_field(papers, top_fields),
+        'periods': usage_growth_by_period(papers, top_fields),
         'capacity': capacity_growth_by_field(cap, top_fields),
     }
+    # overall row: the same estimators on all papers with a field, as one segment
+    pool = lambda df: df.with_columns(
+        field=pl.when(pl.col('field').is_not_null()).then(pl.lit(ALL)))
+    st['usage'][ALL] = usage_growth_by_field(pool(papers), [ALL])[ALL]
+    st['periods'][ALL] = usage_growth_by_period(pool(papers), [ALL])[ALL]
+    cap_all = capacity_growth_by_field(pool(cap), [ALL])
+    for label in st['capacity']:
+        st['capacity'][label][ALL] = cap_all[label][ALL]
+    return st
 
 
-# arXiv's field names are archive-level group names (too long for a table column);
-# shortened the same way notebooks/arxiv/*.ipynb shorten them for legends/axes.
+# Field names too long for a table column or legend: arXiv's archive-level group
+# names (shortened as in notebooks/arxiv/*.ipynb) and S2ORC's Environmental Science
+# (as in plotting.DISPLAY_NAMES).
 FIELD_LABELS = {'Electrical Engineering and Systems Science': 'EE and Systems',
+               'Environmental Science': 'Env. Science',
                'Quantitative Biology': 'Quant. Biology',
                'Quantitative Finance': 'Quant. Finance'}
 
@@ -219,17 +258,17 @@ def _table(st: dict, axis_labels: list[str], *, file_suffix: str, kind: str) -> 
 
     if kind == 'main':
         caption = (
-            rf'{corpus_label}: OLS log-linear CAGR (\%/yr, 95\% CI), '
-            rf'{YEAR_MIN}--{YEAR_MAX}, of reported accelerator use and median '
-            r'reported per-paper capacity, by field. Fields outside the top '
-            rf'{TOP_FIELDS} (by any-mention papers) are pooled into '
-            r'\emph{Other fields}. Reported power (TDP) is analyzed separately '
-            rf'in Table~\ref{{tab:growth-{corpus_id}-tdp}} (Appendix) -- see '
-            r'there for why it is not reported here.')
+            rf'\textbf{{{corpus_label}}}: {YEAR_MIN}-{YEAR_MAX} CAGR, in \%/yr '
+            r'(95\% CI), of reported accelerator use and median reported '
+            r'per-paper capacity, by field')
+        if other_row is not None:
+            caption += (rf'. Fields outside the top {TOP_FIELDS} (by any-mention '
+                        r'papers) are pooled into Other fields')
+        caption += (r'. All papers pools every field into a single series.')
     else:
         caption = (
-            rf'{corpus_label}: OLS log-linear CAGR (\%/yr, 95\% CI), '
-            rf'{YEAR_MIN}--{YEAR_MAX}, of reported power (TDP), by field, in '
+            rf'\textbf{{{corpus_label}}}: {YEAR_MIN}-{YEAR_MAX} CAGR, in \%/yr '
+            r'(95\% CI), of reported power (TDP), by field, in '
             rf'the same field order as Table~\ref{{tab:growth-{corpus_id}}}. '
             r'TDP is a nameplate power-draw rating, not measured energy '
             r'consumption, and the least spec-complete of the reported-capacity '
@@ -255,6 +294,8 @@ def _table(st: dict, axis_labels: list[str], *, file_suffix: str, kind: str) -> 
     if other_row is not None:
         lines.append(r'\hline')
         lines.append('Other fields & ' + ' & '.join(other_row) + r' \\')
+    lines.append(r'\hline')
+    lines.append(f'{ALL} & ' + ' & '.join(row_cells(ALL)) + r' \\')
     lines += [
         r'\hline',
         r'\end{tabular}',
@@ -276,6 +317,45 @@ def latex_appendix_tdp(st: dict) -> str:
     Appendix: Reported power (TDP) sections. Same field order as the main
     table (Reported-use CAGR descending), so rows line up across tables."""
     return _table(st, APPENDIX_AXES, file_suffix='_tdp', kind='tdp')
+
+
+def latex_periods(st: dict) -> str:
+    """Reported-use growth by sub-period, same field order as the main table."""
+    corpus_label = {'s2orc': 'S2ORC', 'arxiv': 'arXiv'}[st['corpus']]
+    corpus_id = st['corpus']
+    pc = lambda g: '--' if g is None else f'{100 * g["ols_cagr"] + 0.0:.1f}'.replace('-0.0', '0.0')
+
+    def row(f):
+        r = st['periods'].get(f)
+        if r is None or all(r[p] is None for p in PERIODS):
+            return None
+        sh = r['share_end']
+        return [pc(r[p]) for p in PERIODS] + ['--' if sh is None else f'{100 * sh:.1f}']
+
+    head = ' & '.join(['Field'] + [f'{a}--{b}' for a, b in PERIODS] + [f'Share {YEAR_MAX} (\\%)'])
+    lines = [
+        r'% GENERATED by accelscan/scripts/growth_stats.py -- do not hand-edit.',
+        rf'% \input{{tables/growth_{corpus_id}_periods}}',
+        r'\begin{table}[t]', r'\centering\small',
+        rf'\caption{{\textbf{{{corpus_label}}}: growth of reported accelerator use by period, '
+        r'in \%/yr: the log-linear growth rate of the share of papers in a field reporting '
+        r'use, fitted within each period, in the same field order as '
+        rf'Table~\ref{{tab:growth-{corpus_id}}}. The last column is the share in {YEAR_MAX}. '
+        rf'Field-years with fewer than ${MIN_PAPERS_USE}$ papers are excluded, and a period '
+        r'needs at least three remaining years. All papers pools every field.}',
+        rf'\label{{tab:growth-{corpus_id}-periods}}',
+        r'\begin{tabular}{l ' + 'r ' * (len(PERIODS) + 1) + '}',
+        r'\hline', head + r' \\', r'\hline']
+    for f in _sorted_fields(st):
+        cells = row(f)
+        if cells is not None:
+            lines.append(f'{FIELD_LABELS.get(f, f)} & ' + ' & '.join(cells) + r' \\')
+    other = row(OTHER)
+    if other is not None:
+        lines += [r'\hline', 'Other fields & ' + ' & '.join(other) + r' \\']
+    lines += [r'\hline', f'{ALL} & ' + ' & '.join(row(ALL)) + r' \\']
+    lines += [r'\hline', r'\end{tabular}', r'\end{table}', '']
+    return '\n'.join(lines)
 
 
 def summary(st: dict) -> str:
@@ -302,9 +382,11 @@ def main() -> None:
         print(summary(st), file=sys.stderr)
         table = latex(st)
         tdp_table = latex_appendix_tdp(st)
+        periods_table = latex_periods(st)
         if args.stdout:
             print(table)
             print(tdp_table)
+            print(periods_table)
             continue
         out = OUT_DIR / f'growth_{name}.tex'
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -313,6 +395,9 @@ def main() -> None:
         out_tdp = OUT_DIR / f'growth_{name}_tdp.tex'
         out_tdp.write_text(tdp_table)
         print(f'wrote {out_tdp}', file=sys.stderr)
+        out_p = OUT_DIR / f'growth_{name}_periods.tex'
+        out_p.write_text(periods_table)
+        print(f'wrote {out_p}', file=sys.stderr)
 
 
 if __name__ == '__main__':

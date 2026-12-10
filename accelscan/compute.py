@@ -8,15 +8,25 @@ sums device_count x spec:
     M_i     = sum_g  c_ig * vram(g)
     W_i     = sum_g  c_ig * tdp(g)
 
-**Interpretation (must accompany every figure): reported NAMEPLATE PEAK
-capacity, not utilized FLOPs.** It measures the compute a paper had access to
-and chose to report — an upper bound on work performed.
+**Interpretation (must accompany every figure): an index of reported NAMEPLATE
+PEAK capacity, not utilized FLOPs.** FLOPS is a rate, so it bounds no amount of
+work; summed models need not have been used at the same time, and summed VRAM
+need not be one memory pool.
+
+Population: used-in-this-work mentions resolved to a specific registry MODEL
+(architecture and generic entries carry no spec, so their counts would inflate
+`total_devices` without adding capacity), excluding mentions the extractor
+labels `not-an-accelerator` -- the same population as paper_flags'
+`model_specific_used`. `total_devices` is then the sum over exactly the models
+that make up capacity, so capacity = total_devices x per-device average holds.
 
 Device-count handling: `device_count` is winsorized (extraction junk reaches
 13e6) at a per-year p99.9 cap and a hard cap; nulls become 1 under the primary
 `floor1` policy (a floor), or drop the mention under `explicit` (robustness).
-Papers whose used models all lack a spec on an axis get null for that axis plus
-a `spec_missing_*` flag — never zero-filled.
+A paper with ANY used model lacking a spec on an axis gets null for that axis
+plus a `spec_missing_*` flag (a partial sum would understate it) -- never
+zero-filled. Under `explicit`, a paper is kept only if every used model has an
+explicitly stated count somewhere in the paper.
 
   python -m accelscan.compute                     # -> S3 paper-capacity table
   python -m accelscan.compute --local-out output/compute_smoke --limit 50000
@@ -90,10 +100,11 @@ def winsorize_counts(mentions: pl.DataFrame, year_col: str = 'year',
     return out.drop('cap')
 
 
-def paper_capacity(mentions: pl.DataFrame, specs: pl.DataFrame,
-                   key: str = 'corpusid') -> pl.DataFrame:
+def paper_models(mentions: pl.DataFrame, specs: pl.DataFrame,
+                 key: str = 'corpusid') -> pl.DataFrame:
     """Mention-level (already canonicalized, usage-filtered, winsorized)
-    -> one row per paper with capacity sums and spec-coverage flags."""
+    -> one row per (paper, model) with its device count and per-device specs:
+    the rows `paper_capacity` sums."""
     d = mentions.join(specs, on='canonical_model', how='left')
     # dedup: one row per (paper, model) using the max reported device count,
     # so a model repeated across passages is not double-counted
@@ -105,20 +116,29 @@ def paper_capacity(mentions: pl.DataFrame, specs: pl.DataFrame,
                  'tdp_w', 'release_year', 'manufacturer', 'segment', 'display']]))
 
     # stated per-device memory resolves variants (A100 40 vs 80 GB) when present
-    d = d.with_columns(vram_eff=pl.coalesce('stated_memory_gb', 'vram_gb'))
+    return d.with_columns(vram_eff=pl.coalesce('stated_memory_gb', 'vram_gb'))
 
+
+def paper_capacity(mentions: pl.DataFrame, specs: pl.DataFrame,
+                   key: str = 'corpusid') -> pl.DataFrame:
+    """Mention-level (already canonicalized, usage-filtered, winsorized)
+    -> one row per paper with capacity sums and spec-coverage flags."""
+    d = paper_models(mentions, specs, key)
+
+    # an axis is missing if ANY used model lacks its spec: a partial sum would
+    # understate capacity and break capacity = total_devices x per-device mean
     exprs = []
     for axis, col in AXES.items():
         exprs += [
             (pl.col('n_dev') * pl.col(col)).sum().alias(f'reported_{axis}_gflops'),
-            pl.col(col).is_null().all().alias(f'spec_missing_{axis}'),
+            pl.col(col).is_null().any().alias(f'spec_missing_{axis}'),
         ]
     agg = d.group_by(key).agg(
         *exprs,
         reported_vram_gb=(pl.col('n_dev') * pl.col('vram_eff')).sum(),
         reported_tdp_w=(pl.col('n_dev') * pl.col('tdp_w')).sum(),
-        spec_missing_vram=pl.col('vram_eff').is_null().all(),
-        spec_missing_tdp=pl.col('tdp_w').is_null().all(),
+        spec_missing_vram=pl.col('vram_eff').is_null().any(),
+        spec_missing_tdp=pl.col('tdp_w').is_null().any(),
         max_devices=pl.col('n_dev').max(),
         total_devices=pl.col('n_dev').sum(),
         n_models=pl.col('canonical_model').n_unique(),
@@ -144,10 +164,27 @@ def paper_capacity(mentions: pl.DataFrame, specs: pl.DataFrame,
         .otherwise(pl.col('reported_tdp_w')).alias('reported_tdp_w'))
 
 
-def build(model_tag: str, prompt_version: str, count_policy: str,
-          limit: int | None = None,
-          mentions_version: str | None = None,
-          corpus: Corpus = S2ORC) -> pl.DataFrame:
+def restrict_to_models(m: pl.DataFrame, key: str, policy: str = 'floor1') -> pl.DataFrame:
+    """Canonicalized used mentions -> the capacity population (see module doc):
+    specific registry models only, `not-an-accelerator` dropped, and under
+    `explicit` only papers whose every model has an explicit count."""
+    m = m.filter((pl.col('canonical_kind') == 'model')
+                 & (pl.col('accelerator_subtype').fill_null('') != 'not-an-accelerator'))
+    if policy == 'explicit':
+        ok = (m.group_by(key, 'canonical_model')
+              .agg(e=(pl.col('device_count_basis') == 'explicit').any())
+              .group_by(key).agg(pl.col('e').all()).filter('e'))
+        m = m.join(ok.select(key), on=key, how='semi')
+    return m
+
+
+def load_used_mentions(model_tag: str, prompt_version: str, count_policy: str,
+                       limit: int | None = None,
+                       mentions_version: str | None = None,
+                       corpus: Corpus = S2ORC) -> tuple[pl.DataFrame, pl.DataFrame, str]:
+    """The capacity population at mention level: used-in-this-work mentions,
+    canonicalized, restricted to registry models, with publication year and
+    winsorized `n_dev`. Returns (mentions, paper years, mentions glob)."""
     from accelscan.meta import paper_years
     from accelscan.s3 import make_s3_client, mentions_glob, storage_options
     reg = load_registry()
@@ -160,18 +197,25 @@ def build(model_tag: str, prompt_version: str, count_policy: str,
     m = (pl.scan_parquet(glob, storage_options=so)
          .filter((pl.col('status') == 'ok') & (pl.col('usage_context') == USED))
          .select(corpus.key, 'model_normalized', 'device_count',
-                 'device_count_basis', 'memory_gb')
+                 'device_count_basis', 'memory_gb', 'accelerator_subtype')
          .collect())
     if limit:
         m = m.head(limit)
-    m = canonicalize_column(m, reg)
-    m = m.filter(pl.col('canonical_model').is_not_null())
+    m = restrict_to_models(canonicalize_column(m, reg), corpus.key, count_policy)
 
     years = paper_years(corpus, m.select(corpus.key).unique(), so, make_s3_client())
     m = m.join(years, on=corpus.key, how='left')
     m = winsorize_counts(m, policy=count_policy)
-    m = m.filter(pl.col('n_dev').is_not_null())
+    return m.filter(pl.col('n_dev').is_not_null()), years, glob
 
+
+def build(model_tag: str, prompt_version: str, count_policy: str,
+          limit: int | None = None,
+          mentions_version: str | None = None,
+          corpus: Corpus = S2ORC) -> pl.DataFrame:
+    reg = load_registry()
+    m, years, glob = load_used_mentions(model_tag, prompt_version, count_policy,
+                                        limit, mentions_version, corpus)
     cap = paper_capacity(m, spec_frame(reg), key=corpus.key)
     ext_v = glob.split('/mentions/')[1].split('/')[0]
     return cap.join(years, on=corpus.key, how='left').with_columns(
