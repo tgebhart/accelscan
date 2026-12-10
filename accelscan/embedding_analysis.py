@@ -13,6 +13,8 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
+from accelscan.config import PREMIUM_PATH
+
 CACHE = Path('output/embeddings')
 
 # Core AI/ML venues, matched against lowercased venue strings (journal name, else conference
@@ -180,8 +182,7 @@ def label_topics(labels: np.ndarray, docs: list[str], n_words: int = 10,
     return pl.DataFrame(rows).sort('topic')
 
 
-def table4_sample(outcome: str = 'i_3', year_min: int = 2010,
-                  premium: str = 'output/analysis/citations_premium/premium.parquet') -> pl.DataFrame:
+def table4_sample(outcome: str = 'i_3', year_min: int = 2010, premium: str = PREMIUM_PATH) -> pl.DataFrame:
     """The Table 4 capacity sample (citations.ipynb filters) with its regressors, from the
     premium cache + the floor1 capacity table: papers with both FP32 and memory specs, positive
     capacity and devices, a field, and a closed citation window."""
@@ -193,7 +194,8 @@ def table4_sample(outcome: str = 'i_3', year_min: int = 2010,
                                               'qwen3-14b', 'floor1')), storage_options=storage_options(),
                           columns=['corpusid', 'reported_fp32_gflops', 'reported_vram_gb',
                                    'total_devices', 'spec_missing_fp32', 'spec_missing_vram'])
-    d = (pl.read_parquet(premium).join(cap, on='corpusid', how='inner')
+    d = (pl.read_parquet(premium, storage_options=storage_options())
+         .join(cap, on='corpusid', how='inner')
          .filter(pl.col('year').is_between(year_min, 2025 - k) & pl.col(outcome).is_not_null()
                  & pl.col('field').is_not_null() & ~pl.col('spec_missing_fp32')
                  & ~pl.col('spec_missing_vram') & (pl.col('reported_fp32_gflops') > 0)

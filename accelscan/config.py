@@ -30,10 +30,18 @@ AUTHORS_PREFIX = f'{S2_PROCESSED_PREFIX}/authors/parts/'
 # list: for papers published 2010-2014, whose citation counts cannot since have
 # grown, it held 53% of the citations the complete graph shows, and 43% of a sampled
 # 288 were absent from it entirely.
+# fast_outcomes writes it to local disk next to the edge list
+# ({S2_DATA_DIR}/{S2_RELEASE_ID}/processed/citation_outcomes/); readers use the copy
+# uploaded to S3, so a rebuild must be uploaded here. ACCELSCAN_OUTCOMES_PATH can
+# point at a local copy instead (polars ignores storage_options for local paths).
 OUTCOMES_PATH = os.environ.get(
     'ACCELSCAN_OUTCOMES_PATH',
-    f'{S2_DATA_DIR}/{S2_RELEASE_ID}/processed/citation_outcomes'
+    f's3://{BUCKET}/{OUT_PREFIX}/shared/citation_outcomes/{S2_RELEASE_ID}'
     '/semanticscholar_outcomes.parquet.gz')
+# One row per S2ORC full-text paper (users and non-users): outcomes, field, venue,
+# use flags, controls. Built by scripts/premium_build_cache.py; read by the
+# citation-premium, citation, and embedding notebooks.
+PREMIUM_PATH = f's3://{BUCKET}/{OUT_PREFIX}/shared/cache/premium.parquet'
 
 
 # Paragraphs matched per paper caps (stage 1). Papers whose only hits are

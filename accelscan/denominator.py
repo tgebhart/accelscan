@@ -139,7 +139,7 @@ def build_citations(so: dict, client, focal: pl.DataFrame) -> pl.DataFrame:
     """
     focal = focal.filter(pl.col('year').is_not_null()).select('corpusid', 'year')
     keep = ['i_1', 'i_2', 'i_3', 'i_5']
-    oc = (pl.scan_parquet(OUTCOMES_PATH)
+    oc = (pl.scan_parquet(OUTCOMES_PATH, storage_options=so)
           .select(['record_id'] + keep)
           .with_columns(corpusid=pl.col('record_id').cast(pl.Int64, strict=False))
           .drop('record_id')

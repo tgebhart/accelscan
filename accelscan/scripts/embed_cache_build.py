@@ -4,7 +4,7 @@ Source: the lab-wide embedding set on S3
 (`data/semanticscholar/2026-02-10/processed/embeddings/specter2_base/`, 37.9M papers,
 `corpusid, emb[768]`; same encoder as accelscan's own `embeddings/specter2-base`). Keeps the
 S2ORC full-text papers in the analysis window (ids from the premium cache built by
-`premium_build_cache.py`), so users and non-users alike have a vector.
+`premium_build_cache.py`, on S3), so users and non-users alike have a vector.
 
 Writes to OUT (default output/embeddings/):
     s2orc_specter2_base.f16.npy   float16 [n, 768], row-aligned with ids.parquet
@@ -22,11 +22,10 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
-from accelscan.config import BUCKET
+from accelscan.config import BUCKET, PREMIUM_PATH
 from accelscan.s3 import list_keys, make_s3_client, storage_options
 
 SRC_PREFIX = 'data/semanticscholar/2026-02-10/processed/embeddings/specter2_base/'
-PREMIUM = 'output/analysis/citations_premium/premium.parquet'
 YEAR_MIN, YEAR_MAX = 2010, 2025
 DIM = 768
 
@@ -39,7 +38,7 @@ def main() -> None:
     args = ap.parse_args()
     t0 = time.time()
 
-    keep = (pl.read_parquet(PREMIUM, columns=['corpusid', 'year'])
+    keep = (pl.read_parquet(PREMIUM_PATH, storage_options=storage_options(), columns=['corpusid', 'year'])
             .filter(pl.col('year').is_between(YEAR_MIN, YEAR_MAX)).select('corpusid'))
     print(f'{keep.height:,} S2ORC papers {YEAR_MIN}-{YEAR_MAX}', flush=True)
     keys = [k for k in list_keys(SRC_PREFIX, client=make_s3_client()) if k.endswith('.parquet')]

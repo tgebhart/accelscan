@@ -116,8 +116,10 @@ sbatch slurm/s2_outcomes_fast.txt
 
 - `S2_RELEASE_ID` (default `2026-07-28`) drives `PAPERS_PREFIX`/`ABSTRACTS_PREFIX`/`AUTHORS_PREFIX`,
   so a re-download cannot leave the analytic stages reading the previous release.
-  `S2_API_KEY` is optional but strongly advised; `ACCELSCAN_OUTCOMES_PATH` overrides
-  where `denominator` looks for the outcomes table.
+  `S2_API_KEY` is optional but strongly advised. Readers take the outcomes table from
+  S3 (`config.OUTCOMES_PATH`, under `accelscan/shared/citation_outcomes/<release>/`);
+  `fast_outcomes` writes it to local disk, so upload a rebuild there.
+  `ACCELSCAN_OUTCOMES_PATH` points the readers at another copy (local paths work).
 - **Forward citations are computed by `fast_outcomes.py`, not `outcomes.py`.** The
   release's edge list is 5.71e9 raw / 4.87e9 after filters, and the lab's
   dict-of-sets/year-loop cannot process that (it ran 11 h without progress). For
