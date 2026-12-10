@@ -1,8 +1,9 @@
 """Topic neighborhoods: GPU spherical k-means over all cached S2ORC embeddings (2010-2025),
 plus c-TF-IDF labels for one k.
 
-Reads the cache from `embed_cache_build.py`. For each k writes, to OUT (default
-output/embeddings/):
+Reads the local embedding cache from `embed_cache_build.py`. For each k writes, to OUT
+(default config.EMBED_RESULTS on S3, which the notebooks read; a rerun replaces it for
+all users, so smoke runs pass a local --out):
     neighborhoods_k{k}.parquet     corpusid, nbhd
     centroids_k{k}.npy             float32 [k, 768] (centered, normalized space)
     kmeans_k{k}.json               inertia per iteration, seed, ARI vs a second seed (if run)
@@ -16,17 +17,17 @@ per neighborhood (abstracts: the 2026-02-10 S2 release, the one the embeddings w
     python -m accelscan.scripts.neighborhoods_fit                                   # full: k=250,1000,4000; ARI + labels at k=1000
 """
 import argparse
+import io
 import json
 import time
-from pathlib import Path
 
 import numpy as np
 import polars as pl
 
 from accelscan import embedding_analysis as ea
-from accelscan.config import PAPERS_PREFIX
+from accelscan.config import EMBED_RESULTS, PAPERS_PREFIX
 from accelscan.meta import read_by_part
-from accelscan.s3 import make_s3_client, storage_options
+from accelscan.s3 import make_s3_client, storage_options, write_bytes, write_parquet
 
 ABSTRACTS_0210 = 'data/semanticscholar/2026-02-10/processed/abstracts/parts/'
 
@@ -66,10 +67,10 @@ def main() -> None:
     ap.add_argument('--docs-per-topic', type=int, default=150)
     ap.add_argument('--device', default='cuda:0')
     ap.add_argument('--limit', type=int, help='smoke: a random sample of N cached papers')
-    ap.add_argument('--out', default='output/embeddings')
+    ap.add_argument('--out', default=EMBED_RESULTS)
     ap.add_argument('--abs-parts', type=int, help='smoke: read only the first N abstract parts for labels')
     args = ap.parse_args()
-    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    out = args.out.rstrip('/')
 
     ids, X, mu = ea.load_cache()
     if args.limit:   # smoke: a random sample (the lowest corpus ids are almost all old papers)
@@ -86,16 +87,17 @@ def main() -> None:
             lab2 = ea.spherical_kmeans(X, k, mu=mu, iters=args.iters, seed=args.seed + 1,
                                        device=args.device, verbose=False)[0]
             meta['ari_vs_seed_plus_1'] = float(adjusted_rand_score(lab, lab2))
-        pl.DataFrame({'corpusid': ids['corpusid'], 'nbhd': lab}).write_parquet(out / f'neighborhoods_k{k}.parquet')
-        np.save(out / f'centroids_k{k}.npy', C)
-        (out / f'kmeans_k{k}.json').write_text(json.dumps(meta, indent=1))
+        write_parquet(pl.DataFrame({'corpusid': ids['corpusid'], 'nbhd': lab}), f'{out}/neighborhoods_k{k}.parquet')
+        buf = io.BytesIO(); np.save(buf, C)
+        write_bytes(f'{out}/centroids_k{k}.npy', buf.getvalue())
+        write_bytes(f'{out}/kmeans_k{k}.json', json.dumps(meta, indent=1).encode())
         sizes = np.bincount(lab, minlength=k)
         print(f'k={k}: {meta["seconds"]}s, {len(hist)} iters, sizes min/median/max '
               f'{sizes.min()}/{int(np.median(sizes))}/{sizes.max()}'
               + (f', ARI {meta["ari_vs_seed_plus_1"]:.3f}' if 'ari_vs_seed_plus_1' in meta else ''), flush=True)
         if k == args.label_k:
             topics = label(ids, X, mu, lab, C, k, args.docs_per_topic, args.seed, args.abs_parts)
-            topics.write_parquet(out / f'topics_k{k}.parquet')
+            write_parquet(topics, f'{out}/topics_k{k}.parquet')
             print(f'wrote topics_k{k}.parquet', flush=True)
 
 

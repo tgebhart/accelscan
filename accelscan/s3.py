@@ -5,6 +5,9 @@ endpoint — the boto3 default fails with MissingContentLength on multipart
 uploads.
 """
 
+import io
+from pathlib import Path
+
 import boto3
 from botocore.config import Config as BotoConfig
 
@@ -91,6 +94,23 @@ def mentions_glob(model_tag: str, prompt_version: str,
     v = mentions_version or discover_mentions_version(model_tag, prompt_version,
                                                      client, corpus)
     return s3_uri(f'{mentions_parts(corpus, v, prompt_version, model_tag)}/*.parquet')
+
+
+def write_bytes(uri: str, data: bytes, client=None) -> None:
+    """Write `data` to s3://bucket/key (one PUT, as the pipeline stages do) or to a
+    local path (parent directories created)."""
+    if uri.startswith('s3://'):
+        bucket, key = uri.removeprefix('s3://').split('/', 1)
+        (client or make_s3_client()).put_object(Bucket=bucket, Key=key, Body=data)
+    else:
+        Path(uri).parent.mkdir(parents=True, exist_ok=True)
+        Path(uri).write_bytes(data)
+
+
+def write_parquet(df, uri: str, client=None) -> None:
+    """`df.write_parquet` to an s3:// URI or a local path."""
+    buf = io.BytesIO(); df.write_parquet(buf)
+    write_bytes(uri, buf.getvalue(), client)
 
 
 def storage_options() -> dict:

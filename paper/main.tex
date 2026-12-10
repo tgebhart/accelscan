@@ -1,0 +1,1150 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+% for landscape
+\usepackage{lscape}
+\usepackage{mathpazo}
+% adjust margins
+\usepackage[margin=1.0in]{geometry} % showframe
+% for figure sizes
+\usepackage{graphicx}
+% for nicer tables
+\usepackage{natbib}
+\usepackage[labelfont=bf]{caption}
+
+\usepackage[capposition=top]{floatrow}
+\floatsetup[table]{captionskip=0pt}
+% for proper encoding of special characters
+\usepackage[T1]{fontenc}
+% for positioning images
+\usepackage{tikz}
+% for author affiliations
+\usepackage{authblk}
+\usepackage{xcolor}
+% for email addresses
+%\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\input{packages}
+\input{commands}
+
+\usepackage{titlesec}
+\titleformat*{\section}{\normalsize\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titleformat*{\subsubsection}{\normalsize\bfseries}
+\allowdisplaybreaks
+
+
+\title{Hardware Acceleration in Science}
+\author{Thomas Gebhart}
+\affil{{\small{Carlson School of Management, University of Minnesota}}}
+\date{}
+
+     
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Hardware accelerators support a growing range of scientific applications, yet their use is rarely recorded in publication metadata.
+To investigate the growing importance of accelerator access in science, we extract reported accelerator use from the full text of $11.2$ million Semantic Scholar papers and $2.1$ million arXiv preprints published between 2010 and 2025. 
+We link named devices to a registry of hardware specifications and track reported device counts and overall compute and memory capacity per paper.
+This dataset provides a novel resource to examine the diffusion of accelerator use across science, changes in the reported capacity distribution, and the relationship between accelerator access and citation outcomes.
+We find that growth in GPU usage has far outpaced the growth of papers following the deep learning renaissance of 2014, with substantial differences in prevalence and growth across fields.
+There is significant dispersion in the distribution of reported capacity, and this dispersion has widened since the mid-2010s, particularly in terms of memory access.
+The widening is driven by increased dispersion in device counts, though an increasing association between device counts and average memory per device is also observable.
+Higher compute and memory capacity is associated with more citations after adjustment for field and publication year---an approximately $12\%$ increase in citations for each doubling of compute or memory capacity, although the association varies across disciplines and may be weakening in recent publication cohorts compared to its peak in 2016.
+These findings reflect a major transition towards hardware-accelerated science in the mid-2010s. 
+This transition has been unequally distributed across papers, and access to higher-capacity hardware is associated with higher scientific visibility.
+\end{abstract}
+
+\section{Introduction}
+
+Hardware accelerators have become part of the working equipment of many scientific fields.
+GPUs support sequence alignment and structure determination in biology~\citep{zhao2014g, ahmed2019gasal2, kimanius2016accelerated}, seismological monitoring and surface-water modeling in the earth sciences~\citep{arrowsmith2022big, morales2021triton}, and imaging and dose calculation in medicine~\citep{pratx2011gpu, alcain2021hardware, men2009gpu, jia2011gpu}.
+Deep learning has extended their use to new problems in protein structure prediction, weather forecasting, and materials discovery~\citep{jumper2021highly, price2025probabilistic, merchant2023scaling, wang2023scientific}.
+These applications imply a growing importance of hardware accleration devices across disciplines.
+However, anecdotal observation of successful GPU-accelerated research is insufficient to characterize the extent and impact of accelerator adoption across science. 
+
+Understanding the extent to which scientific attention and progress is dependent on access to GPU hardware is a crucial precondition for ensuring scientific progress remains apace.
+If specialized hardware is an emerging input to high-impact research, then the outcome of any project will increasingly depend on the availability of that hardware to its team members.
+If access is concentrated in a small number of institutions or supply is otherwise limited, the resulting compute divide may slow the diffusion of new methods and limit the diversity of frontier research questions simultaneously under study.
+Inequal access can also have implications for the reproducibility of research, as members of the research community without access to similar hardware may struggle to replicate results.
+Due to the importance of scientific innovation for economic growth and societal well-being~\citep{nelson1959simple, romer1990endogenous, aghion1992, mansfield1991academic, jones2020calculation}, understanding whether inputs to the scientific enterprise are inefficiently allocated is of broad public interest. 
+
+Despite the growing importance of hardware accelerators to scientific research, their use is rarely systematically recorded in publication metadata, thereby making it difficult to study the diffusion of accelerator use across fields, the scale of resources reported by scientists, and the scientific visibility associated with those resources.
+However, accelerator usage is often reported in the body of scientific papers. 
+Using two large corpora of full-text scientific papers, we extracted reported accelerator use from the text of $11.2$ million Semantic Scholar papers and $2.1$ million arXiv preprints published between 2010 and 2025. 
+To do this, we first developed a registry of accelerator hardware models and specifications, which we then used to generate a collection of keywords, phrases, and regular expressions to filter the millions of full paper texts.
+From the filtered set of candidate passages, we used a large language model to identify reported accelerator use and classify the context of each mention.
+Finally, we linked the identified hardware models to their specifications in the registry to measure the reported compute and memory capacity associated with each paper.
+The resulting dataset is likely the largest collection of reported accelerator use in scientific publications to date. 
+
+This dataset of hardware acceleration in science provides a novel resource to examine the diffusion of GPU use across science, changes in the reported capacity distribution, and the relationship between GPU access and citation outcomes.
+We find that the growth in GPU usage has far outpaced the growth of papers, with reported usage rising from $0.26\%$ of Semantic Scholar papers in 2010 to $6.6\%$ in 2025 and from $0.33\%$ of arXiv preprints in 2010 to $20.3\%$ in 2025.
+This increased reporting has also become more specific, with over $80\%$ of papers naming a model that matches the hardware registry by 2025.
+GPU adoption is uneven and growth peaks at different times across fields, with Computer Science and Engineering leading adoption and Biology and Materials Science accelerating adoption into the present.
+
+This growth in reported usage is supported by a variety of consumer and datacenter GPU models. 
+The most rapid adoption period in the mid-2010s was supported by a small number of consumer GPUs, while more recent adoption is primarily supported by datacenter devices.
+Although newer devices are quickly adopted in absolute terms, with widely used models released since 2020 reaching $100$ papers a median of two years after release, a declining share of new models achieve a substantial share of the literature: $18\%$ of models released since 2020 reached $1\%$ of model-naming papers within three years of release, compared with $34\%$ of models released before 2015, as older devices such as the V100 continue to support many papers years after their release. 
+
+Compute and memory capacity per paper has grown exponentially over the study period. 
+Compute, measured as the median FP32 TFLOPS per paper reporting use, has grown about $30\%$ per year in both corpora and memory, measured as the median GB VRAM per paper reporting use, has grown about $25\%$ per year in both corpora. 
+This growth has been driven primarily by increasing numbers of devices per paper, though we also observe a growing association between device counts and average memory per device over time.
+Dispersion in reported capacity has widened since the mid-2010s, particularly in terms of memory, and this widening is also driven by increased dispersion in device counts.
+As of 2025, the 90th percentile of reported memory per paper is over $10$ times larger than the median paper's, while the 90th percentile of reported compute per paper is over $5$ times larger.
+
+This dispersion in reported capacity has an effect on scientific visibility, as measured by citations.
+Each doubling of capacity is associated with an approximately $12\%$ increase in citations after adjustment for field and publication year. 
+The relationship is close to log-linear and the top quantile of capacity accrues about $150\%$ more citations after three years than the bottom quantile. 
+Access to high-memory hardware appears especially important for the production of high-impact work, as per-device memory capacity is about twice as strongly associated with increased citation attention as device count. 
+Different fields show differing citation responses to capacity changes.
+Computer Science has remained relatively stable near its 2016 peak of approximately $15\%$ more citations per doubling of capacity, while Biology and Materials Science have seen a recent increase in the association between capacity and citations in recent years. 
+
+Taken together, these observations imply...
+
+Section~\ref{sec:diffusion} establishes differences in the prevalence and growth of reported use across fields.
+Section~\ref{sec:devices} examines the device generations supporting that expansion and the persistence of manufacturer concentration.
+Section~\ref{sec:capacity} asks how capacity varies among accelerator-using papers and distinguishes changes in device count from changes in per-device specifications.
+Section~\ref{sec:citation_returns} relates capacity to citations and examines how that association varies across fields and publication cohorts.
+Section~\ref{sec:discussion} considers what these patterns imply for understanding scientific infrastructure and where further evidence is needed.
+
+\section{Related Work}
+As computing resources grow increasingly essential to discovery, a parallel literature has emerged that attempts to measure, trace, and analyze the usage of these tools across scientific disciplines.
+This work spans several related threads: the diffusion of general-purpose technologies and the compute divide, studies of the scientific impact of research infrastructure, measurement of trends in hardware adoption and domain-specific compute, and methods for identifying computational resources underlying scientific literature.
+
+\subsection{Diffusion of General-Purpose Technologies and the Compute Divide}
+
+General-purpose technologies are pervasive, improve over time, and spawn complementary innovations in the sectors that adopt them~\citep{bresnahan1995general}.
+Their productivity benefits arrive with long lags, because adopters must first reorganize production around the new technology and accumulate the intangible capital needed to use it~\citep{david1990dynamo, brynjolfsson2021productivity}.
+This literature motivates studying accelerator use as a diffusion process whose pace differs across fields according to their complementary capabilities, rather than as a single technological shock.
+A related literature on the AI compute divide documents growing differences in access to computational resources.
+\citet{ahmed2020democratization} show that the rise of deep learning coincided with increased concentration of AI research at large firms and elite universities, which they attribute in part to unequal access to compute.
+\citet{besiroglu2024compute} document a widening gap between the compute used in industry and academic machine-learning research.
+These studies focus on frontier AI research; whether similar differences arise as accelerators spread into the broader scientific literature has not been measured.
+
+\subsection{Research Infrastructure and Scientific Impact}
+
+Past work has sought to trace the scientific outputs associated with research infrastructures, including observational facilities, data repositories, software, and high-performance computing systems.
+Reviewing this work, \citet{mayernik2017assessing} emphasize that infrastructure use is rarely documented through standardized citations.
+References instead appear across acknowledgments, methods sections, body text, and informal descriptions, often under inconsistent names.
+Studies have consequently relied on combinations of manual bibliography construction, user self-reporting, surveys, usage records, citation searches, and automated text mining. 
+Although publication and citation counts are commonly used to proxy infrastructure impact, the historical difficulty of identifying relevant publications limits the coverage and comparability of these estimates.
+
+Several studies have related access to computing facilities infrastructure to scientific productivity.
+Using variation in the presence of high-performance computing systems across U.S. universities, \citet{apon2010high} associate institutional computing infrastructure with research activity and competitiveness.
+At the researcher and project level, \citet{bollen2011and} combine TeraGrid resource allocations with bibliometric indicators to examine which scientific fields benefit from shared supercomputing infrastructure and how resource use relates to publication impact.
+More recently, \citet{smith2024value} models the relationship between Purdue University's investments in computing capacity and research-computing personnel and institutional outcomes such as publications, research expenditures, grant funding, and doctoral production. 
+At a larger industrial scale, \citet{pilz2025trends} assemble a public-source dataset of approximately 500 AI supercomputers and estimate rapid growth in aggregate performance, chip counts, acquisition costs, and power requirements between 2019 and 2025.
+This work provides evidence on the concentration and expansion of frontier AI infrastructure but does not measure knowledge outputs of these data centers.
+
+Taken together, this work suggests that access to institutional computational resources likely contributes positively to scientific productivity, though the scale and cost of these resources is growing.
+Although the relationships observed in these studies motivate our study of the publication footprints of accelerator models, they generally take an entire facility, institution, or user community as the unit of analysis and therefore cannot follow the diffusion of particular accelerator models through the broader scientific literature.
+
+% Related bibliometric studies treat research facilities as capital investments with productive scientific lifetimes.
+% In astronomy, for example, \citet{trimble2010generation} traces the publications and citations associated with successive generations of telescopes and informally characterizes the period over which facilities remain scientifically productive.
+% \citet{mayernik2017assessing} situate this work within a broader effort to assess infrastructure impact over time. 
+
+\subsection{Trends in Computing Hardware and AI Infrastructure}
+
+A separate, related, and increasingly relevant literature seeks to measure the changing technical capabilities of processors and computing systems with respect to their support of AI model performance.
+Using public specifications for 4,031 CPU and GPU products released since 2000, \citet{sun2019summarizing} document trends in transistor counts, clock frequencies, thermal design power, die size, theoretical performance, and energy efficiency.
+They find that architectural changes have become increasingly important as conventional transistor scaling has slowed, while GPUs remain advantageous in highly parallel computation.
+Similarly, \citet{hobbhahn2023trends} combine specifications for 1,948 general-purpose GPUs with a curated set of accelerators used in notable machine-learning systems to estimate trends in performance, memory, bandwidth, energy efficiency, and price-performance.
+The accelerator surveys of \citet{reuther2022ai} further document the diversification of the market beyond conventional GPUs to include TPUs, FPGAs, neuromorphic processors, and other application-specific architectures.
+\citet{desislavov2023trends} join hardware specifications to a curated collection of computer-vision and natural-language-processing models to estimate changes in inference compute and energy requirements.
+They find that hardware specialization and algorithmic improvements are often both used to reduce the energy required to reach a given level of performance, illustrating why the identity and performance of the underlying hardware matter for interpreting computing trends.
+This more recent literature stream focused on AI hardware informs the supply of accelerator products and its interaction with the scale of frontier computing demand.
+However, studying supply is not sufficient for estimating demand or, as is the case in the current work, actual usage. 
+
+
+ % Their measures are predominantly based on theoretical peak specifications and include many products that may have little or no scientific use.
+ % Conversely, studies of AI compute generally begin from selected models or computing systems rather than the full population of available devices. 
+
+% At the training-system level, \citet{sevilla2022compute} curate compute estimates for 123 milestone machine-learning systems and identify distinct pre-deep-learning, deep-learning, and large-scale regimes.
+% Their results document a sharp acceleration in the compute used by important machine-learning systems after 2010, but hardware models enter primarily as inputs for estimating total training operations. 
+
+
+% Much less has been studied on the demand side: which devices researchers report using, how adoption varies across fields, how long particular generations remain in use, and whether their scientific footprints persist after newer hardware becomes available.
+
+\subsection{Computational Resource Extraction from Scientific Text}
+
+Our work also builds on literature related to bibliometric and text-mining approaches for locating computing-related activity in scientific publications.
+\citet{heldens2020landscape}, for example, retrieve 2,017 publications on exascale computing from Scopus and use a combination of bibliometric querying, keyword extraction, and manual review to characterize the development of research on heterogeneous computing, GPUs, energy efficiency, memory, storage, and parallel software.
+Their approach demonstrates that computational methods can recover broad changes in the hardware concerns of a scientific community, although the work operates primarily on titles, abstracts, and keywords and identifies thematic topics of study. 
+
+More directly, \citet{anjum2025beyond} introduce SH-NER, a manually annotated corpus for recognizing hardware and software entities in scientific text.
+The dataset contains 1,128 full-text computer-science papers and includes annotations for hardware devices, device counts, memory, software, and cloud platforms.
+This work establishes the feasibility of supervised extraction of computational resources from full text and provides a useful benchmark for hardware named-entity recognition.
+Its scope, however, is restricted to NLP research papers, and its primary objective is entity detection of broad classes of mentions (hardware device, software package, etc.) rather than specific architectures.
+
+\section{Methods}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.90\linewidth]{figures/accelerator_usage.pdf}
+    \caption{Overview of text extraction pipeline.
+    1. Parsed paper text from S2ORC and raw \LaTeX{} source from arXiv are passed through a regular expression filter based on a registry of accelerator hardware constructed from Wikipedia to determine candidate passages mentioning accelerators.
+    2. Candidate passages are passed to an LLM to verify accelerator mention and classify usage.
+    3. Validated accelerator mentions are normalized and aggregated across papers.}
+    \label{fig:pipeline}
+\end{figure}
+
+A paper may identify an accelerator by its product name, model number, architecture, or computing facility, or refer only to a generic device.
+Such reports differ in what they reveal about the resources used in the work.
+Our pipeline distinguishes reported use from other hardware mentions and links identifiable models to their specifications.
+The resulting records measure reported accelerator use and hardware capacity, not operating time, realized computation, or all the resources available to the authors.
+Unreported use and incomplete full-text coverage limit observation, while extraction errors and configuration assumptions can affect estimates in either direction.
+We therefore do not interpret prevalence or capacity estimates as formal lower bounds on scientific accelerator use.
+
+\subsection{Corpora}
+
+We extract reported accelerator use from two full-text corpora with different disciplinary coverage and text sources.
+Agreement between them provides a check on the observed patterns, although overlapping papers mean the corpora are not independent samples.
+Our study window is 2010--2025, since reported accelerator use before 2010 is rare (Section~\ref{sec:diffusion}); pipeline statistics below cover every scanned paper, while all analyses are restricted to the window.
+
+\textbf{S2ORC.}
+We use version 2 of the Semantic Scholar Open Research Corpus (S2ORC) full-text release snapshot retrieved 2026-03-13.
+Each record carries a machine-extracted body together with character offset annotations for paragraphs and section headers from PDF documents of scientific papers.
+We exclude bibliography sections.
+Paper metadata (publication year, fields of study, citation counts) come from the 2026-07-28 Semantic Scholar academic graph snapshot.
+The S2ORC corpus contains $12{,}408{,}584$ distinct papers with full text, of which $11{,}236{,}792$ fall in the study window.
+
+\textbf{arXiv.}
+We additionally process author-submitted \LaTeX{} source from the arXiv bulk full-text source.
+This source consists of pre-print articles submitted to the arXiv server from 1991 through October 2026.
+The scan recorded $256{,}079$ PDF-only submissions, $21{,}803$ submissions without \TeX{} source, $4{,}358$ PostScript submissions, and $2{,}268$ submissions that could not be processed, mostly because of size limits.
+The remaining $2{,}967{,}295$ submissions ($91.3\%$) are parsed, of which $2{,}126{,}979$ fall in the study window.
+% Skip counts come from per-shard ingest statistics, which are missing for shards holding 16,777 parsed papers; the parsed count is from the scan inventory.
+Metadata, including the arXiv subject area classifications for each paper, are sourced from the weekly Kaggle dataset~\footnote{\url{https://www.kaggle.com/datasets/Cornell-University/arxiv}}.
+
+The number of papers in the S2ORC corpus during the study period grew at a $13.6\%$ ($11.2$-$16.1\%$) CAGR and reaches its maximum in 2021 before declining slightly in subsequent years (Figure~\ref{fig:paper_count_trends}, left).
+This decline is likely due to delayed text extraction or reductions in the number of accessible full-text articles covered by Semantic Scholar.
+The arXiv corpus increases monotonically at a rate of $9.2\%$ ($8.7$-$9.6\%$) through 2025.
+The field composition of S2ORC is dominated by the Medical and Biological sciences.
+By contrast, arXiv is dominated by Physics and Mathematics papers until about 2022 when Computer Science becomes the most prevalent field (Figure~\ref{fig:paper_count_trends}, right). 
+
+\subsubsection{Paragraph segmentation}
+
+Both corpora are restructured into an ordered list of paragraphs so that all downstream extraction and validation are performed on similar text objects.
+For S2ORC we use the supplied paragraph and section-header offsets, falling back
+to blank-line splitting for the minority of records with null annotations. 
+
+For arXiv we search the \LaTeX{} source \emph{as written}, without de-\TeX{}ing.
+All text members of a submission are concatenated (longest first) rather than resolving \verb|\input|, which is both simpler and higher-recall, since arXiv submissions are typically multi-file and the methods section is often its own file.
+The preamble is removed per file at \verb|\begin{document}| ($99.1\%$ of papers), paragraphs are split on blank lines with over-long paragraphs re-split at sentence boundaries to fit the passage budget, and purely numeric inline math is unwrapped so that passages like ``\verb|$8$ V100s|'' properly retain device count. 
+%Papers have a median of 77 paragraphs. 
+Bibliographies are excluded in three layers: \texttt{.bbl} members are never read; the document is truncated at the first \verb|\begin{thebibliography}|, \verb|\bibliography{|, or \verb|\printbibliography| occurring past the halfway point of the document; and a final filter discards paragraphs with numbered or \verb|\bibitem| opening lines.
+Importantly, this raw-source search approach includes figure captions, spec tables, code listings and commented-out text.
+This likely leads arXiv any-mention prevalence to be biased upward relative to S2ORC.
+
+
+
+\subsection{Hardware registry}
+
+Matching is driven by a registry generated by parsing the specification tables of Wikipedia lists of NVIDIA, AMD, TPU, Apple Silicon, and Intel graphics processing pages.~\footnote{\url{https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units} \\ \url{https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units}, \url{ https://en.wikipedia.org/wiki/AMD_Instinct} \\ \url{https://en.wikipedia.org/wiki/Tensor_Processing_Unit} \\ \url{https://en.wikipedia.org/wiki/Apple_silicon} \\ \url{https://en.wikipedia.org/wiki/Xeon_Phi} \url{https://en.wikipedia.org/wiki/Intel_Arc}} We collapse per-variant rows (memory size, form factor, edition, etc.) into canonical models and merge duplicate entries across pages by taking the earliest launch date, the union of aliases, and the element-wise maximum of specifications.
+Only rows with a parseable launch date $\ge 2000$ are kept; mobile, integrated, console, and chipset tables are skipped.
+We also use Epoch AI's machine-learning-hardware table~\citep{EpochMachineLearningHardware2024} to fill in longer-tail models missed by the Wikipedia tables above.
+Finally, a hand-curated list of general accelerator terminology is included to catch generic accelerator usage mentions that do not match with the model-specific registry.
+
+\input{tables/registry_composition}
+
+Each entry carries a set of \emph{aliases}, and the compiled registry is a three-stage matcher over them.
+An Aho--Corasick automaton over the literal cores of every alias prefilters text; each surviving core is confirmed by a per-alias regular expression with hardware-safe boundaries; and aliases whose strings are ambiguous outside a hardware context are \emph{gated}, counting only in the presence of a context term from a small vocabulary.
+Table~\ref{tab:registry-composition} reports the composition of registry entries per vendor, the release years each spans, and per-axis specification coverage.
+Generic terms (\texttt{GPU}, \texttt{CUDA}, \texttt{TPU}, \ldots) are first-class entries so that generic-only reporting is measurable.
+
+\subsection{Candidate passage generation}
+
+Using an LLM to parse full papers for accelerator usage mentions would be computationally prohibitive at the million-paper scale at which we are working.
+We therefore break the extraction process into three stages: candidate generation, LLM extraction and validation, and normalization. 
+
+Stage 1 is a single pass over each corpus that emits two outputs: an \emph{inventory} row per paper, and a \emph{candidate} row per matched paragraph.
+Matching happens in three steps. 
+
+\begin{enumerate}
+\item \textbf{Prefilter.}
+An Aho--Corasick automaton over the lowercase literal cores of all $2{,}178$ registry aliases scans each paragraph.
+A core must fall on word boundaries to pass through this filter.
+The majority of paragraphs are filtered out in this step.
+
+\item \textbf{Regex confirmation.}
+Each surviving core is confirmed by a regular
+expression compiled for its alias following the conventions in Table~\ref{tab:matching-conventions}.
+Word boundaries are padded with an optional plural, whitespace, and hyphens interchangeable as separators.
+Case sensitivity depends on the alias used.
+Overlapping matches resolve to the longest
+span, so registry-defined variants supersede their base model.
+Equal-length spans from different entries are retained and left to the LLM to canonicalize in Stage 2.
+
+\item \textbf{Context gating.}
+Aliases whose strings collide with non-hardware usage are deemed context-dependent ($318$ of $2{,}178$) and count only if a term from the generic gate vocabulary appears within the matched paragraph or the adjacent $250$ characters of either neighboring paragraph. 
+\end{enumerate}
+
+\input{tables/matching_conventions}
+% A paper-level rescue then un-gates tier~B matches in papers carrying at least one ungated model hit anywhere.
+% Its contribution is recorded per passage and small: of $854{,}878$ S2ORC candidate passages, $45{,}217$ ($5.3\%$) are triggered by tier-B aliases alone, and $15{,}557$ ($1.8\%$ of all passages, $34.4\%$ of the tier-B-only ones) exist only because of the rescue rather than a locally satisfied gate.
+% A local-gate-only series is therefore available as robustness on under two per cent of passages.
+
+Each matched paragraph yields a candidate passage: the paragraph plus its immediate neighbors, capped at $2{,}500$ characters, centered on the matched span.
+We cap passages per paper at 20 for papers with at least one model-specific hit and 5 for papers with only generic matches.
+The literal substrings matching the aliases are passed to the LLM as hints, along with the match offsets, which are asserted to index the stored passage text.
+Stage 1 yields $854{,}878$ candidate passages from $395{,}858$ S2ORC papers and $933{,}774$ from $332{,}056$ arXiv papers.
+Pipeline counts here and below cover every scanned paper in one snapshot of each corpus, including arXiv submissions through October 2026; all analyses use the 2010--2025 window. 
+%of which $295{,}685$ S2ORC passages carry at least one model-specific hit and $18{,}459$ papers hit a passage cap. 
+
+\subsection{LLM extraction and validation}
+
+Every candidate passage is passed to a large language model to decide whether each registry hit is genuinely an accelerator mention and, if so, to label its relevance to the work under consideration.
+We use the Qwen3-14B model~\citep{yang2025qwen3} downloaded from Huggingface~\footnote{https://huggingface.co/Qwen/Qwen3-14B} in BF16 with $4{,}096$-token input context and limited to $1{,}024$ output tokens.
+We apply greedy decoding and disable reasoning.
+The model is served locally using vLLM~\citep{kwon2023efficient} on a single NVIDIA A40 GPU with 48GB VRAM.  
+Output structure and vocabulary is constrained by guided JSON decoding against a Pydantic schema.
+Each extracted mention object records the verbatim surface form, a canonical marketing name (or null when only a generic term appears), the manufacturer, the accelerator subtype (datacenter/consumer/workstation GPU, TPU, FPGA, NPU-ASIC, and generic options), a shortcut ``not an accelerator'', device count (explicit or inferred), per-device memory, and the usage context.
+The prompt is a fixed system message that includes task definition, per-field rules, definitions of the four usage contexts (Section~\ref{sec:mention_versus_reported_use}), and four examples.
+%--- a multi-GPU methods sentence, a passage mixing related-work TPUs with a used-in-this-work consumer GPU, an architecture studied as an object with a card used for validation, and the ``K80 cells were incubated with the antibody'' negative) 
+A per-passage user message containing the section header, the registry hint surfaces, and the passage text is appended to the prompt.
+See Figure~\ref{fig:example_prompt} for an example prompt. 
+%Passing the hint surfaces imports the registry's attention into the prompt, which is why the worked examples include a negative and why the schema provides two explicit ways to reject; the \texttt{no\_mention} rates below ($5.5\%$ of S2ORC and $9.1\%$ of arXiv rows) are the direct evidence that the model does overrule the hint rather than ratify it.
+%Prompt text is versioned (\texttt{PROMPT\_VERSION}) and stamped, with the registry version, model name and code commit, into every output row; output tables are namespaced by (registry version, prompt version, model), so variants can never be silently mixed.
+
+The recorded output statuses distinguish positive extractions, rejected candidates, and incomplete or unparsable responses.
+A positive extraction writes one record per mention, whereas the other statuses write one record per passage, so we report statuses over passages.
+Of $854{,}877$ processed S2ORC passages, $806{,}912$ ($94.4\%$) yield at least one accelerator mention ($1{,}027{,}118$ mention records in total), $47{,}858$ ($5.6\%$) are rejected as containing no accelerator mention, $105$ exceed the output-token limit, and $2$ fail to parse.
+The corresponding arXiv counts are $847{,}365$ ($90.7\%$; $1{,}077{,}108$ mention records), $85{,}646$ ($9.2\%$), $585$, and $178$, out of $933{,}774$ passages.
+These are disjoint output-status categories; a valid rejection is not a parsing failure.
+The low number of incomplete or unparsable responses establishes structural reliability, rather than the semantic accuracy of the extracted devices, usage labels, or counts.
+
+\subsubsection{Mention versus reported use}\label{sec:mention_versus_reported_use}
+
+A textual mention does not establish that the paper actually used the device.
+Every mention is therefore assigned exactly one usage context: \emph{used-in-this-work} (the authors ran computations for this paper on it), \emph{comparison-or-related-work} (prior work, another paper's baseline, or a specification comparison the authors did not run), \emph{object-of-study} (the hardware is what the paper benchmarks, simulates, or designs against), or \emph{speculative-future} (announced or hypothetical hardware). 
+We further distinguish model-specific from generic accelerator reporting.
+A paper reporting use but naming no model is excluded from vendor, vintage, and capacity analyses.
+The generic-only share falls sharply over the study period.
+See Figure~\ref{fig:funnel_specificity} for reported use proportions and model specification reporting trends across the S2ORC and arXiv corpora. 
+
+% % PENDING v0.4.0: mention-level counts are from the previous extraction
+% The distinction is quantitatively large and not a formality.
+% Of $955{,}182$
+% confirmed S2ORC mentions, $501{,}451$ ($52.5\%$) are used-in-this-work,
+% $341{,}555$ ($35.8\%$) comparison-or-related-work, $93{,}878$ ($9.8\%$)
+% object-of-study, and $18{,}298$ ($1.9\%$) speculative; the arXiv shares are
+% $54.1\%$, $35.8\%$, $8.7\%$ and $1.5\%$ of $972{,}174$ mentions.
+% Treating any
+% mention as use would inflate the mention count by $1.9\times$ and the count of
+% accelerator papers by $1.3\times$ ($339{,}601$ versus $258{,}312$ in S2ORC), and
+% the two series diverge over time.
+% All primary analyses condition on
+% used-in-this-work; mention-imputed variants are reported as robustness.
+% The
+% usage-context stage also absorbs much of the raw-source bias described above: it is what allows a corpus in which captions and comments are searched
+% to yield a defensible \emph{use} series.
+
+\subsection{Normalization}
+
+Stage 3 resolves each distinct normalized model string to a canonical registry identifier by running the registry matcher over the string itself and keeping the longest match, breaking ties toward specific models or architectures over generic accelerator verbiage. 
+%Context gating is deliberately retained at this step, so that a bare ``Fermi'' in a hardware context becomes the architecture while ``Fermi Gamma-ray Space Telescope'' does not become a GPU.
+%Because canonicalization is a table join over distinct strings, adding registry entries requires re-running only this stage, never the LLM.
+%\texttt{manufacturer} is taken directly from the model's enum output; the registry is used only for model identity.
+Among used-in-this-work mentions naming a model, $95.1\%$ (S2ORC) and $97.1\%$ (arXiv) resolve to a registry entry. 
+The largest unresolved buckets are deliberately out-of-scope accelerators like FPGA or CPU families.
+%--- which are excluded because the study is GPU- and TPU-centric and a nameplate FLOPS figure for an FPGA is bitstream-dependent and therefore meaningless. 
+% Two further unresolved categories name things at the compute bundle level: rented instance types (\texttt{p3.16xlarge}, \texttt{g4dn.xlarge}, Colab), which denotes a bundle whose composition only the provider's own instance table gives, and a named machine (Frontier, LUMI, a ``GPU supercomputer''), whose node composition changes over the facility's life.
+% Resolving either would be an inference dressed as an extraction, so both are bucketed and excluded. 
+Completely unknown strings, representing a registry gap rather than a scoping decision, are $1.2\%$ (S2ORC) and $0.9\%$ (arXiv) of these model-naming mentions.
+
+\subsection{Measuring reported hardware capacity}
+
+For paper $i$, let $G_i$ be the set of distinct registry models classified as used in the work.
+Only mentions resolved to a specific model enter $G_i$; mentions resolved only to an architecture or a generic term, and mentions the extraction labels as not an accelerator, are excluded, because they carry no specifications.
+We first deduplicate mentions to one record per paper and model, retaining the maximum reported device count, $\hat c_{ig}$.
+Repeated references to the same model therefore do not add repeatedly to the capacity estimate.
+Distinct models are retained, even when the paper may have used them in separate experiments or at different stages of the research.
+
+For precision $p \in \{\mathrm{FP32},\mathrm{FP64},\mathrm{FP16\ tensor}\}$, let $f_p(g)$ denote the registry's per-device peak throughput in floating-point operations per second.
+We define reported throughput capacity as
+\begin{equation}
+F_p(i)=\sum_{g\in G_i}\hat c_{ig} f_p(g).
+\end{equation}
+Let $m_{ig}$ denote the per-device memory specification assigned to model $g$ in paper $i$.
+A memory figure reported in the text takes precedence over the registry default when it identifies a configuration variant, such as the A100 with 40 or 80 GB.
+Reported memory capacity is
+\begin{equation}
+M(i)=\sum_{g\in G_i}\hat c_{ig} m_{ig}.
+\end{equation}
+Per-device memory is stated for $29.7\%$ of used, model-resolved S2ORC mentions and $27.6\%$ of the corresponding arXiv mentions (Table~\ref{tab:capacity-stats}).
+Missing specifications remain null rather than being replaced with zero.
+A paper is excluded from a capacity axis if any of its reported models lacks the specification on that axis, so that no paper enters with a partial sum.
+Thus, analytical samples can differ across throughput precisions and memory.
+
+These sums provide indices of the hardware configurations reported in a paper.
+Throughput is a rate, not a count of operations performed: total computation would additionally require operating time and realized performance.
+Different models may have been used sequentially or for separate tasks, so their summed throughput need not have been simultaneously available.
+Likewise, summed memory does not necessarily form a single usable memory pool.
+FP32 throughput provides a common specification axis but does not capture all performance differences relevant to particular workloads, such as numerical precision, memory bandwidth, or communication between devices.
+
+\input{tables/estimating_compute_capacity}
+
+The capacity sample therefore matches the papers that name and use a model in Figure~\ref{fig:funnel_specificity}: $210{,}384$ S2ORC and $158{,}496$ arXiv papers in 2010--2025.
+A count is recorded, either explicitly or by inference, for $94.0\%$ of used, model-resolved S2ORC mentions and $92.7\%$ of arXiv mentions; the explicitly stated shares are $87.0\%$ and $84.3\%$ (Table~\ref{tab:capacity-stats}).
+Counts are winsorized at the within-year $99.9$th percentile and capped at $65{,}536$ devices to limit the influence of extraction artifacts.
+Under the primary policy, termed \emph{floor} in the analysis, explicit and inferred counts are retained and a mention without any count is assigned one device.
+The explicit-count sensitivity analysis keeps only papers in which every reported model has an explicitly stated count somewhere in the paper, and uses only those explicit counts.
+
+The one-device convention is a minimum-count assumption conditional on a correct use report.
+It does not make the resulting capacity estimate a guaranteed lower bound.
+Registry defaults can represent higher-specification variants than those actually used, and errors in model identification or counts can affect the estimate in either direction.
+Conversely, omitted devices and unreported use can reduce measured capacity.
+Taking maxima over model variants also means that throughput and memory defaults need not jointly describe one purchasable configuration.
+The capacity measures should therefore be read as specification-based summaries of reported hardware, subject to these aggregation and imputation choices.
+
+For the decomposition of a paper's capacity into device count and average per-device capacity, define
+\[
+C_i=\sum_{g\in G_i}\hat c_{ig},\qquad
+\overline F_p(i)=\frac{F_p(i)}{C_i},\qquad
+\overline M(i)=\frac{M(i)}{C_i}.
+\]
+These are device-count-weighted averages across the models reported by the paper.
+Because counts and specifications are computed over the same model set with the same count treatment, the identity $X_i=C_i\overline X_i$ holds exactly for every paper in an axis's sample, and the decompositions below use this summed count rather than the largest model-specific count.
+The per-device curves in Figure~\ref{fig:combined_compute_median_percentile_growth} summarize $\overline X_i$ across papers, with each paper weighted equally; they are not percentiles over individual paper--model records.
+
+Adoption prevalence uses all full-text papers in a field and year as its denominator.
+Capacity distributions condition on reported use, a resolved model, and the specifications required for the relevant axis.
+Model and manufacturer percentages use the reporting populations stated in their captions; papers can contribute to more than one model or manufacturer.
+These denominators answer different questions and are not interchangeable.
+
+Publication year for S2ORC comes from the Semantic Scholar metadata snapshot and for arXiv from the identifier.
+Field classification for S2ORC papers is given by the first entry of \texttt{s2fieldsofstudy} ($89.4\%$ of papers in the study window have a field label).
+Field for arXiv papers is the archive-level group of the paper's primary category, matched to arXiv's own taxonomy (8 groups and 155 categories), giving $100\%$ coverage. 
+
+Citation outcomes $i_k$ count citing papers published in calendar years $t$ through $t+k$, where $t$ is the cited paper's publication year.
+They are computed from the citation graph of the 2026-07-28 Semantic Scholar snapshot, restricted to citing papers published by 2025, and mapped to S2ORC papers through the shared paper identifier (\texttt{corpusid}).
+We do not consider citation outcomes for arXiv papers.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\linewidth]{figures/s2orc/trends/02_s2orc.pdf}
+    \includegraphics[width=0.49\linewidth]{figures/arxiv/trends/02_arxiv.pdf}
+    \caption{Corpus sizes across time by field.
+    \textbf{Left}: \textbf{S2ORC} corpus size across time by primary field classification.
+    Top 8 fields by paper count are shown.
+    ``Other fields" denotes remaining 13 fields.
+    \textbf{Right}: \textbf{arXiv} corpus size across analysis period by primary field.}
+    \label{fig:paper_count_trends}
+\end{figure}
+
+\subsection{Validation of candidate generation} 
+The checks above are structural; they do not say whether the registry finds the hardware a human annotator would mark.
+We therefore run the matcher, unchanged, over the SH-NER benchmark~\citep{anjum2025beyond}, an independently constructed corpus of manually annotated infrastructure entities in NLP papers, and treat its \texttt{Hardware-device} spans as ground truth.
+On the test split ($1{,}205$ sentences, $174$ annotated spans, $60$ papers), $89.1\%$ of spans are recovered, with $82.8\%$ resolving to a specific model entry rather than to a generic or brand term, and $96.8\%$ of sentences carrying an annotated span generate a candidate passage.
+Misses are classified as follows: $12$ of $19$ are CPUs, which SH-NER's \texttt{Hardware-device} class includes but is excluded by our registry; $5$ are rented cloud instance types (\texttt{p3.16xlarge}, \texttt{g4dn.xlarge}), which name a bundle rather than a device; and $2$ are ambiguous: ``Titan X'' and a standalone memory size mention.
+Excluding these classes we do not claim to cover, span recall is $95.7\%$.
+This benchmark assesses candidate retrieval in annotated NLP text.
+It does not independently validate the subsequent usage classification, model normalization, or extraction of counts and memory, nor establish that their accuracy is constant across fields and years.
+The reported benchmark results therefore describe one stage of the pipeline rather than end-to-end extraction accuracy. 
+%This is a conservative reading of the pipeline: SH-NER labels single sentences, whereas the scan sees a paragraph and its neighbors.
+%Precision is deliberately not reported against these labels, because the registry matches CPUs and FPGAs on purpose and forwards them to the LLM, so each such match would score as a false positive against a definition we do not share.
+
+% \textbf{Pre-release mentions.} A paper cannot legitimately use a chip released
+% after it was published, so the pre-release rate is a direct measurement-validity
+% probe.
+% It is $0.056\%$ of $271{,}380$ S2ORC used-model observations and
+% $0.027\%$ of $305{,}646$ arXiv observations.
+% Identified causes are metadata
+% year errors (S2ORC), preprint/version date mismatches, and a small number of
+% registry release dates off by a year.
+% These observations are flagged, not
+% silently dropped, and are excluded when reading adoption lags.
+
+\subsection{Trend estimation}
+
+To report growth rates, we use OLS to fit a compound annual growth rate (CAGR) estimate to the log-transformed values of each time series.
+For example, given integer years $t \in \{y_0, \dots, y_1\}$, we model the trend in some outcome $v_t$:
+
+$$\log v_t = a + bt + \varepsilon_t$$
+
+such that
+
+$$\hat b = \frac{\sum_t (t - \bar t)(\log v_t - \overline{\log v})}{\sum_t (t-\bar t)^2}$$ by ordinary least squares.
+The fitted slope $\hat b$ is the continuously compounded (log) growth rate which we convert to the conventional CAGR form that is reported (along with $95\%$ confidence intervals) throughout:
+
+$$\mathrm{CAGR}_{\text{OLS}}(v) = e^{\hat b} - 1.$$
+
+\subsection{Capacity dispersion}\label{sec:dispersion_methods}
+
+We summarize relative dispersion using the ratio of the 90th percentile to the median of per-paper capacity within a year, separately for FP32 throughput and memory.
+A ratio distinguishes dispersion from the overall growth in capacity levels.
+Field-year ratios require at least $10$ papers and are smoothed with a centered three-year moving average over calendar years.
+The minimum-count filter is applied before smoothing; at the 2010 and 2025 endpoints, and next to an omitted field-year, the average uses the adjacent years that are available.
+Early field-level ratios rest on small samples: before 2015 the median retained S2ORC field-year has $37$ papers, so its 90th percentile is set by a handful of configurations.
+The ratios for total capacity, device count, and average capacity per device describe separate distributions; they do not multiply to give a decomposition of the total-capacity ratio.
+
+The Theil decomposition separates inequality between broad fields from inequality within them (Appendix~\ref{app:theil}).
+We report these components for FP32 capacity in S2ORC and compare within-field shares for compute and memory in both corpora.
+Within-field variation can reflect differences in tasks and subfields as well as differences in available resources; it does not by itself identify inequality between otherwise comparable researchers.
+
+To examine the components of capacity dispersion, we use the paper-level identity $X_i=C_i\overline X_i$ on a common analytical sample.
+It implies
+\[
+\operatorname{Var}(\log_2 X_i)
+=\operatorname{Var}(\log_2 C_i)
++\operatorname{Var}(\log_2\overline X_i)
++2\operatorname{Cov}(\log_2 C_i,\log_2\overline X_i).
+\]
+The covariance term measures whether papers reporting more devices also report greater average capacity per device.
+This is an accounting decomposition of log variance, not an estimate of the causal contributions of device counts or specifications.
+
+To gauge how much of the change in dispersion reflects the changing mix of hardware, we group papers into datacenter-only, consumer-only, and mixed or other configurations and compute two reweighted P90/median series.
+The first holds the segment mix at its 2018 shares while letting each segment's distribution change, by weighting year-$t$ papers by $s_{2018}(g)/s_t(g)$, where $s_t(g)$ is segment $g$'s share in year $t$.
+The second holds each segment's distribution at 2018 while letting the mix change, by weighting 2018 papers by $s_t(g)/s_{2018}(g)$.
+Reweighting whole papers preserves the joint distribution of device counts and specifications within each segment.
+All dispersion measures describe the configurations reported by participating papers.
+
+\subsection{Citation associations with reported capacity}\label{sec:citation_methods}
+
+For S2ORC paper $i$ in field $f$ and publication year $t$, we estimate
+\begin{equation}
+\log(1+i_3(i))=\beta\log_2 X_i+\alpha_f+\gamma_t+\varepsilon_i,
+\label{eq:citations}
+\end{equation}
+where $i_3(i)$ counts citations within three years of publication, $X_i$ is reported FP32 throughput capacity $F_{\mathrm{FP32}}(i)$ or memory capacity $M(i)$, and $\alpha_f$ and $\gamma_t$ are field and year fixed effects.
+These additive effects adjust for average differences across fields and years; a sensitivity analysis instead includes field $\times$ year fixed effects.
+All estimates compare papers with measurable reported accelerator capacity and do not estimate the difference between accelerator users and nonusers.
+
+Because capacity enters in base-two logarithms, $\beta$ is the difference in the fitted natural log of $1+i_3$ associated with a doubling of capacity.
+Exponentiating gives $100(e^\beta-1)$, the percentage difference in the exponentiated fitted log outcome, or conditional geometric mean of $1+i_3$.
+This is not generally the percentage change in the conditional arithmetic mean of citations.
+For illustration at a citation baseline $\widetilde i_3$, we also use $\Delta i_3=(1+\widetilde i_3)(e^\beta-1)$.
+This translates the multiplicative association to a selected baseline; it is not an estimate of the average number of additional citations caused by more hardware.
+
+Specifications separating counts from per-device capacity substitute $\log_2 C_i$ and $\log_2\overline X_i$ for $\log_2 X_i$, using the exact identity defined above.
+A coefficient on average per-device capacity holds device count fixed, rather than device model or research task.
+Conversely, a coefficient on device count holds average capacity per device fixed.
+These conditional comparisons do not establish independent effects of hardware choices.
+
+The estimation sample contains $75{,}986$ papers published in 2010--2022, with field labels, citation outcomes, and specifications on both the FP32 and memory axes, spanning $23$ fields.
+The median three-year citation count is $13$ and the mean is $38.5$.
+The 2022 cutoff gives every paper the same window of citing years, $t$ through $t+3$, within the citing papers available through 2025.
+
+The reported pooled regressions cluster standard errors by field.
+Specifications with field-specific or year-specific capacity slopes use field $\times$ year clusters, and separate field-year regressions use heteroskedasticity-robust standard errors.
+These choices describe the reported estimates; they do not resolve all dependence across papers, fields, or years.
+
+\subsection{Abstract embeddings, AI classification, and topics}\label{sec:embedding_methods}
+
+We represent each S2ORC paper by a SPECTER2 embedding of its title and abstract~\citep{singh2023scirepeval}, available for $10.6$ million ($94\%$) of the papers published in 2010--2025.
+Embeddings are centered on the corpus mean and normalized to unit length before any comparison.
+
+To classify papers as AI or non-AI, we anchor an AI direction on the $36{,}671$ papers published in core AI and machine learning venues, such as NeurIPS, ICML, ICLR, AAAI, CVPR, and ACL.
+The direction is the year-balanced mean of the anchor embeddings minus the mean embedding of a random sample of $200{,}000$ other papers, and a paper's AI score is the projection of its embedding onto this direction.
+A paper is classified as AI when its score exceeds the threshold that best separates held-out anchor papers from held-out other papers (Youden's $J$; area under the ROC curve $0.98$), which classifies $6.9\%$ of all papers as AI.
+Because the anchors are core machine learning venues, applied AI published in domain journals is identified only through its similarity to them; we report how results change when the threshold is shifted by half a standard deviation.
+
+Topics are $1{,}000$ clusters of the embeddings obtained by spherical $k$-means over all embedded papers, with a median of about $10{,}000$ papers per topic.
+We describe topics using class-based TF-IDF keywords~\citep{grootendorst2022bertopic} and the titles nearest each cluster centroid.
+Topic boundaries vary across random initializations (adjusted Rand index $0.54$ between two seeds), so we use topics as fine-grained controls and descriptive groupings rather than as stable categories.
+
+\section{Exponential Growth in Reported Accelerator Use}\label{sec:diffusion}
+
+The reported usage of hardware accelerators has grown substantially across the sciences over the past decade and a half, and this growth has outpaced the growth of both corpora (Figure~\ref{fig:paper_count_trends}).
+As evident in Figure~\ref{fig:accelerator_reporting_prevalence}, only $0.26\%$ of S2ORC papers and $0.33\%$ of arXiv papers reported using an accelerator in 2010. 
+By 2025, this had risen to $6.6\%$ and $20.3\%$, respectively.
+As shown in Figure \ref{fig:accelerator_reporting_prevalence}, the increase becomes more pronounced around the middle of the decade following the deep learning renaissance of the early 2010s. 
+The differing aggregate usage levels between S2ORC and arXiv reflect, in part, the corpora's different disciplinary compositions, with arXiv skewing more towards the computational, physical, and engineering fields.
+Reporting has also become more detailed. 
+By the end of the study period, more than $80\%$ of papers reporting accelerator use also name a specific model that can be matched to the registry (Figure~\ref{fig:funnel_specificity}).
+This increase in model-specific reporting reflects increasing prominence of accelerator use in the sciences, as results and replicability depend on device capabilities.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/s2orc/trends/04_s2orc-accelerator-reporting-prevalence-s2orc-accelerator-use-by-field}
+    \includegraphics[width=0.95\linewidth]{figures/arxiv/trends/03_arxiv-accelerator-reporting-prevalence-arxiv-accelerator-use-by-field}
+    \caption{Reported accelerator use increases in both S2ORC (top) and arXiv (bottom).
+    \textbf{Left}: Shares of full-text papers with any mention, reported use, or use of a named model.
+    \textbf{Right}: Shares reporting use within each field; the black line covers all full-text papers.
+    Dashed vertical lines mark the first year a field reaches $2\%$ reported use.
+    Fields remaining below $2\%$ in 2025 have no vertical line.
+    The threshold is a descriptive reference, not an estimated change point.}
+    \label{fig:accelerator_reporting_prevalence}
+\end{figure}
+
+Prevalence and growth of accelerator usage differ across fields throughout the study period, and similar levels of use may result from distinct historical trajectories of hardware adoption within a field. 
+Computer Science and Engineering have the highest reported use in S2ORC in 2025, at $34.4\%$ and $12.4\%$ of their papers, respectively.
+Medicine and Environmental Science have grown faster in proportional terms, at fitted annual rates of $38.8\%$ and $37.7\%$, albeit from much smaller initial usage bases in 2010.
+Reported use in Medicine rose from $0.03\%$ to $1.5\%$ of papers, and in Environmental Science from $0.04\%$ to $3.5\%$.
+Physics reported usage begins at $0.37\%$ in 2010, but grew more slowly, at approximately $14.7\%$ per year, reaching $3.5\%$ in 2025.
+Appendix Figure~\ref{fig:reported_use} and Tables~\ref{tab:growth-s2orc} and~\ref{tab:growth-arxiv} report these field-level growth estimates.
+
+Growth rates in accelerator usage by field have also changed over time (Appendix Figure~\ref{fig:growth_periods} and Tables~\ref{tab:growth-s2orc-periods} and~\ref{tab:growth-arxiv-periods}), indicating staggered timing of accelerator adoption across fields.
+In S2ORC, Computer Science grew fastest in 2014--2017, when its share of papers reporting use rose by $44.8\%$ per year, but this rate has slowed to $25.5\%$ in 2018--2021 and $15.3\%$ in 2022--2025 as reported use passed a third of its papers.
+Medicine followed a similar arc from a much smaller base, slowing from $51.0\%$ per year in 2014--2017 to $22.0\%$ in 2022--2025.
+By contrast, growth in Materials Science has accelerated in every period, from $4.5\%$ per year in 2010--2013 to $31.9\%$ in 2022--2025.
+Biology's growth has risen from $11.7\%$ per year in 2014--2017 to $27.8\%$ in 2022--2025. and the pooled Other fields reach $43.4\%$ per year in the latest period.
+Physics has grown at a steadier $9$--$16\%$ per year since 2014. 
+Similar growth patterns are observed in arXiv for both EE and Systems and Computer Science. 
+Interestingly, Quant. Biology has observed a deceleration in adoption over each period since 2010, implying its accelerator adoption lifecycle may be less dependent on deep learning applications. 
+Mathematics, Economics, and Quant. Finance have seen the most rapid relative growth in accelerator adoption amongst arXiv primary fields over the past three years. 
+
+These adoption dynamics are also reflected in the relative levels of reported use across time. 
+Figure~\ref{fig:accelerator_reporting_prevalence} shows that the first fields in S2ORC to reach a $2\%$ threshold of the fields reported use over the study period are Computer Science in 2012, followed by Engineering in 2018, Physics in 2022, Environmental Science in 2023, and Chemistry in 2024.
+In the arXiv corpus, Computer Science is again the first field to reach $2\%$ reported use in 2014. 
+EE and Systems, Statistics, and Quant. Biology reach this threshold in 2017, followed by Quant. Finance in 2018 and Physics in 2020. 
+Mathematics and Economics sit just below this threshold in 2025.  
+
+Much of this growth comes from AI research.
+Classifying papers by the similarity of their abstracts to papers in core AI venues (Section~\ref{sec:embedding_methods}), the AI share of S2ORC papers reporting accelerator use rises from $13\%$ in 2010 to $46\%$ in 2016 and $81\%$ in 2025 (Figure~\ref{fig:ai_share}).
+AI papers account for $83\%$ of the increase in the number of papers reporting use between 2015 and 2025, or $67$--$92\%$ when the classification threshold is shifted by half a standard deviation.
+Of the $6.1$ percentage-point rise in the share of papers reporting use over the same period, $2.6$ points reflect growth in the share of papers that are AI, $2.4$ points rising use within AI papers, and $1.0$ point rising use within non-AI papers.
+Reported use among non-AI papers nonetheless rose from $0.22\%$ in 2010 to $1.43\%$ in 2025.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.65\linewidth]{figures/s2orc/ai_share/01_papers-reporting-accelerator-use.pdf}
+    \caption{AI research accounts for most of the growth in reported accelerator use (S2ORC).
+    Papers reporting accelerator use by publication year, split into AI and non-AI papers by classification on abstract embeddings (Section~\ref{sec:embedding_methods}).
+    AI share is given by the black line (right axis).}
+    \label{fig:ai_share}
+\end{figure}
+
+Within fields, growth has also concentrated in particular research topics.
+Appendix Table~\ref{tab:topic-growth} lists the $20$ topics outside Computer Science whose share of papers reporting accelerator use grew most between 2018--2020 and 2023--2025 relative to their field.
+Most apply deep learning to images, led by remote-sensing image classification, where the share reporting use rose from $34.7\%$ to $56.4\%$, and medical image analysis, where it rose from $28.2\%$ to $47.3\%$ while the share across Medicine rose by less than one percentage point.
+Several fast-growing topics are not primarily AI: in protein conformation and molecular dynamics, T-cell receptor and HLA antigen specificity, and crystal structure and interatomic potentials, fewer than a quarter of the papers reporting use are classified as AI.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/01_paper-reporting-extraction-funnel-reporting-specificity-for.pdf}
+    \caption{Model-specific reporting becomes more common among papers reporting accelerator use.
+    \textbf{Left}: Numbers and percentages of full-text papers retained at successive extraction stages.
+    \textbf{Right}: Share of papers reporting accelerator use that name a specific model, by year.}
+    \label{fig:funnel_specificity}
+\end{figure}
+
+\section{Device Generations and Supplier Concentration}\label{sec:devices}
+
+The expansion of accelerator use across the sciences is dependent on both datacenter and consumer hardware.
+The most frequently reported S2ORC models are the NVIDIA A100 ($31{,}377$ papers), V100 ($27{,}190$), and the consumer GeForce RTX 3090 ($21{,}118$).
+The A100 appears in $11.3\%$ of S2ORC and $15.7\%$ of arXiv papers reporting accelerator use during 2010--2025 (Figure~\ref{fig:paper_support}).
+Consumer models, including the RTX 2080 Ti and GTX 1080 Ti, also have substantial publication footprints.
+Accelerator-based research therefore extends across hardware designed for different markets.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/01_paper-support-per-year-of-observable-device-history.pdf}
+    \caption{Frequently reported models include both datacenter and consumer GPUs.
+    \textbf{Left}: Papers reporting each model as a percentage of all papers reporting accelerator use, including generic-only reports, in 2010--2025.
+    Papers may report multiple models, so percentages are not additive.
+    \textbf{Right}: Paper counts divided by years of observable device history in the study window.
+    Release years are in parentheses; each panel shows its own top $20$ models.}
+    \label{fig:paper_support}
+\end{figure}
+
+The relative prevalence between datacenter and consumer GPU usage has shifted over time (Figure~\ref{fig:segments}).
+Among papers naming a specific model, the share reporting only datacenter devices fell to $25\%$ in 2018 as papers using consumer GPUs expanded rapidly to a peak of $67\%$ in 2018, coincidental with the emergence of deep learning. 
+Since then, the datacenter share has increased steadily to $48\%$ in 2025, likely tracking the maturization of AI research.
+% Consumer-only papers followed the opposite path, peaking at $67\%$ in 2018 and falling to $37\%$ in 2025.
+From 2023 in arXiv and 2024 in S2ORC, datacenter-only papers again outnumber consumer-only papers, reflecting growing computational demands.
+% Papers reporting only workstation or cloud parts have also grown, from about $5\%$ before 2020 to about $11\%$ in 2023--2025 in both corpora.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/field_capacity/07_datacenter-and-consumer-devices-in-papers-reporting-accelerator-use.pdf}
+    \caption{The datacenter share of reported hardware fell during the late-2010s expansion and has risen since.
+    Shares of papers naming at least one registry model and assigned a field, by the device segments they report, in S2ORC (left) and arXiv (right): datacenter devices only, both datacenter and consumer devices, consumer devices only, or neither (workstation or cloud parts only).
+    Datacenter-only and consumer-only papers may also report workstation or cloud parts.}
+    \label{fig:segments}
+\end{figure}
+
+New models appear in the literature soon after release, but accelerator-driven research is being supported by a more diverse collection of devices.
+Among the $114$ models reported in at least $100$ S2ORC papers, the median first reported use falls in the same year as the model's release.
+The median interval from release to the $100$th paper decreases from four years for models released before 2015 to three years for 2015--2019 releases and two years for releases since 2020.
+However, the growing number of accelerator-using papers makes a fixed publication threshold easier to reach.
+% Following every model released in 2010--2022 with at least one reported paper for the same three years after release, the share reaching $100$ papers rises from $5\%$ of 2010--2014 releases to $29\%$ of 2015--2019 releases and $41\%$ of 2020--2022 releases.
+The share of models reaching $1\%$ of model-naming papers in some year within three years of release falls from $34\%$ before 2015, to $20\%$ between 2015 and 2019, and $18\%$ since 2020.
+
+Although new models are quick to support a growing number of publications, the transition to new devices is not immediate, and older models continue to support the literature. 
+Figure~\ref{fig:paper_support_since_release} depicts annual paper counts by device age.
+The median series for consumer and datacenter models are similar---rising during the first few years and then declining thereafter. 
+However, some widely used models within these categories remain prominent for substantially longer.
+The V100 and P100 reach their highest annual counts five to six years after release.
+Eight years after launch, the V100 still appears in $3{,}211$ S2ORC papers in 2025, $59\%$ of its peak count.
+The GTX 1080 Ti, by comparison, has fallen from $2{,}809$ papers at its peak, three years after release, to $384$ in 2025.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/02_s2orc-arxiv.pdf}
+    \caption{Annual publication counts by years since device release in S2ORC (left) and arXiv (right).
+    Colored lines show selected frequently reported models; models released before 2019 are dashed.
+    Heavy black lines show median annual counts across models reported in at least $100$ papers, separately for datacenter (solid) and consumer (dotted) models, at ages observed for at least five models.
+    The set of models contributing to each median changes with device age.}
+    \label{fig:paper_support_since_release}
+\end{figure}
+
+% Absolute use and relative prominence also need to be distinguished.
+% We define a model's publication-share half-life as the interval from its peak share of accelerator-using papers, smoothed by a three-year moving average, until its share remains at or below half that peak for two consecutive years.
+% Of $102$ models with at least four years of observed use, $55$ meet this criterion by 2025; their median interval is three years (Appendix Figure~\ref{fig:half_life}).
+% The remaining $47$ have not met the criterion within the observation window.
+% The three-year estimate is therefore conditional on an observed decline, not a median lifetime for all models.
+% Moreover, a model can lose share while continuing to appear in many papers as the surrounding literature grows.
+% Neither its publication-share half-life nor its final observed paper identifies the useful life of an installed device.
+
+Across these changes in model use, manufacturer concentration remains high.
+NVIDIA appears in $94\%$ of model-naming S2ORC papers in 2010, $89\%$ in 2015, $98\%$ in 2021, and approximately $96\%$ in 2025 (Appendix Figure~\ref{fig:manufacturer_share}).
+Apple rises from $0.1\%$ in 2020 to $3.3\%$ in 2025, but remains a much smaller presence.
+Scientific use thus spans successive device generations while remaining closely associated with one supplier.
+Within that shared ecosystem, the configurations reported by different papers can nevertheless vary substantially.
+
+\section{Differences in Reported Computational Capacity}\label{sec:capacity}
+
+The capacity of reported hardware configurations has increased alongside the prevalence of accelerator use.
+Both median and 90th-percentile FP32 throughput and memory capacity rise substantially between 2010 and 2025, with similar trajectories in S2ORC and arXiv (Figure~\ref{fig:combined_compute_median_percentile_growth}).
+The distribution of per-paper capacity is skewed by papers integrating multiple devices.
+Over the study period, median per-paper capacity remains below the best single-device specification in the registry, while the 90th percentile paper in both corpora almost always exceeds this frontier capacity.
+Median per-paper compute and memory tracks closely the median per-device compute and memory. 
+By contrast, the 90th percentile per-paper capacity is substantially higher than the 90th percentile per-device capacity.
+Additionally, this gap between the 90th percentile per-paper and per-device capacity has widened over time, particularly with respect to memory capacity.
+These observations indicate that the upper end of reported configurations increasingly combines capacity across multiple devices. 
+
+Note that these observed device configurations do not imply that the paper using this configuration required the entirety of the available capacity to complete its study, or could not have been performed on one device over a longer period.
+However, the rapid growth of this capacity, particularly in the upper tail of the distribution, suggests that additional capacity is being leveraged to accelerate research. 
+This aligns with the returns to scale observed in the context of deep learning applications~\citep{hestness2017deep}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/01_compute-fp32-tflops-memory-vram.pdf}
+    \caption{Reported throughput and memory capacity increase at both the paper and device levels.
+    Circles and solid lines show medians; triangles and dashed lines show 90th percentiles.
+    Colors distinguish corpus and paper-level versus device-level estimates, as indicated in the legend.
+    Device-level curves summarize each paper's average capacity per device, $F(i)/C_i$ or $M(i)/C_i$, with papers weighted equally; years with fewer than $25$ papers are omitted.
+    The purple line gives the largest single-GPU specification in the registry at each date.
+    \textbf{Left}: Reported FP32 throughput in TFLOPS.
+    \textbf{Right}: Reported memory capacity in GB.
+    Both axes are logarithmic; the quantities describe nameplate capacity rather than realized use.}
+    \label{fig:combined_compute_median_percentile_growth}
+\end{figure}
+
+Capacity has increased most at the upper end of the per-paper distribution, as depicted in Figure~\ref{fig:field_dispersion}.
+In S2ORC, the ratio of 90th-percentile to median FP32 capacity rises from $4.5$ in 2010 to $5.8$ in 2025; in arXiv, it changes little between these endpoints, from $5.3$ to $5.6$.
+Early Physics papers in S2ORC include unusually large configurations, although these ratios rest on $40$--$62$ papers per year. 
+The growth in reporting around the middle of the decade introduces a more robust and diverse mix of fields and papers. 
+This robustness is evidenced by the similar dispersion ratios in S2ORC and arXiv by the end of the study period, despite their different disciplinary compositions.
+Memory inequality is more acute: the corresponding ratios rise from $5.8$ to $10.7$ in S2ORC and from $4.7$ to $10.7$ in arXiv (Appendix Table~\ref{tab:dispersion}).
+This growth in relative dispersion among papers with measurable capacity points to a widening gap between well-resourced research using numerous high-capacity devices versus the median paper that has grown approximately in line with single-device capacity improvements.  
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/field_capacity/01_compute-fp32-memory-vram.pdf}
+    \caption{Relative capacity dispersion narrows into the mid-2010s and subsequently widens, particularly in memory.
+    P90/median ratios for per-paper FP32 capacity (left) and memory (right), by field and across all fields, in S2ORC (top) and arXiv (bottom).
+    Series use a three-year moving average; field-years with fewer than $10$ papers are omitted.}
+    \label{fig:field_dispersion}
+\end{figure}
+
+This growth in the upper tail of accelerator capacity, and especially memory, is driven primarily by an increase in device count per paper.
+In S2ORC, the nintieth percentile to median device-count ratio remains near $4\times$ through 2020 and reaches $8\times$ times by 2024, while the share of single-device papers falls from $78\%$ in 2018 to $63\%$ in 2025 (Appendix Table~\ref{tab:device_shares}).
+However, this ratio relative to memory per device rises from $1.6$ in 2017 to approximately $3.0$ in 2025.
+Figure~\ref{fig:memory_decomposition} shows these component distributions alongside total capacity.
+The share of papers reporting at least one datacenter device rises from $26\%$ in 2018 to $51\%$ in 2025 in S2ORC, and from $29\%$ to $57\%$ in arXiv.
+Thus, we can see that the widening in compute and memory capacity between the median and 90th percentile papers is driven by increasing counts of primarily datacenter devices. 
+% The reweighted series quantify part of this mixture effect (Appendix Figure~\ref{fig:composition}).
+% Holding the S2ORC segment mix at its 2018 shares lowers the 2025 memory ratio from $10.7$ to $8.2$, and applying only the change in mix to the 2018 distributions raises the ratio from $4.0$ to $6.3$.
+% In arXiv, holding the mix fixed does not lower the 2025 memory ratio, although the change in mix alone raises it from $4.2$ to $7.4$.
+% Changing composition therefore contributes to the widening in S2ORC, but it does not account for most of it in either corpus, and the two counterfactuals need not sum to the observed change.
+The approximate variance decomposition in Appendix Figure~\ref{fig:variance_decomposition} makes this association between increasing device count and per-device capacity explicit.
+Writing total memory as device count times average memory per device, the variance of log memory is the sum of the two component variances and twice their covariance.
+In S2ORC, this covariance term accounts for $14\%$ of total log-memory variance in 2017 and $26\%$ in 2025.
+Larger device counts are increasingly associated with higher average memory per device, adding to dispersion in total memory.
+The covariance term is much smaller for FP32 throughput, at $8\%$ of log-compute variance in 2025, so the growth in compute dispersion since 2015 is primarily due to the increasing device counts.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/field_capacity/04_compute-fp32-memory-vram.pdf}
+    \caption{Dispersion in capacity, device counts, and average capacity per device.
+    P90/median ratios, smoothed by a three-year moving average, for FP32 (left) and memory (right) in S2ORC (blue) and arXiv (orange).
+    Line styles distinguish total capacity, device count, average capacity per device, and total capacity within datacenter-only and consumer-only papers.
+    These ratios describe separate distributions and are not an additive or multiplicative decomposition of total dispersion.
+    Years with fewer than $100$ papers in a series are omitted.}
+    \label{fig:memory_decomposition}
+\end{figure}
+
+
+Broad disciplinary differences explain only a small part of the observed inequality.
+Computer Science has the highest median reported FP32 capacity in 2025 in both corpora, but substantial differences remain among papers assigned to the same field (Appendix Figure~\ref{fig:field_medians}).
+Decomposing the Theil index for S2ORC FP32 capacity, the within-field component accounts for $96$--$98\%$ of total inequality in each year since 2020 (Figure~\ref{fig:theil_decomposition}).
+Memory shows a similar predominance of within-field variation, accounting for approximately $86$--$97\%$ since 2015. 
+The arXiv estimates are more variable but similar in magnitude and direction (Appendix Figure~\ref{fig:theil_both}).
+Thus, inequality in compute and memory capacity is primarily driven by differences within broad fields as opposed to between.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/s2orc/capacity/09_compute-inequality-decomposed.pdf}
+    \caption{Most measured FP32 inequality in S2ORC lies within broad fields.
+    The Theil index (left axis) is decomposed into between-field and within-field components.
+    The right axis shows the within-field share of the total.
+    Years with fewer than $200$ papers are omitted.}
+    \label{fig:theil_decomposition}
+\end{figure}
+
+\section{Computational Capacity Affects Scientific Visibility}\label{sec:citation_returns}
+
+Accelerator use is associated with higher citation outcomes.
+Using a sample of $9$ million S2ORC papers published in 2010--2022 with venue (journal or conference) information, of which $115{,}821$ report using an accelerator, we compare the citations of papers that report accelerator use with those of papers that do not mention an accelerator at all. 
+Papers that mention an accelerator without reporting its use are excluded from both groups.
+We regress $\log(1+i_3)$ and $\log(1+i_1)$ on an indicator for reported use, with fixed effects for each combination of venue and publication year, and with the logged numbers of authors and references as controls (Appendix Table~\ref{tab:citations-premium}).
+We then interact the use indicator with field or publication year to obtain field- and year-specific estimates (Figure~\ref{fig:citation_premium}).
+
+As shown in Figure~\ref{fig:citation_premium}, the citation premium for accelerator use is positive across fields and time. 
+Three-year citations are $44\%$ higher for papers that report accelerator use compared to those that do not, and one-year citations are $29\%$ higher. 
+With field and year fixed effects alone, the three-year premium is $81\%$, so much of the raw difference reflects where accelerator-using papers are published.
+These premia vary substantially by field, with Medicine, Environmental Science, and Computer Science displaying the largest differences in accelerator-driven attention, while Biology's premium is not statistically distinguishable from zero.
+This citation premium has increased noticeably over time, peaking in 2016 and remaining elevated above $20\%$ even in recent years.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/s2orc/citations_premium/01_citation-premium-for-reported-use-by-field-citation-premium-for.pdf}
+    \caption{Citation premium for reported accelerator use by field (left) and publication year (right).
+    Coefficients from regressions of $\log(1+i_k)$ on an indicator for reported use, interacted with field or publication year, with venue $\times$ year fixed effects and log author and reference counts, expressed as percentage differences in $1+i_k$ between papers reporting use and other papers in the same venue and year.
+    Three-year citations (circles) cover papers published in 2010--2022 and one-year citations (squares) papers published in 2010--2024; dashed lines are the pooled estimates.
+    Field labels give the number of papers reporting use in the three-year sample.
+    Bars are $95\%$ confidence intervals with standard errors clustered by field $\times$ year.}
+    \label{fig:citation_premium}
+\end{figure}
+
+The capacity differences documented above are associated with differences in citation outcomes.
+Among $75{,}986$ S2ORC papers published in 2010--2022 with matched specifications and citation data, a doubling of reported FP32 capacity is associated with a $0.113$ increase in log three-year citations after adjustment for field and publication year (SE $0.019$; Table~\ref{tab:citations-main}).
+Exponentiating, this amounts to an $11.9\%$ increase in three-year citations ($95\%$ CI $7.9$--$16.1\%$) with a doubling of compute capacity.
+The corresponding change in three-year citations for a doubling of memory capacity is similar: $11.9\%$ ($\beta=0.112$, SE $0.016$).
+At the sample median of $13$ citations, the FP32 and memory estimates correspond to about $1.7$ additional citations for a doubling in either capacity at the paper level.
+
+\input{tables/citations_main}
+
+Figure~\ref{fig:citation_dose_response} shows that the relationship between paper-level device capacity and citation outcomes is approximately log-linear.
+Papers in the highest FP32 or VRAM quantile are associated with about a $150\%$ increase in three-year citations compared to the lowest quantile.
+Note that although these associations control for field and year effects, substantial variation in the pace and citation habits of subfields may drive these associations along with the capacity differences themselves. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/s2orc/citations/02_compute-memory.pdf}
+    \caption{Citation outcomes increase across reported-capacity bins.
+    Exponentiated coefficients, expressed as percentage differences in $1+i_3$ relative to the lowest bin, from Equation~\ref{eq:citations} with quantile-bin indicators replacing $\log_2 X_i$: twelve bins for FP32 (left) and eleven for memory (right), where tied values at common memory sizes merge two bins.
+    Each point is placed at the geometric mean of reported capacity within its bin, on a log scale.
+    The dashed line is the log-linear estimate from Table~\ref{tab:citations-main}; bars are $95\%$ confidence intervals.
+    The right axis illustrates the corresponding citation difference at the lowest bin's median.}
+    \label{fig:citation_dose_response}
+\end{figure}
+
+Decomposing compute and memory capacity into per-device and number of device effects on citation outcomes reveals that single-device memory is more strongly associated with citation accrual than an equivalent memory capacity supported by more devices. 
+Holding device count fixed, a doubling of average per-device FP32 capacity is associated with $13.9\%$ higher three-year citations; the corresponding memory estimate is $17.4\%$ (Table~\ref{tab:citations-main}, columns 4--5).
+Holding average per-device capacity fixed, doubling device count is associated with $8.4$--$10.7\%$ higher three-year citations.
+% The single-measure estimates in columns 1--2 constrain these two coefficients to be equal, so they lie between the per-device and device-count estimates rather than equalling their sum.
+Wald tests with standard errors clustered by field indicate that the citation effect of memory capacity per device is significantly larger than that for number of devices (difference $0.080$ log points, $\chi^2(1)=41.2$, $p<10^{-9}$) and, more narrowly, for FP32 (difference $0.028$, $\chi^2(1)=4.9$, $p=0.03$).
+
+The contrast between compute and memory per-device citation effects is consistent with how the two resources scale in applications.
+Throughput generally aggregates arithmetically across devices: data-parallel training and many simulation workloads are easily divided among GPUs, themselves highly parallelized chips, so a given total FP32 capacity serves similar purposes whether it comes from a few fast devices or many slower ones.
+Memory aggregates less readily for many modern uses of GPUs.
+In deep learning, for example, a model's parameters, activations, and optimizer are most efficient when co-located on a single device. 
+Partitioning across devices requires additional engineering and communication overhead.
+Per-device memory therefore bounds which models and batch sizes are practical within a fixed time budget, and additional devices may only be partial substitutes.
+Consistent with this distinction, a doubling of per-device memory is associated with roughly twice the citation difference of a doubling of device count, whereas for compute the two routes are close to interchangeable.
+
+The contrast holds when papers are compared with others on similar research problems.
+With fixed effects for $1{,}000$ embedding-based topics in place of field fixed effects (Appendix Table~\ref{tab:citations-topic}), per-device memory remains more strongly associated with citations than device count ($0.154$ versus $0.097$, $p<0.001$), whereas per-device compute and device count have nearly identical coefficients ($0.112$ versus $0.115$, $p=0.83$).
+As topic controls become finer, the memory difference narrows only modestly, from $0.077$ with field fixed effects to $0.048$ with topic $\times$ year fixed effects, while the compute difference disappears (Appendix Table~\ref{tab:citations-topic-fe}).
+
+The device-count association is specific to AI research.
+Allowing separate slopes for AI and non-AI papers (Appendix Table~\ref{tab:citations-ai}), device count is unrelated to citations among non-AI papers ($0.005$, SE $0.007$, with topic fixed effects), whereas a doubling of per-device memory is associated with $14.2\%$ more three-year citations; the same pattern holds for compute ($0.107$ per device versus $0.016$ for device count).
+Among AI papers, both are associated with citations, with per-device memory ($0.113$) still exceeding device count ($0.081$).
+For non-AI accelerator work such as simulation, imaging, and molecular modeling, citation differences therefore track the capability of each device rather than the number of devices, while device count is associated with citations mainly in AI research, where training and inference are commonly distributed across devices.
+% Larger-memory devices also tend to be newer and more often datacenter parts, so per-device memory may partly proxy for hardware generation, market segment, or the institutions able to obtain such hardware.
+
+% These comparisons distinguish the number of devices from their average capacity, but do not hold device model, research task, or team resources fixed.
+% Compute and memory are themselves strongly correlated ($r=0.86$ in logs).
+% Their joint coefficients should therefore be read as conditional associations within closely related hardware characteristics, rather than isolated contributions of throughput and memory.
+
+Some of the hardware capacity association appears to be shared with other observable features of project scale or available resources. 
+Adding author count and reference-list length reduces the FP32 and memory coefficients to $0.086$ and $0.084$, corresponding to $9.0\%$ and $8.8\%$ differences per doubling (Table~\ref{tab:citations-main}, columns 6--7).
+
+
+The relationship between per-paper hardware capacity and citation accrual differs across fields (Figure~\ref{fig:citation_fields}).
+% Joint tests reject equal slopes for FP32 ($\chi^2_8=66.2$, $p<10^{-10}$) and memory ($\chi^2_8=80.5$, $p<10^{-13}$).
+For compute, the estimated difference in citations per doubling is $14.1\%$ in Computer Science versus $6.9\%$ in Physics and $4.1\%$ in Medicine, the two fields least responsive to capacity differences over the study period.
+%  Chemistry has a larger point estimate, $15.5\%$, but its $493$ papers yield much less precision than the $52{,}126$ Computer Science papers.
+Computer Science constitutes $69\%$ of the estimation sample. 
+Because its citation response is above the pooled estimate, excluding the field reduces the pooled estimates to $6.3\%$ for compute and $6.4\%$ for memory (Appendix Table~\ref{tab:citations-robustness}).
+
+% The comparison with adoption is instructive.
+% Medicine has the fastest proportional growth in reported use in S2ORC but one of the weakest capacity--citation associations.
+% Computer Science combines high prevalence with a stronger association.
+% Rapid growth in the number of accelerator-using papers is therefore distinct from a strong relationship between additional capacity and citations among those papers.
+% The results leave open whether these contrasts reflect the tasks for which accelerators are used, the resources of research teams, or other differences within fields.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/s2orc/citations/03_citation-change-per-doubling-by-field-citation-change-per-doubling-by.pdf}
+    \caption{The capacity--citation association varies across fields and publication years.
+    Coefficients from Equation~\ref{eq:citations} with field-specific (left) or year-specific (right) capacity slopes, expressed as $100(e^{\beta}-1)$: the percentage difference in $1+i_3$ per doubling of FP32 capacity (circles) or memory (squares).
+    The dashed line in the left panel marks the pooled estimates, which are nearly identical for the two measures.
+    Bars are $95\%$ confidence intervals with standard errors clustered by field $\times$ year.
+    Each year estimate for 2010--2012 uses fewer than $300$ papers.}
+    \label{fig:citation_fields}
+    \label{fig:citation_years}
+\end{figure}
+
+The association between per-paper hardware capacity and citation accrual overall has decreased in recent years.
+The association peaks early in the deep learning renaissance in 2016 at approximately $25\%$ per doubling and has fallen to roughly $10\%$ in 2020--2022 (Figure~\ref{fig:citation_years}).
+Interestingly, the association between hardware capacity and citations is effectively zero in the years prior to this peak.
+% Early estimates are less precise, and the apparent decline should be read relative to the mid-decade peak rather than as a monotonic trend over the full period.
+Substituting one-year citations as the outcome measure shows the same profile at a lower level: about $17\%$ per doubling in 2016 and $8\%$ in 2020 (Appendix Figure~\ref{fig:citation_years_i1}).
+The one-year estimates then rise to about $12\%$ for papers published in 2023--2024, indicating short-run citation effects of hardware capacity access have risen slightly in recent years.
+Estimates within Computer Science also show a decline after the mid-2010s, indicating that changes in the broad field mix alone do not account for these patterns (Figure~\ref{fig:citation_field_years_i1}; Appendix Figure~\ref{fig:citation_field_years}). 
+
+We find more variation in this temporal trend when separating the one-year citation return to capacity by field (Figure~\ref{fig:citation_field_years_i1}).
+From this perspective, this relationship still peaks for Computer Science in 2016, but the decline is only temporary, nearly recovering to 2016 levels by 2024. 
+By contrast, Medicine, Chemistry, Engineering, Physics, and Other Fields peak in the 2016-2018 range, thereafter contributing to the larger post-2016 decline observed in the pooled sample (Appendix Figure~\ref{fig:citation_years_i1}). 
+Since 2019, the capacity--citation association for Biology and Materials Science has been increasing, with Biology recording the highest capacity--citation association of all fields since 2019. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/s2orc/citations/06_citation-change-per-doubling-by-year-and-field.pdf}
+    \caption{Capacity--citation association with one-year citations by field and publication year, 2010--2024, as percentage differences in $1+i_1$ per doubling of reported memory (solid lines, circles) or FP32 capacity (faded lines, triangles).
+    Each point is the slope for one field, estimated on papers published in a centered three-year window (two years at the ends of the period) with publication-year fixed effects, for windows with at least $100$ papers; heteroskedasticity-robust standard errors.
+    Filled markers indicate a $95\%$ confidence interval excluding zero.}
+    \label{fig:citation_field_years_i1}
+\end{figure}
+
+The positive capacity association persists under the alternative specifications in Appendix Table~\ref{tab:citations-robustness}, including field $\times$ year fixed effects, explicit device counts, exclusion of the largest configurations, and five-year citation windows.
+A Poisson specification estimates approximately $21\%$ higher expected citation counts per doubling, while a within-field-year citation-rank outcome yields a difference of $2.2$ percentile points.
+Replacing field with venue fixed effects, so that capacity is compared among papers in the same journal or conference, reduces the estimates to $9.5\%$ for compute and $10.4\%$ for memory per doubling (Appendix Table~\ref{tab:citations-venue}).
+Within venues, per-device memory remains more strongly associated with citations than device count, while the device-count coefficient slightly exceeds the per-device compute coefficient.
+The agreement in direction supports the descriptive relationship, although these models estimate different quantities.
+None removes the possibility that topic, funding, institutional resources, or team characteristics account for part of the association.
+
+\section{Discussion}\label{sec:discussion}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/s2orc/citations/07_adoption-2010-and-2025-median-capacity-2025.pdf}
+    \caption{Adoption, capacity, dispersion, and citation associations differ across fields.
+    Rows show S2ORC fields ordered by 2025 adoption.
+    \textbf{Adoption}: reported-use prevalence in 2010 (open) and 2025 (filled), on a log scale, with fitted 2010--2025 annual growth rates.
+    \textbf{Median capacity}: FP32 and memory medians relative to their all-fields medians in 2025.
+    \textbf{Dispersion}: P90/median ratios averaged over 2024--2025.
+    \textbf{Capacity--citation association}: percentage differences in $1+i_3$ per doubling, estimated on 2010--2022 papers, with $95\%$ confidence intervals and pooled estimates shown as dashed lines.
+    The citation estimates therefore cover earlier cohorts than the 2025 capacity summaries.}
+    \label{fig:field_comparison}
+\end{figure}
+
+\section{Conclusion}
+
+Reported accelerator use has expanded across scientific fields since 2010. 
+This expansion has been supported by successive device generations, primarily from NVIDIA, with some devices supporting outsized paper output due to their specifications and release timing.
+Among the papers reporting use, computational capacity has grown, driven by upper tail of compute availability. 
+Relative dispersion has widened since the mid-2010s, particularly in memory access. 
+This has implications for research outcomes, as increased memory capacity per device is more strongly associated with citation outcomes than an equivalent memory capacity distributed across multiple devices.
+Higher reported capacity is associated with greater citation visibility, although the relationship differs across disciplines and is weaker in recent publication cohorts than at its mid-2010s peak on average, though Computer Science, Biology, and Materials Science may be exceptions when considering short-run citation outcomes.
+
+
+\bibliographystyle{plainnat}
+\bibliography{gpus}
+
+\appendix
+
+\section{Appendix}
+
+\input{tables/example_prompt}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/s2orc/capacity/12_reported-use-tflops-fp32.pdf}
+    \includegraphics[width=0.85\linewidth]{figures/arxiv/capacity/11_figure.pdf}
+    \caption{2010-2025 CAGR of reported use and specification growth across fields for \textbf{S2ORC} (top) and \textbf{arXiv} (bottom).}
+    \label{fig:reported_use}
+\end{figure}
+
+\input{tables/growth_s2orc}
+\input{tables/growth_arxiv}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/adoption_growth/01_growth-of-reported-accelerator-use-by-field-and-period.pdf}
+    \caption{Growth of reported accelerator use by field and period in S2ORC (left) and arXiv (right).
+    Bars are log-linear growth rates of the share of a field's papers reporting accelerator use, fitted separately within each four-year period, in \% per year.
+    Fields are ordered by their 2010--2025 growth rate (Tables~\ref{tab:growth-s2orc} and~\ref{tab:growth-arxiv}).
+    Missing bars mark periods with fewer than three field-years of at least $100$ papers.}
+    \label{fig:growth_periods}
+\end{figure}
+
+\input{tables/growth_s2orc_periods}
+\input{tables/growth_arxiv_periods}
+\input{tables/topic_growth}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/s2orc/capacity/02_compute-fp32-tflops-memory-vram.pdf}
+    \caption{\textbf{S2ORC} per-device and per-paper compute and memory capacity have increased approximately exponentially over time.
+    \textbf{Left}: Log-scale growth of reported per-paper and per-device estimated TFLOPS.
+    The median and 90th percentile per-reported-device trends are shown in blue, the median and 90th percentile per-paper reported trends are shown in green, and the best single-GPU peak TFLOPS are shown in orange.
+    \textbf{Right}: Log-scale growth of reported per-paper and per-device estimated VRAM (GB).}
+    \label{fig:s2orc_capacity_growth}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/arxiv/capacity/02_compute-fp32-tflops-memory-vram.pdf}
+    \caption{\textbf{arXiv} per-device and per-paper compute and memory capacity have increased approximately exponentially over time.
+    \textbf{Left}: Log-scale growth of reported per-paper and per-device estimated TFLOPS.
+    The median and 90th percentile per-reported-device trends are shown in blue, the median and 90th percentile per-paper reported trends are shown in green, and the best single-GPU peak TFLOPS are shown in orange.
+    \textbf{Right}: Log-scale growth of reported per-paper and per-device estimated VRAM (GB).}
+    \label{fig:arxiv_capacity_growth}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/s2orc/capacity/11_compute-fp32-memory-vram.pdf}
+    \caption{\textbf{S2ORC} growth in median reported TFLOPS (left) and VRAM (right) by field for Other fields.}
+    \label{fig:s2orc_other_fields_capacity}
+\end{figure}
+
+\begin{table}
+\centering\small
+\caption{Ratio of the 90th-percentile to the median paper's reported capacity, all fields, three-year moving average.}
+\label{tab:dispersion}
+\begin{tabular}{l l r r}
+\hline
+Corpus & Axis & 2010 & 2025 \\
+\hline
+S2ORC & FP32 & 4.5 & 5.8 \\
+S2ORC & Memory & 5.8 & 10.7 \\
+arXiv & FP32 & 5.3 & 5.6 \\
+arXiv & Memory & 4.7 & 10.7 \\
+\hline
+\end{tabular}
+\end{table}
+
+\input{tables/device_shares}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/field_capacity/05_compute-fp32-memory-vram.pdf}
+    \caption{Composition-standardized dispersion.
+    P90/median ratios of per-paper FP32 capacity (left) and memory (right) in S2ORC (blue) and arXiv (orange), smoothed by a three-year moving average.
+    Solid lines are observed; dashed lines hold the shares of datacenter-only, consumer-only, and mixed or other configurations at their 2018 values while each segment's distribution changes; dotted lines hold each segment's 2018 distribution fixed while the mix changes.
+    Years with fewer than $100$ papers are omitted.}
+    \label{fig:composition}
+\end{figure}
+
+\subsection{Theil decomposition of compute inequality}\label{app:theil}
+
+For the $N$ papers in a year with reported FP32 compute $F(i) > 0$ and mean $\mu$, the Theil index is
+\begin{equation}
+T = \frac{1}{N}\sum_{i=1}^{N} \frac{F(i)}{\mu}\ln\frac{F(i)}{\mu}.
+\end{equation}
+$T = 0$ when every paper reports the same compute and rises toward its maximum, $\ln N$, as compute concentrates in fewer papers.
+Unlike the Gini coefficient, $T$ decomposes exactly over groups.
+Partitioning papers by field $f$, with $s_f$ the field's share of total reported compute, $\mu_f$ its mean, and $T_f$ the Theil index computed within the field,
+\begin{equation}
+T = \underbrace{\sum_f s_f \ln\frac{\mu_f}{\mu}}_{\text{between fields}} + \underbrace{\sum_f s_f\, T_f}_{\text{within fields}}.
+\end{equation}
+The between-field term is the inequality that would remain if every paper reported its field's mean compute; the within-field term is the compute-weighted average of inequality inside each field.
+We compute the decomposition separately for each publication year, over S2ORC papers with a field label and an FP32 specification, and report the within-field term as a share of $T$ (Figure~\ref{fig:theil_decomposition}).
+The same construction is applied to memory capacity $M(i)$ and to arXiv papers, whose groups are the archive-level fields defined in the Methods (Figure~\ref{fig:theil_both}).
+Every field label enters as its own group, without pooling smaller fields into a residual category, and years with fewer than $200$ papers on the relevant axis are omitted.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/s2orc/productivity/03_publication-share-half-life-of-accelerator-models-bars-estimate-lines.pdf}
+    \caption{Publication-share half-life of accelerator models in \textbf{S2ORC}: years from a model's peak share of accelerator-using papers (three-year moving average) until the share stays at or below half its peak for two consecutive years.
+    Only the $55$ models that have crossed this threshold by 2025 are shown.
+    Lines are $95\%$ intervals from $200$ Poisson resamples of yearly paper counts.}
+    \label{fig:half_life}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/s2orc/manufacturer/02_manufacturer-share-challengers-only-nvidia-excluded-note-the-y-scale.pdf}
+    \caption{Manufacturer share among \textbf{S2ORC} papers naming a specific accelerator they used.
+    \textbf{Left}: All manufacturers.
+    \textbf{Right}: Challengers only (NVIDIA excluded).}
+    \label{fig:manufacturer_share}
+\end{figure}
+
+\subsection{Citation support by device}
+
+Paper support and citation support largely agree: across models, the rank correlation between papers supported and total three-year citations is $0.89$ (Figure~\ref{fig:citation_support_and_intensity}).
+Citations per paper tell a different story (rank correlation with paper support $0.49$).
+Papers reporting Google TPU v3 and v4 receive a mean of $256$ and $392$ three-year citations, against $50$ for the V100 and $59$ for the A100, far above their medians of $33$ and $71$, so a few highly cited papers drive these means.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/s2orc/productivity/06_citation-support-by-model-per-paper-citation-intensity-by-model}
+    \caption{High \textbf{S2ORC} paper support does not necessarily translate to high citation support.
+    \textbf{Left}: Log-scale 3-year citations garnered by all papers reporting usage of various device models.
+    \textbf{Right}: Log-scale 3-year citations per paper reporting usage of model (citations per paper).}
+    \label{fig:citation_support_and_intensity}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/field_capacity/02_compute-fp32-memory-vram.pdf}
+    \caption{Median reported FP32 TFLOPS (left) and VRAM (right) per paper by field, for \textbf{S2ORC} (top) and \textbf{arXiv} (bottom).
+    Field-years with fewer than $10$ papers are omitted.}
+    \label{fig:field_medians}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/combined/field_capacity/03_compute-fp32-memory-vram.pdf}
+    \caption{Variance of $\log_2$ reported FP32 compute (left) and memory (right) per paper, split into device-count, per-device specification, and covariance terms, for \textbf{S2ORC} (top) and \textbf{arXiv} (bottom).
+    Years with fewer than $200$ papers are omitted.}
+    \label{fig:variance_decomposition}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.70\linewidth]{figures/combined/field_capacity/06_within-field-share-of-dispersion-compute-and-memory.pdf}
+    \caption{Within-field share of the Theil index of reported FP32 compute and memory, for \textbf{S2ORC} (solid) and \textbf{arXiv} (dashed).
+    Years with fewer than $200$ papers are omitted.}
+    \label{fig:theil_both}
+\end{figure}
+
+\input{tables/citations_robustness}
+\input{tables/citations_venue}
+\input{tables/citations_premium}
+\input{tables/citations_topic}
+\input{tables/citations_topic_fe}
+\input{tables/citations_ai}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/s2orc/citations/09_capacity-spread-citation-sample-implied-90-ile-vs-median-paper.pdf}
+    \caption{Slope versus spread in the citation sample, 2010--2022.
+    \textbf{Left}: P90/median ratio of reported FP32 capacity and memory by publication year.
+    \textbf{Right}: implied percentage difference in $1+i_3$ between the 90th-percentile and median paper, $100\{\exp(\hat\beta_t\log_2 r_t)-1\}$, combining the year-specific slope $\hat\beta_t$ (Figure~\ref{fig:citation_years}) with the year's ratio $r_t$.
+    Bars are $95\%$ intervals for $\hat\beta_t$, treating $r_t$ as fixed.}
+    \label{fig:slope_spread}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/s2orc/citations/05_one-year-citation-change-per-doubling-by-year.pdf}
+    \caption{Year-specific citation slopes with one-year citations, 2010--2024.
+    Coefficients from Equation~\ref{eq:citations} with $\log(1+i_1)$ as the outcome and capacity interacted with publication year, expressed as percentage differences in $1+i_1$ per doubling of FP32 capacity (circles) or memory (squares); $i_1$ counts citing papers published in the publication year and the following year.
+    The sample is $148{,}971$ papers; the median paper has $4$ one-year citations.
+    Bars are $95\%$ confidence intervals with standard errors clustered by field $\times$ year.}
+    \label{fig:citation_years_i1}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/s2orc/citations/04_citation-change-per-doubling-by-year-and-field.pdf}
+    \caption{Capacity--citation association by field and publication year, 2010--2022, as percentage differences in $1+i_3$ per doubling of reported memory (solid lines, circles) or FP32 capacity (faded lines, triangles).
+    Each point is the slope for one field, estimated on papers published in a centered three-year window (two years at the ends of the period) with publication-year fixed effects, for windows with at least $100$ papers; heteroskedasticity-robust standard errors.
+    Filled markers indicate a $95\%$ confidence interval excluding zero.}
+    \label{fig:citation_field_years}
+\end{figure}
+
+\end{document}

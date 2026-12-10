@@ -12,13 +12,12 @@ it for all users), or a local path given as the first argument.
 
     python -m accelscan.scripts.premium_build_cache   # a few minutes, local parts
 """
-import glob, io, sys, time
-from pathlib import Path
+import glob, sys, time
 import polars as pl
 from accelscan.config import OUTCOMES_PATH, PREMIUM_PATH
 from accelscan.paths import analytic_base, get_corpus, s3_uri
 from accelscan.registry import load_registry
-from accelscan.s3 import make_s3_client, storage_options
+from accelscan.s3 import storage_options, write_parquet
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else PREMIUM_PATH
 c = get_corpus('s2orc'); reg = load_registry(); so = storage_options()
@@ -59,13 +58,7 @@ meta = pl.concat(parts).unique('corpusid')
 
 out = (den.join(oc, on='corpusid', how='left').join(meta, on='corpusid', how='left')
        .rename({'i_5': 'citations_5y'}))
-if OUT.startswith('s3://'):
-    bucket, key = OUT.removeprefix('s3://').split('/', 1)
-    buf = io.BytesIO(); out.write_parquet(buf)
-    make_s3_client().put_object(Bucket=bucket, Key=key, Body=buf.getvalue())
-else:
-    Path(OUT).parent.mkdir(parents=True, exist_ok=True)
-    out.write_parquet(OUT)
+write_parquet(out, OUT)
 print(f'wrote {OUT}: {out.height:,} rows ({time.time()-t0:.0f}s)')
 print(out.select(pl.col('i_3').is_not_null().mean().alias('has_i3'),
                  pl.col('venue').is_not_null().mean().alias('has_venue'),

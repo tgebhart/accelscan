@@ -1,0 +1,1253 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.2.25)  1 DEC 2026 16:45
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**/projects/standard/funkr/gebhart/projects/rfunklab/accelscan/paper/main.tex
+(/projects/standard/funkr/gebhart/projects/rfunklab/accelscan/paper/main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/opt/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/opt/texlive/2025/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+) (/opt/texlive/2025/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+) (/opt/texlive/2025/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+ (/opt/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (/opt/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (/opt/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (/opt/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))) (/opt/texlive/2025/texmf-dist/tex/latex/psnfss/mathpazo.sty
+Package: mathpazo 2020/03/25 PSNFSS-v9.3 Palatino w/ Pazo Math (D.Puga, WaS) 
+\symupright=\mathgroup4
+) (/opt/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+ (/opt/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks19
+) (/opt/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (/opt/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks20
+) (/opt/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+\Gin@req@height=\dimen157
+\Gin@req@width=\dimen158
+) (/opt/texlive/2025/texmf-dist/tex/latex/natbib/natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip51
+\bibsep=\skip52
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count286
+) (/opt/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+ (/opt/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen159
+\captionmargin=\dimen160
+\caption@leftmargin=\dimen161
+\caption@rightmargin=\dimen162
+\caption@width=\dimen163
+\caption@indent=\dimen164
+\caption@parindent=\dimen165
+\caption@hangindent=\dimen166
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count287
+\c@continuedfloat=\count288
+) (/opt/texlive/2025/texmf-dist/tex/latex/floatrow/floatrow.sty
+Package: floatrow 2008/08/02 v0.3b floatrow: float package extension
+\c@float@type=\count289
+\float@exts=\toks21
+\float@box=\box53
+\@floatcapt=\box54
+Package floatrow Info: Modified float package code loaded on input line 455.
+Package floatrow Info: Modified rotfloat package code loaded on input line 473.
+\FR@everyfloat=\toks22
+\flrow@foot=\insert252
+\FB@wd=\dimen167
+\FBo@wd=\dimen168
+\FBc@wd=\dimen169
+\FBo@ht=\skip53
+\FBc@ht=\skip54
+\FBf@ht=\skip55
+\FBo@max=\skip56
+\FBc@max=\skip57
+\FBf@max=\skip58
+\c@FBl@b=\count290
+\floatbox@depth=\count291
+\c@FRobj=\count292
+\c@FRsobj=\count293
+\Xhsize=\skip59
+\sXhsize=\skip60
+\Zhsize=\skip61
+\sZhsize=\skip62
+\flrow@rowbox=\box55
+\FR@Zunitlength=\dimen170
+\c@FBcnt=\count294
+\FPOScnt=\count295
+\LTleft=\skip63
+\LTright=\skip64
+\LTleft=\skip65
+\LTright=\skip66
+\flrow@types=\toks23
+) (/opt/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+ppl on input line 116.
+ (/opt/texlive/2025/texmf-dist/tex/latex/psnfss/t1ppl.fd
+File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
+)) (/opt/texlive/2025/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/opt/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/opt/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/opt/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks24
+\pgfutil@tempdima=\dimen171
+\pgfutil@tempdimb=\dimen172
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box56
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/opt/texlive/2025/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/opt/texlive/2025/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/opt/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks25
+\pgfkeys@temptoks=\toks26
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks27
+))
+\pgf@x=\dimen173
+\pgf@y=\dimen174
+\pgf@xa=\dimen175
+\pgf@ya=\dimen176
+\pgf@xb=\dimen177
+\pgf@yb=\dimen178
+\pgf@xc=\dimen179
+\pgf@yc=\dimen180
+\pgf@xd=\dimen181
+\pgf@yd=\dimen182
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count296
+\c@pgf@countb=\count297
+\c@pgf@countc=\count298
+\c@pgf@countd=\count299
+\t@pgf@toka=\toks28
+\t@pgf@tokb=\toks29
+\t@pgf@tokc=\toks30
+\pgf@sys@id@count=\count300
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+))) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count301
+\pgfsyssoftpath@bigbuffer@items=\count302
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/opt/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (/opt/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (/opt/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen183
+\pgfmath@count=\count303
+\pgfmath@box=\box57
+\pgfmath@toks=\toks31
+\pgfmath@stack@operand=\toks32
+\pgfmath@stack@operation=\toks33
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count304
+)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen184
+\pgf@picmaxx=\dimen185
+\pgf@picminy=\dimen186
+\pgf@picmaxy=\dimen187
+\pgf@pathminx=\dimen188
+\pgf@pathmaxx=\dimen189
+\pgf@pathminy=\dimen190
+\pgf@pathmaxy=\dimen191
+\pgf@xx=\dimen192
+\pgf@xy=\dimen193
+\pgf@yx=\dimen194
+\pgf@yy=\dimen195
+\pgf@zx=\dimen196
+\pgf@zy=\dimen197
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen198
+\pgf@path@lasty=\dimen199
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen256
+\pgf@shorten@start@additional=\dimen257
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box58
+\pgf@hbox=\box59
+\pgf@layerbox@main=\box60
+\pgf@picture@serial@count=\count305
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen258
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen259
+\pgf@pt@y=\dimen260
+\pgf@pt@temp=\dimen261
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen262
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen263
+\pgf@sys@shading@range@num=\count306
+\pgf@shadingcount=\count307
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box61
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box62
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen264
+\pgf@nodesepend=\dimen265
+) (/opt/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (/opt/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/opt/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/opt/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/opt/texlive/2025/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/opt/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen266
+\pgffor@skip=\dimen267
+\pgffor@stack=\toks34
+\pgffor@toks=\toks35
+)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count308
+\pgfplotmarksize=\dimen268
+)
+\tikz@lastx=\dimen269
+\tikz@lasty=\dimen270
+\tikz@lastxsaved=\dimen271
+\tikz@lastysaved=\dimen272
+\tikz@lastmovetox=\dimen273
+\tikz@lastmovetoy=\dimen274
+\tikzleveldistance=\dimen275
+\tikzsiblingdistance=\dimen276
+\tikz@figbox=\box63
+\tikz@figbox@bg=\box64
+\tikz@tempbox=\box65
+\tikz@tempbox@bg=\box66
+\tikztreelevel=\count309
+\tikznumberofchildren=\count310
+\tikznumberofcurrentchild=\count311
+\tikz@fig@count=\count312
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count313
+\pgfmatrixcurrentcolumn=\count314
+\pgf@matrix@numberofcolumns=\count315
+)
+\tikz@expandcount=\count316
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/opt/texlive/2025/texmf-dist/tex/latex/preprint/authblk.sty
+Package: authblk 2001/02/27 1.3 (PWD)
+\affilsep=\skip67
+\@affilsep=\skip68
+\c@Maxaffil=\count317
+\c@authors=\count318
+\c@affil=\count319
+) (/opt/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen277
+\lightrulewidth=\dimen278
+\cmidrulewidth=\dimen279
+\belowrulesep=\dimen280
+\belowbottomsep=\dimen281
+\aboverulesep=\dimen282
+\abovetopsep=\dimen283
+\cmidrulesep=\dimen284
+\cmidrulekern=\dimen285
+\defaultaddspace=\dimen286
+\@cmidla=\count320
+\@cmidlb=\count321
+\@aboverulesep=\dimen287
+\@belowrulesep=\dimen288
+\@thisruleclass=\count322
+\@lastruleclass=\count323
+\@thisrulewidth=\dimen289
+) (/opt/texlive/2025/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip69
+\multirow@cntb=\count324
+\multirow@dima=\skip70
+\bigstrutjot=\dimen290
+) (./packages.tex (/opt/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip71
+
+For additional information on amsmath, use the `?' option.
+(/opt/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (/opt/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks36
+\ex@=\dimen291
+)) (/opt/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen292
+) (/opt/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count325
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count326
+\leftroot@=\count327
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count328
+\DOTSCASE@=\count329
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box67
+\strutbox@=\box68
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen293
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count330
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count331
+\dotsspace@=\muskip17
+\c@parentequation=\count332
+\dspbrk@lvl=\count333
+\tag@help=\toks37
+\row@=\count334
+\column@=\count335
+\maxfields@=\count336
+\andhelp@=\toks38
+\eqnshift@=\dimen294
+\alignsep@=\dimen295
+\tagshift@=\dimen296
+\tagwidth@=\dimen297
+\totwidth@=\dimen298
+\lineht@=\dimen299
+\@envbody=\toks39
+\multlinegap=\skip72
+\multlinetaggap=\skip73
+\mathdisplay@stack=\toks40
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+) (/opt/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup5
+\symAMSb=\mathgroup6
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+) (/opt/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+) (/opt/texlive/2025/texmf-dist/tex/latex/tools/bm.sty
+Package: bm 2025/10/21 v1.2g Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup7
+\symboldletters=\mathgroup8
+\symboldsymbols=\mathgroup9
+Package bm Info: No bold for \OMX/zplm/m/n, using \pmb.
+\symboldupright=\mathgroup10
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+) (/opt/texlive/2025/texmf-dist/tex/latex/stmaryrd/stmaryrd.sty
+Package: stmaryrd 1994/03/03 St Mary's Road symbol package
+\symstmry=\mathgroup11
+LaTeX Font Info:    Overwriting symbol font `stmry' in version `bold'
+(Font)                  U/stmry/m/n --> U/stmry/b/n on input line 89.
+) (/opt/texlive/2025/texmf-dist/tex/latex/units/nicefrac.sty
+Package: nicefrac 1998/08/04 v0.9b Nice fractions
+\L@UnitsRaiseDisplaystyle=\skip74
+\L@UnitsRaiseTextstyle=\skip75
+\L@UnitsRaiseScriptstyle=\skip76
+ (/opt/texlive/2025/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)) (/opt/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2025/07/09 v3.2b Micro-typographical refinements (RS)
+ (/opt/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count337
+)
+\MT@toks=\toks41
+\MT@tempbox=\box69
+\MT@count=\count338
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1087.
+LaTeX Info: Redefining \leftprotrusion on input line 1088.
+\MT@prot@toks=\toks42
+LaTeX Info: Redefining \rightprotrusion on input line 1107.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen300
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count339
+ (/opt/texlive/2025/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+File: microtype-pdftex.def 2025/07/09 v3.2b Definitions specific to pdftex (RS)
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip77
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+ (/opt/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2025/07/09 v3.2b microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+) (/opt/texlive/2025/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+\wrapoverhang=\dimen301
+\WF@size=\dimen302
+\c@WF@wrappedlines=\count340
+\WF@box=\box70
+\WF@everypar=\toks43
+Package: wrapfig 2003/01/31  v 3.6
+) (/opt/texlive/2025/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks44
+\thm@bodyfont=\toks45
+\thm@headfont=\toks46
+\thm@notefont=\toks47
+\thm@headpunct=\toks48
+\thm@preskip=\skip78
+\thm@postskip=\skip79
+\thm@headsep=\skip80
+\dth@everypar=\toks49
+) (/opt/texlive/2025/texmf-dist/tex/latex/bbm-macros/bbm.sty
+Package: bbm 1999/03/15 V 1.2 provides fonts for set symbols - TH
+LaTeX Font Info:    Overwriting math alphabet `\mathbbm' in version `bold'
+(Font)                  U/bbm/m/n --> U/bbm/bx/n on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathbbmss' in version `bold'
+(Font)                  U/bbmss/m/n --> U/bbmss/bx/n on input line 35.
+) (/opt/texlive/2025/texmf-dist/tex/latex/tools/array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen303
+\ar@mcellbox=\box71
+\extrarowheight=\dimen304
+\NC@list=\toks50
+\extratabsurround=\skip81
+\backup@length=\skip82
+\ar@cellbox=\box72
+) (/opt/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
+ (/opt/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (/opt/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (/opt/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (/opt/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (/opt/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (/opt/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+ (/opt/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (/opt/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (/opt/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count341
+) (/opt/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen305
+\Hy@linkcounter=\count342
+\Hy@pagecounter=\count343
+ (/opt/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (/opt/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count344
+ (/opt/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4072.
+Package hyperref Info: Hyper figures OFF on input line 4201.
+Package hyperref Info: Link nesting OFF on input line 4206.
+Package hyperref Info: Hyper index ON on input line 4209.
+Package hyperref Info: Plain pages OFF on input line 4216.
+Package hyperref Info: Backreferencing OFF on input line 4221.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4468.
+\c@Hy@tempcnt=\count345
+ (/opt/texlive/2025/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4807.
+\XeTeXLinkMargin=\dimen306
+ (/opt/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (/opt/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count346
+\Field@Width=\dimen307
+\Fld@charsize=\dimen308
+Package hyperref Info: Hyper figures OFF on input line 6084.
+Package hyperref Info: Link nesting OFF on input line 6089.
+Package hyperref Info: Hyper index ON on input line 6092.
+Package hyperref Info: backreferencing OFF on input line 6099.
+Package hyperref Info: Link coloring ON on input line 6102.
+Package hyperref Info: Link coloring with OCG OFF on input line 6109.
+Package hyperref Info: PDF/A mode OFF on input line 6114.
+\Hy@abspage=\count347
+\c@Item=\count348
+\c@Hfootnote=\count349
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (/opt/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
+\Fld@listcount=\count350
+\c@bookmark@seq@number=\count351
+ (/opt/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (/opt/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip83
+) (/opt/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
+ (/opt/texlive/2025/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count352
+\calc@Bcount=\count353
+\calc@Adimen=\dimen309
+\calc@Bdimen=\dimen310
+\calc@Askip=\skip84
+\calc@Bskip=\skip85
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count354
+\calc@Cskip=\skip86
+) (/opt/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count355
+\l_MT_multwidth_dim=\dimen311
+\origjot=\skip87
+\l_MT_shortvdotswithinadjustabove_dim=\dimen312
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen313
+\l_MT_above_intertext_sep=\dimen314
+\l_MT_below_intertext_sep=\dimen315
+\l_MT_above_shortintertext_sep=\dimen316
+\l_MT_below_shortintertext_sep=\dimen317
+\xmathstrut@box=\box73
+\xmathstrut@dim=\dimen318
+) (/opt/texlive/2025/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip88
+\LTright=\skip89
+\LTpre=\skip90
+\LTpost=\skip91
+\LTchunksize=\count356
+\LTcapwidth=\dimen319
+\LT@head=\box74
+\LT@firsthead=\box75
+\LT@foot=\box76
+\LT@lastfoot=\box77
+\LT@gbox=\box78
+\LT@cols=\count357
+\LT@rows=\count358
+\c@LT@tables=\count359
+\c@LT@chunks=\count360
+\LT@p@ftn=\toks51
+) (/opt/texlive/2025/texmf-dist/tex/latex/threeparttable/threeparttable.sty
+Package: threeparttable 2003/06/13  v 3.0
+\@tempboxb=\box79
+) (/opt/texlive/2025/texmf-dist/tex/latex/threeparttablex/threeparttablex.sty
+Package: threeparttablex 2013/07/23 v0.3 by daleif
+ (/opt/texlive/2025/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+ (/opt/texlive/2025/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\TPTL@width=\skip92
+) (/opt/texlive/2025/texmf-dist/tex/latex/jknapltx/mathrsfs.sty
+Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
+\symrsfs=\mathgroup12
+) (/opt/texlive/2025/texmf-dist/tex/latex/algorithms/algorithm.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating environment
+\c@algorithm=\count361
+) (/opt/texlive/2025/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+Package: algpseudocode 
+ (/opt/texlive/2025/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count362
+\c@ALG@rem=\count363
+\c@ALG@nested=\count364
+\ALG@tlm=\skip93
+\ALG@thistlm=\skip94
+\c@ALG@Lnr=\count365
+\c@ALG@blocknr=\count366
+\c@ALG@storecount=\count367
+\c@ALG@tmpcounter=\count368
+\ALG@tmplength=\skip95
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/thmtools.sty
+Package: thmtools 2023/05/04 v0.76
+\thmt@toks=\toks52
+\c@thmt@dummyctr=\count369
+ (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/thm-patch.sty
+Package: thm-patch 2023/05/04 v0.76
+ (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/parseargs.sty
+Package: parseargs 2023/05/04 v0.76
+\@parsespec=\toks53
+)) (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/thm-kv.sty
+Package: thm-kv 2023/05/04 v0.76
+Package thm-kv Info: Theorem names will be uppercased on input line 42.
+Package thm-kv Info: kvsetkeys patch (v1.16 or later) on input line 158.
+) (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/thm-autoref.sty
+Package: thm-autoref 2023/05/04 v0.76
+ (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/aliasctr.sty
+Package: aliasctr 2023/05/04 v0.76
+)) (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/thm-listof.sty
+Package: thm-listof 2023/05/04 v0.76
+) (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/thm-restate.sty
+Package: thm-restate 2023/05/04 v0.76
+) (/opt/texlive/2025/texmf-dist/tex/latex/thmtools/thm-amsthm.sty
+Package: thm-amsthm 2023/05/04 v0.76
+\thmt@style@headstyle=\toks54
+)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.markings.code.tex (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.code.tex (/opt/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen320
+\pgfdecoratedremainingdistance=\dimen321
+\pgfdecoratedinputsegmentcompleteddistance=\dimen322
+\pgfdecoratedinputsegmentremainingdistance=\dimen323
+\pgf@decorate@distancetomove=\dimen324
+\pgf@decorate@repeatstate=\count370
+\pgfdecorationsegmentamplitude=\dimen325
+\pgfdecorationsegmentlength=\dimen326
+)
+\tikz@lib@dec@box=\box80
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.markings.code.tex)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box81
+\pgf@layerboxsaved@background=\box82
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.code.tex
+File: tikzlibraryshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex
+File: pgflibraryshapes.misc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.arrows.code.tex
+File: tikzlibraryshapes.arrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.arrows.code.tex
+File: pgflibraryshapes.arrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.multipart.code.tex
+File: pgflibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodepartlowerbox=\box83
+\pgfnodeparttwobox=\box84
+\pgfnodepartthreebox=\box85
+\pgfnodepartfourbox=\box86
+\pgfnodeparttwentybox=\box87
+\pgfnodepartnineteenbox=\box88
+\pgfnodeparteighteenbox=\box89
+\pgfnodepartseventeenbox=\box90
+\pgfnodepartsixteenbox=\box91
+\pgfnodepartfifteenbox=\box92
+\pgfnodepartfourteenbox=\box93
+\pgfnodepartthirteenbox=\box94
+\pgfnodeparttwelvebox=\box95
+\pgfnodepartelevenbox=\box96
+\pgfnodeparttenbox=\box97
+\pgfnodepartninebox=\box98
+\pgfnodeparteightbox=\box99
+\pgfnodepartsevenbox=\box100
+\pgfnodepartsixbox=\box101
+\pgfnodepartfivebox=\box102
+))) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshadows.code.tex
+File: tikzlibraryshadows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings.code.tex
+File: pgflibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.code.tex
+File: pgflibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\arrowsize=\dimen327
+)) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryautomata.code.tex
+File: tikzlibraryautomata.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/latex/tikz-cd/tikz-cd.sty
+Package: tikz-cd 2021/05/04 v1.0 Commutative diagrams with TikZ
+ (/opt/texlive/2025/texmf-dist/tex/generic/tikz-cd/tikzlibrarycd.code.tex (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarymatrix.code.tex
+File: tikzlibrarymatrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryquotes.code.tex
+File: tikzlibraryquotes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/opt/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen328
+\pgfarrowlength=\dimen329
+\pgfarrowwidth=\dimen330
+\pgfarrowlinewidth=\dimen331
+)))) (./commands.tex
+\c@desccount=\count371
+\c@theorem=\count372
+\c@question=\count373
+\c@conjecture=\count374
+\c@definition=\count375
+\c@claim=\count376
+) (/opt/texlive/2025/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box103
+\beforetitleunit=\skip96
+\aftertitleunit=\skip97
+\ttl@plus=\dimen332
+\ttl@minus=\dimen333
+\ttl@toksa=\toks55
+\titlewidth=\dimen334
+\titlewidthlast=\dimen335
+\titlewidthfirst=\dimen336
+) (/opt/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count377
+) (./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+ (/opt/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count378
+\scratchdimen=\dimen337
+\scratchbox=\box104
+\nofMPsegments=\count379
+\nofMParguments=\count380
+\everyMPshowfont=\toks56
+\MPscratchCnt=\count381
+\MPscratchDim=\dimen338
+\MPnumerator=\count382
+\makeMPintoPDFobject=\count383
+\everyMPtoPDFconversion=\toks57
+) (/opt/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (/opt/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(72.26999pt, 469.75502pt, 72.26999pt)
+* v-part:(T,H,B)=(72.26999pt, 650.43001pt, 72.26999pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=469.75502pt
+* \textheight=650.43001pt
+* \oddsidemargin=0.0pt
+* \evensidemargin=0.0pt
+* \topmargin=-37.0pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=65.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: floatrow package is loaded.
+Package caption Info: floatrow package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: longtable package is loaded.
+(/opt/texlive/2025/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: Fixing longtable code of `floatrow' package.
+Package caption Info: threeparttable package is loaded.
+Package caption Info: wrapfig package is loaded.
+Package caption Info: End \AtBeginDocument code.
+ (/opt/texlive/2025/texmf-dist/tex/latex/floatrow/fr-longtable.sty
+Package: fr-longtable 2007/11/28 v0.1b (beta) floatrow: additions for longtable
+\flrow@LT@lasthead=\box105
+\flrow@LT@prelastfoot=\box106
+\c@FBLTpage=\count384
+)
+LaTeX Info: Redefining \microtypecontext on input line 44.
+Package microtype Info: Applying patch `item' on input line 44.
+Package microtype Info: Applying patch `toc' on input line 44.
+Package microtype Info: Applying patch `eqnum' on input line 44.
+
+
+Package microtype Warning: Unable to apply patch `footnote' on input line 44.
+
+Package microtype Info: Applying patch `verbatim' on input line 44.
+LaTeX Info: Redefining \microtypesetup on input line 44.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+(/opt/texlive/2025/texmf-dist/tex/latex/microtype/mt-ppl.cfg
+File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
+)
+Package hyperref Info: Link coloring ON on input line 44.
+ (./main.out) (./main.out)
+\@outlinefile=\write4
+\openout4 = `main.out'.
+
+LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/psnfss/ot1ppl.fd
+File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
+)
+LaTeX Font Info:    Trying to load font information for OML+zplm on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/psnfss/omlzplm.fd
+File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/psnfss/omszplm.fd
+File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/psnfss/omxzplm.fd
+File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/psnfss/ot1zplm.fd
+File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zplm' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 9.37807pt on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 7.29405pt on input line 50.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 50.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 9.37807pt on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 7.29405pt on input line 50.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 50.
+LaTeX Font Info:    Trying to load font information for U+stmry on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/stmaryrd/Ustmry.fd)
+LaTeX Font Info:    Trying to load font information for U+rsfs on input line 50.
+ (/opt/texlive/2025/texmf-dist/tex/latex/jknapltx/ursfs.fd
+File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
+)
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 10.42007pt on input line 77.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 7.91925pt on input line 77.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 6.25204pt on input line 77.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 10.42007pt on input line 77.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 7.91925pt on input line 77.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 6.25204pt on input line 77.
+ [1
+
+{/opt/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/opt/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2] [3]
+<figures/accelerator_usage.pdf, id=267, 881.7703pt x 507.85231pt>
+File: figures/accelerator_usage.pdf Graphic file (type pdf)
+<use figures/accelerator_usage.pdf>
+Package pdftex.def Info: figures/accelerator_usage.pdf  used on input line 186.
+(pdftex.def)             Requested size: 422.77664pt x 243.49512pt.
+ [4]
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 8.33606pt on input line 220.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 8.33606pt on input line 220.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [5{/opt/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./figures/accelerator_usage.pdf>] (./tables/registry_composition.tex) [6] (./tables/matching_conventions.tex
+Overfull \hbox (6.16525pt too wide) in paragraph at lines 5--26
+ [][] 
+ []
+
+) [7] [8] (./tables/estimating_compute_capacity.tex) [9]
+<figures/s2orc/trends/02_s2orc.pdf, id=432, 449.34436pt x 248.69821pt>
+File: figures/s2orc/trends/02_s2orc.pdf Graphic file (type pdf)
+<use figures/s2orc/trends/02_s2orc.pdf>
+Package pdftex.def Info: figures/s2orc/trends/02_s2orc.pdf  used on input line 428.
+(pdftex.def)             Requested size: 230.18253pt x 127.39983pt.
+<figures/arxiv/trends/02_arxiv.pdf, id=433, 477.2298pt x 248.43063pt>
+File: figures/arxiv/trends/02_arxiv.pdf Graphic file (type pdf)
+<use figures/arxiv/trends/02_arxiv.pdf>
+Package pdftex.def Info: figures/arxiv/trends/02_arxiv.pdf  used on input line 429.
+(pdftex.def)             Requested size: 230.18253pt x 119.82533pt.
+ [10 <./figures/s2orc/trends/02_s2orc.pdf> <./figures/arxiv/trends/02_arxiv.pdf>] [11]
+<figures/s2orc/trends/04_s2orc-accelerator-reporting-prevalence-s2orc-accelerator-use-by-field.pdf, id=566, 605.37648pt x 209.02357pt>
+File: figures/s2orc/trends/04_s2orc-accelerator-reporting-prevalence-s2orc-accelerator-use-by-field.pdf Graphic file (type pdf)
+<use figures/s2orc/trends/04_s2orc-accelerator-reporting-prevalence-s2orc-accelerator-use-by-field.pdf>
+Package pdftex.def Info: figures/s2orc/trends/04_s2orc-accelerator-reporting-prevalence-s2orc-accelerator-use-by-field.pdf  used on input line 562.
+(pdftex.def)             Requested size: 446.26582pt x 154.08496pt.
+<figures/arxiv/trends/03_arxiv-accelerator-reporting-prevalence-arxiv-accelerator-use-by-field.pdf, id=567, 621.76921pt x 209.02357pt>
+File: figures/arxiv/trends/03_arxiv-accelerator-reporting-prevalence-arxiv-accelerator-use-by-field.pdf Graphic file (type pdf)
+<use figures/arxiv/trends/03_arxiv-accelerator-reporting-prevalence-arxiv-accelerator-use-by-field.pdf>
+Package pdftex.def Info: figures/arxiv/trends/03_arxiv-accelerator-reporting-prevalence-arxiv-accelerator-use-by-field.pdf  used on input line 563.
+(pdftex.def)             Requested size: 446.26582pt x 150.02481pt.
+ [12] [13 <./figures/s2orc/trends/04_s2orc-accelerator-reporting-prevalence-s2orc-accelerator-use-by-field.pdf> <./figures/arxiv/trends/03_arxiv-accelerator-reporting-prevalence-arxiv-accelerator-use-by-field.pdf>]
+<figures/s2orc/ai_share/01_papers-reporting-accelerator-use.pdf, id=721, 454.0485pt x 252.38557pt>
+File: figures/s2orc/ai_share/01_papers-reporting-accelerator-use.pdf Graphic file (type pdf)
+<use figures/s2orc/ai_share/01_papers-reporting-accelerator-use.pdf>
+Package pdftex.def Info: figures/s2orc/ai_share/01_papers-reporting-accelerator-use.pdf  used on input line 604.
+(pdftex.def)             Requested size: 305.33789pt x 169.72902pt.
+ [14 <./figures/s2orc/ai_share/01_papers-reporting-accelerator-use.pdf>]
+<figures/combined/01_paper-reporting-extraction-funnel-reporting-specificity-for.pdf, id=778, 760.21687pt x 245.80096pt>
+File: figures/combined/01_paper-reporting-extraction-funnel-reporting-specificity-for.pdf Graphic file (type pdf)
+<use figures/combined/01_paper-reporting-extraction-funnel-reporting-specificity-for.pdf>
+Package pdftex.def Info: figures/combined/01_paper-reporting-extraction-funnel-reporting-specificity-for.pdf  used on input line 619.
+(pdftex.def)             Requested size: 446.26582pt x 144.29369pt.
+<figures/combined/01_paper-support-per-year-of-observable-device-history.pdf, id=780, 606.16054pt x 245.15857pt>
+File: figures/combined/01_paper-support-per-year-of-observable-device-history.pdf Graphic file (type pdf)
+<use figures/combined/01_paper-support-per-year-of-observable-device-history.pdf>
+Package pdftex.def Info: figures/combined/01_paper-support-per-year-of-observable-device-history.pdf  used on input line 636.
+(pdftex.def)             Requested size: 446.26582pt x 180.49051pt.
+<figures/combined/field_capacity/07_datacenter-and-consumer-devices-in-papers-reporting-accelerator-use.pdf, id=782, 676.41925pt x 258.25851pt>
+File: figures/combined/field_capacity/07_datacenter-and-consumer-devices-in-papers-reporting-accelerator-use.pdf Graphic file (type pdf)
+<use figures/combined/field_capacity/07_datacenter-and-consumer-devices-in-papers-reporting-accelerator-use.pdf>
+Package pdftex.def Info: figures/combined/field_capacity/07_datacenter-and-consumer-devices-in-papers-reporting-accelerator-use.pdf  used on input line 654.
+(pdftex.def)             Requested size: 446.26582pt x 170.38808pt.
+ [15 <./figures/combined/01_paper-reporting-extraction-funnel-reporting-specificity-for.pdf>] [16 <./figures/combined/01_paper-support-per-year-of-observable-device-history.pdf> <./figures/combined/field_capacity/07_datacenter-and-consumer-devices-in-papers-reporting-accelerator-use.pdf>]
+<figures/combined/02_s2orc-arxiv.pdf, id=960, 603.66777pt x 285.8429pt>
+File: figures/combined/02_s2orc-arxiv.pdf Graphic file (type pdf)
+<use figures/combined/02_s2orc-arxiv.pdf>
+Package pdftex.def Info: figures/combined/02_s2orc-arxiv.pdf  used on input line 678.
+(pdftex.def)             Requested size: 446.26582pt x 211.31107pt.
+<figures/combined/01_compute-fp32-tflops-memory-vram.pdf, id=965, 705.5492pt x 209.01573pt>
+File: figures/combined/01_compute-fp32-tflops-memory-vram.pdf Graphic file (type pdf)
+<use figures/combined/01_compute-fp32-tflops-memory-vram.pdf>
+Package pdftex.def Info: figures/combined/01_compute-fp32-tflops-memory-vram.pdf  used on input line 717.
+(pdftex.def)             Requested size: 446.26582pt x 132.20683pt.
+ [17 <./figures/combined/02_s2orc-arxiv.pdf>]
+<figures/combined/field_capacity/01_compute-fp32-memory-vram.pdf, id=1052, 576.43616pt x 426.14928pt>
+File: figures/combined/field_capacity/01_compute-fp32-memory-vram.pdf Graphic file (type pdf)
+<use figures/combined/field_capacity/01_compute-fp32-memory-vram.pdf>
+Package pdftex.def Info: figures/combined/field_capacity/01_compute-fp32-memory-vram.pdf  used on input line 739.
+(pdftex.def)             Requested size: 446.26582pt x 329.93063pt.
+<figures/combined/field_capacity/04_compute-fp32-memory-vram.pdf, id=1056, 641.51933pt x 274.38226pt>
+File: figures/combined/field_capacity/04_compute-fp32-memory-vram.pdf Graphic file (type pdf)
+<use figures/combined/field_capacity/04_compute-fp32-memory-vram.pdf>
+Package pdftex.def Info: figures/combined/field_capacity/04_compute-fp32-memory-vram.pdf  used on input line 764.
+(pdftex.def)             Requested size: 446.26582pt x 190.87305pt.
+<figures/s2orc/capacity/09_compute-inequality-decomposed.pdf, id=1060, 543.2022pt x 291.89915pt>
+File: figures/s2orc/capacity/09_compute-inequality-decomposed.pdf Graphic file (type pdf)
+<use figures/s2orc/capacity/09_compute-inequality-decomposed.pdf>
+Package pdftex.def Info: figures/s2orc/capacity/09_compute-inequality-decomposed.pdf  used on input line 783.
+(pdftex.def)             Requested size: 352.31625pt x 189.32687pt.
+ [18 <./figures/combined/01_compute-fp32-tflops-memory-vram.pdf>] [19 <./figures/combined/field_capacity/01_compute-fp32-memory-vram.pdf>] [20 <./figures/combined/field_capacity/04_compute-fp32-memory-vram.pdf> <./figures/s2orc/capacity/09_compute-inequality-decomposed.pdf>]
+<figures/s2orc/citations_premium/01_citation-premium-for-reported-use-by-field-citation-premium-for.pdf, id=1349, 881.4443pt x 368.01758pt>
+File: figures/s2orc/citations_premium/01_citation-premium-for-reported-use-by-field-citation-premium-for.pdf Graphic file (type pdf)
+<use figures/s2orc/citations_premium/01_citation-premium-for-reported-use-by-field-citation-premium-for.pdf>
+Package pdftex.def Info: figures/s2orc/citations_premium/01_citation-premium-for-reported-use-by-field-citation-premium-for.pdf  used on input line 807.
+(pdftex.def)             Requested size: 469.75502pt x 196.12654pt.
+ (./tables/citations_main.tex) [21 <./figures/s2orc/citations_premium/01_citation-premium-for-reported-use-by-field-citation-premium-for.pdf>]
+<figures/s2orc/citations/02_compute-memory.pdf, id=1432, 868.29613pt x 324.89143pt>
+File: figures/s2orc/citations/02_compute-memory.pdf Graphic file (type pdf)
+<use figures/s2orc/citations/02_compute-memory.pdf>
+Package pdftex.def Info: figures/s2orc/citations/02_compute-memory.pdf  used on input line 830.
+(pdftex.def)             Requested size: 446.26582pt x 166.98135pt.
+ [22]
+<figures/s2orc/citations/03_citation-change-per-doubling-by-field-citation-change-per-doubling-by.pdf, id=1451, 882.16454pt x 368.01758pt>
+File: figures/s2orc/citations/03_citation-change-per-doubling-by-field-citation-change-per-doubling-by.pdf Graphic file (type pdf)
+<use figures/s2orc/citations/03_citation-change-per-doubling-by-field-citation-change-per-doubling-by.pdf>
+Package pdftex.def Info: figures/s2orc/citations/03_citation-change-per-doubling-by-field-citation-change-per-doubling-by.pdf  used on input line 886.
+(pdftex.def)             Requested size: 469.75502pt x 195.96931pt.
+ [23 <./figures/s2orc/citations/02_compute-memory.pdf>]
+<figures/s2orc/citations/06_citation-change-per-doubling-by-year-and-field.pdf, id=1537, 659.40646pt x 368.01758pt>
+File: figures/s2orc/citations/06_citation-change-per-doubling-by-year-and-field.pdf Graphic file (type pdf)
+<use figures/s2orc/citations/06_citation-change-per-doubling-by-year-and-field.pdf>
+Package pdftex.def Info: figures/s2orc/citations/06_citation-change-per-doubling-by-year-and-field.pdf  used on input line 911.
+(pdftex.def)             Requested size: 422.77664pt x 235.96283pt.
+<figures/s2orc/citations/07_adoption-2010-and-2025-median-capacity-2025.pdf, id=1540, 783.35753pt x 265.07062pt>
+File: figures/s2orc/citations/07_adoption-2010-and-2025-median-capacity-2025.pdf Graphic file (type pdf)
+<use figures/s2orc/citations/07_adoption-2010-and-2025-median-capacity-2025.pdf>
+Package pdftex.def Info: figures/s2orc/citations/07_adoption-2010-and-2025-median-capacity-2025.pdf  used on input line 930.
+(pdftex.def)             Requested size: 469.75502pt x 158.9546pt.
+ (./main.bbl [24 <./figures/s2orc/citations/03_citation-change-per-doubling-by-field-citation-change-per-doubling-by.pdf>] [25 <./figures/s2orc/citations/06_citation-change-per-doubling-by-year-and-field.pdf> <./figures/s2orc/citations/07_adoption-2010-and-2025-median-capacity-2025.pdf>]
+Underfull \hbox (badness 4048) in paragraph at lines 76--80
+[]\T1/ppl/m/n/10 (+20) Epoch AI.  Data on Ma-chine Learn-ing Hard-ware, 7 2026.  URL [][]$\T1/cmtt/m/n/10 https : / / epoch . ai / data /
+ []
+
+[26] [27]) (./tables/example_prompt.tex)
+<figures/s2orc/capacity/12_reported-use-tflops-fp32.pdf, id=1780, 544.42648pt x 172.88857pt>
+File: figures/s2orc/capacity/12_reported-use-tflops-fp32.pdf Graphic file (type pdf)
+<use figures/s2orc/capacity/12_reported-use-tflops-fp32.pdf>
+Package pdftex.def Info: figures/s2orc/capacity/12_reported-use-tflops-fp32.pdf  used on input line 962.
+(pdftex.def)             Requested size: 399.29463pt x 126.8038pt.
+<figures/arxiv/capacity/11_figure.pdf, id=1781, 568.27492pt x 173.12445pt>
+File: figures/arxiv/capacity/11_figure.pdf Graphic file (type pdf)
+<use figures/arxiv/capacity/11_figure.pdf>
+Package pdftex.def Info: figures/arxiv/capacity/11_figure.pdf  used on input line 963.
+(pdftex.def)             Requested size: 399.29463pt x 121.64857pt.
+ (./tables/growth_s2orc.tex) (./tables/growth_arxiv.tex)
+<figures/combined/adoption_growth/01_growth-of-reported-accelerator-use-by-field-and-period.pdf, id=1782, 785.25812pt x 329.08311pt>
+File: figures/combined/adoption_growth/01_growth-of-reported-accelerator-use-by-field-and-period.pdf Graphic file (type pdf)
+<use figures/combined/adoption_growth/01_growth-of-reported-accelerator-use-by-field-and-period.pdf>
+Package pdftex.def Info: figures/combined/adoption_growth/01_growth-of-reported-accelerator-use-by-field-and-period.pdf  used on input line 973.
+(pdftex.def)             Requested size: 446.26582pt x 187.01692pt.
+ (./tables/growth_s2orc_periods.tex) (./tables/growth_arxiv_periods.tex) (./tables/topic_growth.tex
+Underfull \hbox (badness 1337) in paragraph at lines 11--11
+[]|\T1/ppl/m/n/8 (+20) Medical im-age anal-y-sis and foun-da-tion
+ []
+
+)
+<figures/s2orc/capacity/02_compute-fp32-tflops-memory-vram.pdf, id=1791, 635.225pt x 288.51273pt>
+File: figures/s2orc/capacity/02_compute-fp32-tflops-memory-vram.pdf Graphic file (type pdf)
+<use figures/s2orc/capacity/02_compute-fp32-tflops-memory-vram.pdf>
+Package pdftex.def Info: figures/s2orc/capacity/02_compute-fp32-tflops-memory-vram.pdf  used on input line 987.
+(pdftex.def)             Requested size: 446.26582pt x 202.68831pt.
+<figures/arxiv/capacity/02_compute-fp32-tflops-memory-vram.pdf, id=1792, 635.225pt x 288.51273pt>
+File: figures/arxiv/capacity/02_compute-fp32-tflops-memory-vram.pdf Graphic file (type pdf)
+<use figures/arxiv/capacity/02_compute-fp32-tflops-memory-vram.pdf>
+Package pdftex.def Info: figures/arxiv/capacity/02_compute-fp32-tflops-memory-vram.pdf  used on input line 997.
+(pdftex.def)             Requested size: 446.26582pt x 202.68831pt.
+<figures/s2orc/capacity/11_compute-fp32-memory-vram.pdf, id=1793, 598.63248pt x 296.06328pt>
+File: figures/s2orc/capacity/11_compute-fp32-memory-vram.pdf Graphic file (type pdf)
+<use figures/s2orc/capacity/11_compute-fp32-memory-vram.pdf>
+Package pdftex.def Info: figures/s2orc/capacity/11_compute-fp32-memory-vram.pdf  used on input line 1007.
+(pdftex.def)             Requested size: 446.26582pt x 220.7097pt.
+ (./tables/device_shares.tex)
+<figures/combined/field_capacity/05_compute-fp32-memory-vram.pdf, id=1794, 641.06769pt x 274.38226pt>
+File: figures/combined/field_capacity/05_compute-fp32-memory-vram.pdf Graphic file (type pdf)
+<use figures/combined/field_capacity/05_compute-fp32-memory-vram.pdf>
+Package pdftex.def Info: figures/combined/field_capacity/05_compute-fp32-memory-vram.pdf  used on input line 1032.
+(pdftex.def)             Requested size: 446.26582pt x 191.00284pt.
+ [28]
+<figures/s2orc/productivity/03_publication-share-half-life-of-accelerator-models-bars-estimate-lines.pdf, id=1803, 677.56886pt x 1105.17151pt>
+File: figures/s2orc/productivity/03_publication-share-half-life-of-accelerator-models-bars-estimate-lines.pdf Graphic file (type pdf)
+<use figures/s2orc/productivity/03_publication-share-half-life-of-accelerator-models-bars-estimate-lines.pdf>
+Package pdftex.def Info: figures/s2orc/productivity/03_publication-share-half-life-of-accelerator-models-bars-estimate-lines.pdf  used on input line 1059.
+(pdftex.def)             Requested size: 352.31625pt x 574.65877pt.
+<figures/s2orc/manufacturer/02_manufacturer-share-challengers-only-nvidia-excluded-note-the-y-scale.pdf, id=1804, 1013.40184pt x 353.88712pt>
+File: figures/s2orc/manufacturer/02_manufacturer-share-challengers-only-nvidia-excluded-note-the-y-scale.pdf Graphic file (type pdf)
+<use figures/s2orc/manufacturer/02_manufacturer-share-challengers-only-nvidia-excluded-note-the-y-scale.pdf>
+Package pdftex.def Info: figures/s2orc/manufacturer/02_manufacturer-share-challengers-only-nvidia-excluded-note-the-y-scale.pdf  used on input line 1068.
+(pdftex.def)             Requested size: 446.26582pt x 155.84041pt.
+<figures/s2orc/productivity/06_citation-support-by-model-per-paper-citation-intensity-by-model.pdf, id=1806, 563.41577pt x 208.70001pt>
+File: figures/s2orc/productivity/06_citation-support-by-model-per-paper-citation-intensity-by-model.pdf Graphic file (type pdf)
+<use figures/s2orc/productivity/06_citation-support-by-model-per-paper-citation-intensity-by-model.pdf>
+Package pdftex.def Info: figures/s2orc/productivity/06_citation-support-by-model-per-paper-citation-intensity-by-model.pdf  used on input line 1083.
+(pdftex.def)             Requested size: 446.26582pt x 165.30746pt.
+<figures/combined/field_capacity/02_compute-fp32-memory-vram.pdf, id=1807, 566.56253pt x 426.14928pt>
+File: figures/combined/field_capacity/02_compute-fp32-memory-vram.pdf Graphic file (type pdf)
+<use figures/combined/field_capacity/02_compute-fp32-memory-vram.pdf>
+Package pdftex.def Info: figures/combined/field_capacity/02_compute-fp32-memory-vram.pdf  used on input line 1092.
+(pdftex.def)             Requested size: 446.26582pt x 335.67885pt.
+<figures/combined/field_capacity/03_compute-fp32-memory-vram.pdf, id=1808, 561.71637pt x 426.14928pt>
+File: figures/combined/field_capacity/03_compute-fp32-memory-vram.pdf Graphic file (type pdf)
+<use figures/combined/field_capacity/03_compute-fp32-memory-vram.pdf>
+Package pdftex.def Info: figures/combined/field_capacity/03_compute-fp32-memory-vram.pdf  used on input line 1100.
+(pdftex.def)             Requested size: 446.26582pt x 338.57246pt.
+<figures/combined/field_capacity/06_within-field-share-of-dispersion-compute-and-memory.pdf, id=1809, 461.84122pt x 267.16313pt>
+File: figures/combined/field_capacity/06_within-field-share-of-dispersion-compute-and-memory.pdf Graphic file (type pdf)
+<use figures/combined/field_capacity/06_within-field-share-of-dispersion-compute-and-memory.pdf>
+Package pdftex.def Info: figures/combined/field_capacity/06_within-field-share-of-dispersion-compute-and-memory.pdf  used on input line 1108.
+(pdftex.def)             Requested size: 328.82707pt x 190.22525pt.
+ (./tables/citations_robustness.tex) (./tables/citations_venue.tex) (./tables/citations_premium.tex) (./tables/citations_topic.tex) (./tables/citations_topic_fe.tex
+Overfull \hbox (0.75137pt too wide) in paragraph at lines 5--18
+ [][] 
+ []
+
+) (./tables/citations_ai.tex)
+<figures/s2orc/citations/09_capacity-spread-citation-sample-implied-90-ile-vs-median-paper.pdf, id=1817, 715.0284pt x 274.06657pt>
+File: figures/s2orc/citations/09_capacity-spread-citation-sample-implied-90-ile-vs-median-paper.pdf Graphic file (type pdf)
+<use figures/s2orc/citations/09_capacity-spread-citation-sample-implied-90-ile-vs-median-paper.pdf>
+Package pdftex.def Info: figures/s2orc/citations/09_capacity-spread-citation-sample-implied-90-ile-vs-median-paper.pdf  used on input line 1123.
+(pdftex.def)             Requested size: 399.29463pt x 153.04967pt.
+<figures/s2orc/citations/05_one-year-citation-change-per-doubling-by-year.pdf, id=1820, 606.35739pt x 310.20157pt>
+File: figures/s2orc/citations/05_one-year-citation-change-per-doubling-by-year.pdf Graphic file (type pdf)
+<use figures/s2orc/citations/05_one-year-citation-change-per-doubling-by-year.pdf>
+Package pdftex.def Info: figures/s2orc/citations/05_one-year-citation-change-per-doubling-by-year.pdf  used on input line 1133.
+(pdftex.def)             Requested size: 399.29463pt x 204.27454pt.
+<figures/s2orc/citations/04_citation-change-per-doubling-by-year-and-field.pdf, id=1823, 659.40646pt x 368.01758pt>
+File: figures/s2orc/citations/04_citation-change-per-doubling-by-year-and-field.pdf Graphic file (type pdf)
+<use figures/s2orc/citations/04_citation-change-per-doubling-by-year-and-field.pdf>
+Package pdftex.def Info: figures/s2orc/citations/04_citation-change-per-doubling-by-year-and-field.pdf  used on input line 1143.
+(pdftex.def)             Requested size: 422.77664pt x 235.96283pt.
+ [29] [30] [31] [32 <./figures/s2orc/capacity/12_reported-use-tflops-fp32.pdf> <./figures/arxiv/capacity/11_figure.pdf> <./figures/combined/adoption_growth/01_growth-of-reported-accelerator-use-by-field-and-period.pdf>] [33 <./figures/s2orc/capacity/02_compute-fp32-tflops-memory-vram.pdf> <./figures/arxiv/capacity/02_compute-fp32-tflops-memory-vram.pdf>] [34 <./figures/s2orc/capacity/11_compute-fp32-memory-vram.pdf>] [35 <./figures/combined/field_capacity/05_compute-fp32-memory-vram.pdf>] [36 <./figures/s2orc/productivity/03_publication-share-half-life-of-accelerator-models-bars-estimate-lines.pdf>] [37 <./figures/s2orc/manufacturer/02_manufacturer-share-challengers-only-nvidia-excluded-note-the-y-scale.pdf> <./figures/s2orc/productivity/06_citation-support-by-model-per-paper-citation-intensity-by-model.pdf>] [38 <./figures/combined/field_capacity/02_compute-fp32-memory-vram.pdf>] [39 <./figures/combined/field_capacity/03_compute-fp32-memory-vram.pdf> <./figures/combined/field_capacity/06_within-field-share-of-dispersion-compute-and-memory.pdf>] [40] [41] [42 <./figures/s2orc/citations/09_capacity-spread-citation-sample-implied-90-ile-vs-median-paper.pdf>] [43 <./figures/s2orc/citations/05_one-year-citation-change-per-doubling-by-year.pdf> <./figures/s2orc/citations/04_citation-change-per-doubling-by-year-and-field.pdf>] (./main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: CF4D8E21FB8B7C94C888A8F3F96948B5;6130.
+ ) 
+Here is how much of TeX's memory you used:
+ 34162 strings out of 467533
+ 676326 string characters out of 5422621
+ 1222209 words of memory out of 5000000
+ 61636 multiletter control sequences out of 15000+600000
+ 713000 words of font info for 533 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 84i,12n,104p,1068b,648s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</opt/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/lm/lmr10.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt0800.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt0900.pfb></opt/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></opt/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></opt/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></opt/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
+Output written on main.pdf (43 pages, 1156323 bytes).
+PDF statistics:
+ 3009 PDF objects out of 3580 (max. 8388607)
+ 930 compressed objects within 10 object streams
+ 174 named destinations out of 1000 (max. 500000)
+ 89604 words of extra memory for PDF output out of 106986 (max. 10000000)
+

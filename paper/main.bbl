@@ -1,0 +1,212 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aghion and Howitt(1992)]{aghion1992}
+Philippe Aghion and Peter Howitt.
+\newblock A model of growth through creative destruction.
+\newblock \emph{Econometrica}, 60\penalty0 (2):\penalty0 323--351, 1992.
+\newblock ISSN 00129682, 14680262.
+\newblock URL \url{http://www.jstor.org/stable/2951599}.
+
+\bibitem[Ahmed et~al.(2019)Ahmed, L{\'e}vy, Ren, Mushtaq, Bertels, and Al-Ars]{ahmed2019gasal2}
+Nauman Ahmed, Jonathan L{\'e}vy, Shanshan Ren, Hamid Mushtaq, Koen Bertels, and Zaid Al-Ars.
+\newblock Gasal2: a gpu accelerated sequence alignment library for high-throughput ngs data.
+\newblock \emph{BMC bioinformatics}, 20\penalty0 (1):\penalty0 520, 2019.
+
+\bibitem[Ahmed and Wahed(2020)]{ahmed2020democratization}
+Nur Ahmed and Muntasir Wahed.
+\newblock The de-democratization of {AI}: Deep learning and the compute divide in artificial intelligence research.
+\newblock \emph{arXiv preprint arXiv:2010.15581}, 2020.
+
+\bibitem[Alca{\'\i}n et~al.(2021)Alca{\'\i}n, Fern{\'a}ndez, Nieto, Montemayor, Vilas, Galiana-Bordera, Martinez-Girones, Prieto-de-la Lastra, Rodriguez-Vila, Bonet, et~al.]{alcain2021hardware}
+Eduardo Alca{\'\i}n, Pedro~R Fern{\'a}ndez, Rub{\'e}n Nieto, Antonio~S Montemayor, Jaime Vilas, Adrian Galiana-Bordera, Pedro~Miguel Martinez-Girones, Carmen Prieto-de-la Lastra, Borja Rodriguez-Vila, Marina Bonet, et~al.
+\newblock Hardware architectures for real-time medical imaging.
+\newblock \emph{Electronics}, 10\penalty0 (24):\penalty0 3118, 2021.
+
+\bibitem[Anjum et~al.(2025)Anjum, Maqbool, and Krestel]{anjum2025beyond}
+Aftab Anjum, Nimra Maqbool, and Ralf Krestel.
+\newblock Beyond methods and datasets entities: Introducing sh-ner for hardware and software entity recognition in scientific text.
+\newblock In \emph{Proceedings of the 15th International Conference on Recent Advances in Natural Language Processing-Natural Language Processing in the Generative AI Era}, pages 85--94, 2025.
+
+\bibitem[Apon et~al.(2010)Apon, Ngo, Ahalt, Dantuluri, Gurdgiev, Limayem, and Stealey]{apon2010high}
+Amy~W Apon, Linh~B Ngo, Stanley Ahalt, Vijay Dantuluri, Constantin Gurdgiev, Moez Limayem, and Michael Stealey.
+\newblock High performance computing instrumentation and research productivity in us universities.
+\newblock \emph{Journal of Information Technology Impact}, 2010.
+
+\bibitem[Arrowsmith et~al.(2022)Arrowsmith, Trugman, MacCarthy, Bergen, Lumley, and Magnani]{arrowsmith2022big}
+Stephen~J Arrowsmith, Daniel~T Trugman, J~MacCarthy, Karianne~J Bergen, David Lumley, and Maria~Beatrice Magnani.
+\newblock Big data seismology.
+\newblock \emph{Reviews of Geophysics}, 60\penalty0 (2):\penalty0 e2021RG000769, 2022.
+
+\bibitem[Besiroglu et~al.(2024)Besiroglu, Bergerson, Michael, Heim, Luo, and Thompson]{besiroglu2024compute}
+Tamay Besiroglu, Sage~Andrus Bergerson, Amelia Michael, Lennart Heim, Xueyun Luo, and Neil Thompson.
+\newblock The compute divide in machine learning: A threat to academic contribution and scrutiny?
+\newblock \emph{arXiv preprint arXiv:2401.02452}, 2024.
+
+\bibitem[Bollen et~al.(2011)Bollen, Fox, and Singhal]{bollen2011and}
+Johan Bollen, Geoffrey Fox, and Prashant~Raj Singhal.
+\newblock How and where the teragrid supercomputing infrastructure benefits science.
+\newblock \emph{Journal of Informetrics}, 5\penalty0 (1):\penalty0 114--121, 2011.
+
+\bibitem[Bresnahan and Trajtenberg(1995)]{bresnahan1995general}
+Timothy~F Bresnahan and Manuel Trajtenberg.
+\newblock General purpose technologies `engines of growth'?
+\newblock \emph{Journal of Econometrics}, 65\penalty0 (1):\penalty0 83--108, 1995.
+
+\bibitem[Brynjolfsson et~al.(2021)Brynjolfsson, Rock, and Syverson]{brynjolfsson2021productivity}
+Erik Brynjolfsson, Daniel Rock, and Chad Syverson.
+\newblock The productivity {J}-curve: How intangibles complement general purpose technologies.
+\newblock \emph{American Economic Journal: Macroeconomics}, 13\penalty0 (1):\penalty0 333--372, 2021.
+
+\bibitem[David(1990)]{david1990dynamo}
+Paul~A David.
+\newblock The dynamo and the computer: an historical perspective on the modern productivity paradox.
+\newblock \emph{American Economic Review}, 80\penalty0 (2):\penalty0 355--361, 1990.
+
+\bibitem[Desislavov et~al.(2023)Desislavov, Mart{\'\i}nez-Plumed, and Hern{\'a}ndez-Orallo]{desislavov2023trends}
+Radosvet Desislavov, Fernando Mart{\'\i}nez-Plumed, and Jos{\'e} Hern{\'a}ndez-Orallo.
+\newblock Trends in ai inference energy consumption: Beyond the performance-vs-parameter laws of deep learning.
+\newblock \emph{Sustainable Computing: Informatics and Systems}, 38:\penalty0 100857, 2023.
+
+\bibitem[{Epoch AI}(2026)]{EpochMachineLearningHardware2024}
+{Epoch AI}.
+\newblock {Data on Machine Learning Hardware}, 7 2026.
+\newblock URL \url{https://epoch.ai/data/machine-learning-hardware}.
+\newblock Accessed: 4 Aug 2026.
+
+\bibitem[Grootendorst(2022)]{grootendorst2022bertopic}
+Maarten Grootendorst.
+\newblock Bertopic: Neural topic modeling with a class-based tf-idf procedure.
+\newblock \emph{arXiv preprint arXiv:2203.05794}, 2022.
+
+\bibitem[Heldens et~al.(2020)Heldens, Hijma, Werkhoven, Maassen, Belloum, and Van~Nieuwpoort]{heldens2020landscape}
+Stijn Heldens, Pieter Hijma, Ben~Van Werkhoven, Jason Maassen, Adam~SZ Belloum, and Rob~V Van~Nieuwpoort.
+\newblock The landscape of exascale research: A data-driven literature analysis.
+\newblock \emph{ACM Computing Surveys (CSUR)}, 53\penalty0 (2):\penalty0 1--43, 2020.
+
+\bibitem[Hestness et~al.(2017)Hestness, Narang, Ardalani, Diamos, Jun, Kianinejad, Patwary, Yang, and Zhou]{hestness2017deep}
+Joel Hestness, Sharan Narang, Newsha Ardalani, Gregory Diamos, Heewoo Jun, Hassan Kianinejad, Md~Mostofa~Ali Patwary, Yang Yang, and Yanqi Zhou.
+\newblock Deep learning scaling is predictable, empirically.
+\newblock \emph{arXiv preprint arXiv:1712.00409}, 2017.
+
+\bibitem[Hobbhahn et~al.(2023)Hobbhahn, Heim, and G\"okce]{hobbhahn2023trends}
+Marcus Hobbhahn, Lennart Heim, and Aydos G\"okce.
+\newblock Trends in machine learning hardware.
+\newblock Epoch AI. \url{https://epoch.ai/publications/trends-in-machine-learning-hardware}, 2023.
+\newblock Accessed: 2026-07-24.
+
+\bibitem[Jia et~al.(2011)Jia, Gu, Graves, Folkerts, and Jiang]{jia2011gpu}
+Xun Jia, Xuejun Gu, Yan~Jiang Graves, Michael Folkerts, and Steve~B Jiang.
+\newblock Gpu-based fast monte carlo simulation for radiotherapy dose calculation.
+\newblock \emph{Physics in Medicine \& Biology}, 56\penalty0 (22):\penalty0 7017--7031, 2011.
+
+\bibitem[Jones and Summers(2020)]{jones2020calculation}
+Benjamin~F Jones and Lawrence~H Summers.
+\newblock A calculation of the social returns to innovation.
+\newblock Working Paper 27863, National Bureau of Economic Research, 2020.
+
+\bibitem[Jumper et~al.(2021)Jumper, Evans, Pritzel, Green, Figurnov, Ronneberger, Tunyasuvunakool, Bates, {\v{Z}}{\'\i}dek, Potapenko, et~al.]{jumper2021highly}
+John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin {\v{Z}}{\'\i}dek, Anna Potapenko, et~al.
+\newblock Highly accurate protein structure prediction with alphafold.
+\newblock \emph{nature}, 596\penalty0 (7873):\penalty0 583--589, 2021.
+
+\bibitem[Kimanius et~al.(2016)Kimanius, Forsberg, Scheres, and Lindahl]{kimanius2016accelerated}
+Dari Kimanius, Bj{\"o}rn~O Forsberg, Sjors~HW Scheres, and Erik Lindahl.
+\newblock Accelerated cryo-em structure determination with parallelisation using gpus in relion-2.
+\newblock \emph{elife}, 5:\penalty0 e18722, 2016.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang, and Stoica]{kwon2023efficient}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu, Joseph Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with pagedattention.
+\newblock In \emph{Proceedings of the 29th symposium on operating systems principles}, pages 611--626, 2023.
+
+\bibitem[Mansfield(1991)]{mansfield1991academic}
+Edwin Mansfield.
+\newblock Academic research and industrial innovation.
+\newblock \emph{Research Policy}, 20\penalty0 (1):\penalty0 1--12, 1991.
+
+\bibitem[Mayernik et~al.(2017)Mayernik, Hart, Maull, and Weber]{mayernik2017assessing}
+Matthew~S Mayernik, David~L Hart, Keith~E Maull, and Nicholas~M Weber.
+\newblock Assessing and tracing the outcomes and impact of research infrastructures.
+\newblock \emph{Journal of the Association for Information Science and Technology}, 68\penalty0 (6):\penalty0 1341--1359, 2017.
+
+\bibitem[Men et~al.(2009)Men, Gu, Choi, Majumdar, Zheng, Mueller, and Jiang]{men2009gpu}
+Chunhua Men, Xuejun Gu, Dongju Choi, Amitava Majumdar, Ziyi Zheng, Klaus Mueller, and Steve~B Jiang.
+\newblock Gpu-based ultrafast imrt plan optimization.
+\newblock \emph{Physics in Medicine \& Biology}, 54\penalty0 (21):\penalty0 6565--6573, 2009.
+
+\bibitem[Merchant et~al.(2023)Merchant, Batzner, Schoenholz, Aykol, Cheon, and Cubuk]{merchant2023scaling}
+Amil Merchant, Simon Batzner, Samuel~S Schoenholz, Muratahan Aykol, Gowoon Cheon, and Ekin~Dogus Cubuk.
+\newblock Scaling deep learning for materials discovery.
+\newblock \emph{Nature}, 624\penalty0 (7990):\penalty0 80--85, 2023.
+
+\bibitem[Morales-Hern{\'a}ndez et~al.(2021)Morales-Hern{\'a}ndez, Sharif, Kalyanapu, Ghafoor, Dullo, Gangrade, Kao, Norman, and Evans]{morales2021triton}
+Mario Morales-Hern{\'a}ndez, Md~B Sharif, A~Kalyanapu, Sheikh~K Ghafoor, Tigstu~T Dullo, Sudershan Gangrade, S-C Kao, Matthew~R Norman, and Katherine~J Evans.
+\newblock Triton: A multi-gpu open source 2d hydrodynamic flood model.
+\newblock \emph{Environmental Modelling \& Software}, 141:\penalty0 105034, 2021.
+
+\bibitem[Nelson(1959)]{nelson1959simple}
+Richard~R Nelson.
+\newblock The simple economics of basic scientific research.
+\newblock \emph{Journal of Political Economy}, 67\penalty0 (3):\penalty0 297--306, 1959.
+
+\bibitem[Pilz et~al.(2025)Pilz, Sanders, Rahman, and Heim]{pilz2025trends}
+Konstantin~F Pilz, James Sanders, Robi Rahman, and Lennart Heim.
+\newblock Trends in ai supercomputers.
+\newblock \emph{arXiv preprint arXiv:2504.16026}, 2025.
+
+\bibitem[Pratx and Xing(2011)]{pratx2011gpu}
+Guillem Pratx and Lei Xing.
+\newblock Gpu computing in medical physics: A review.
+\newblock \emph{Medical physics}, 38\penalty0 (5):\penalty0 2685--2697, 2011.
+
+\bibitem[Price et~al.(2025)Price, Sanchez-Gonzalez, Alet, Andersson, El-Kadi, Masters, Ewalds, Stott, Mohamed, Battaglia, et~al.]{price2025probabilistic}
+Ilan Price, Alvaro Sanchez-Gonzalez, Ferran Alet, Tom~R Andersson, Andrew El-Kadi, Dominic Masters, Timo Ewalds, Jacklynn Stott, Shakir Mohamed, Peter Battaglia, et~al.
+\newblock Probabilistic weather forecasting with machine learning.
+\newblock \emph{Nature}, 637\penalty0 (8044):\penalty0 84--90, 2025.
+
+\bibitem[Reuther et~al.(2022)Reuther, Michaleas, Jones, Gadepally, Samsi, and Kepner]{reuther2022ai}
+Albert Reuther, Peter Michaleas, Michael Jones, Vijay Gadepally, Siddharth Samsi, and Jeremy Kepner.
+\newblock Ai and ml accelerator survey and trends.
+\newblock In \emph{2022 IEEE High Performance Extreme Computing Conference (HPEC)}, pages 1--10. IEEE, 2022.
+
+\bibitem[Romer(1990)]{romer1990endogenous}
+Paul~M Romer.
+\newblock Endogenous technological change.
+\newblock \emph{Journal of political Economy}, 98\penalty0 (5, Part 2):\penalty0 S71--S102, 1990.
+
+\bibitem[Singh et~al.(2023)Singh, D’Arcy, Cohan, Downey, and Feldman]{singh2023scirepeval}
+Amanpreet Singh, Mike D’Arcy, Arman Cohan, Doug Downey, and Sergey Feldman.
+\newblock Scirepeval: A multi-format benchmark for scientific document representations.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}, pages 5548--5566, 2023.
+
+\bibitem[Smith(2024)]{smith2024value}
+Preston Smith.
+\newblock The value proposition of campus high performance computing facilities to institutional productivity: A production function model.
+\newblock \emph{SN Computer Science}, 5\penalty0 (5):\penalty0 551, 2024.
+
+\bibitem[Sun et~al.(2019)Sun, Agostini, Dong, and Kaeli]{sun2019summarizing}
+Yifan Sun, Nicolas~Bohm Agostini, Shi Dong, and David Kaeli.
+\newblock Summarizing cpu and gpu design trends with product data.
+\newblock \emph{arXiv preprint arXiv:1911.11313}, 2019.
+
+\bibitem[Wang et~al.(2023)Wang, Fu, Du, Gao, Huang, Liu, Chandak, Liu, Van~Katwyk, Deac, et~al.]{wang2023scientific}
+Hanchen Wang, Tianfan Fu, Yuanqi Du, Wenhao Gao, Kexin Huang, Ziming Liu, Payal Chandak, Shengchao Liu, Peter Van~Katwyk, Andreea Deac, et~al.
+\newblock Scientific discovery in the age of artificial intelligence.
+\newblock \emph{Nature}, 620\penalty0 (7972):\penalty0 47--60, 2023.
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang, Lv, et~al.]{yang2025qwen3}
+An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen Yu, Chang Gao, Chengen Huang, Chenxu Lv, et~al.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Zhao and Chu(2014)]{zhao2014g}
+Kaiyong Zhao and Xiaowen Chu.
+\newblock G-blastn: accelerating nucleotide alignment by graphics processors.
+\newblock \emph{Bioinformatics}, 30\penalty0 (10):\penalty0 1384--1391, 2014.
+
+\end{thebibliography}

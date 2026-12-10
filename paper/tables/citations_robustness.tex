@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\caption{Robustness of the citation--capacity association. Each row changes one element of the headline specification; coefficients are per doubling of reported capacity, standard errors in parentheses. Rows other than the Poisson and rank rows model $\log(1 + i_{3})$. The Poisson coefficient is on the log of expected citations, so $100(e^{\beta}-1)$ is a percentage change in expected $i_{3}$; the rank coefficient is in percentile points of the field $\times$ year citation distribution.}
+\label{tab:citations-robustness}
+\begin{tabular}{l c c r}
+\hline
+Specification & FP32 & VRAM & $N$ \\
+\hline
+Headline (field + year FE) & 0.113 (0.019) & 0.112 (0.015) & 75,986 \\
+Field $\times$ year FE & 0.112 (0.019) & 0.112 (0.015) & 75,965 \\
+Heteroskedasticity-robust SEs & 0.113 (0.003) & 0.112 (0.003) & 75,986 \\
+Cluster by field $\times$ year & 0.113 (0.009) & 0.112 (0.007) & 75,986 \\
+Poisson (PPML) on $i_{3}$ & 0.193 (0.018) & 0.194 (0.014) & 75,986 \\
+Trim capacity above the 99th percentile & 0.136 (0.022) & 0.122 (0.016) & 75,021 \\
+Outcome: percentile rank within field $\times$ year & 0.022 (0.003) & 0.022 (0.002) & 75,986 \\
+Outcome: $i_{5}$, papers through 2020 & 0.134 (0.019) & 0.126 (0.015) & 32,162 \\
+Excluding Computer Science & 0.061 (0.005) & 0.062 (0.007) & 23,860 \\
+Per-axis sample (spec on that axis only) & 0.112 (0.019) & 0.119 (0.017) & 75,990 \\
+Explicit device counts only & 0.113 (0.019) & 0.112 (0.015) & 68,103 \\
+\hline
+\end{tabular}
+\end{table}

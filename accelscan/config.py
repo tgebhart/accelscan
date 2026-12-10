@@ -42,6 +42,10 @@ OUTCOMES_PATH = os.environ.get(
 # use flags, controls. Built by scripts/premium_build_cache.py; read by the
 # citation-premium, citation, and embedding notebooks.
 PREMIUM_PATH = f's3://{BUCKET}/{OUT_PREFIX}/shared/cache/premium.parquet'
+# Derived embedding results (topic neighborhoods, centroids, topic labels, AI scores),
+# written by scripts/neighborhoods_fit.py and notebooks/ai_share.ipynb. The embedding
+# matrix they are computed from stays local (scripts/embed_cache_build.py).
+EMBED_RESULTS = f's3://{BUCKET}/{OUT_PREFIX}/shared/embeddings/v1'
 
 
 # Paragraphs matched per paper caps (stage 1). Papers whose only hits are

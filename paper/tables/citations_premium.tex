@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering\small
+\caption{Citation premium for reported accelerator use (S2ORC). OLS of $\log(1 + i_k)$ on an indicator for reporting accelerator use, comparing papers that report use with papers that do not mention an accelerator. Columns (1)--(3) use three-year citations for papers published in 2010--2022 and columns (4)--(6) one-year citations for papers published in 2010--2024.}
+\label{tab:citations-premium}
+\begin{tabular}{l c c c c c c}
+\hline
+ & \multicolumn{3}{c}{Three-year citations ($i_3$)} & \multicolumn{3}{c}{One-year citations ($i_1$)} \\
+\cline{2-4} \cline{5-7}
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\hline
+Reports accelerator use & $0.595^{***}$ & $0.458^{***}$ & $0.362^{***}$ & $0.399^{***}$ & $0.306^{***}$ & $0.254^{***}$ \\
+ & (0.062) & (0.040) & (0.021) & (0.036) & (0.020) & (0.012) \\
+$\log(1+\text{authors})$ &  & $0.401^{***}$ & $0.156^{***}$ &  & $0.280^{***}$ & $0.111^{***}$ \\
+ &  & (0.020) & (0.036) &  & (0.018) & (0.033) \\
+$\log(1+\text{references})$ &  & $0.561^{***}$ & $0.397^{***}$ &  & $0.391^{***}$ & $0.293^{***}$ \\
+ &  & (0.048) & (0.040) &  & (0.033) & (0.028) \\
+\hline
+Implied premium (\%) & 81.3 & 58.0 & 43.6 & 49.0 & 35.8 & 28.9 \\
+\hline
+Field FE & \checkmark & \checkmark &  & \checkmark & \checkmark &  \\
+Year FE & \checkmark & \checkmark &  & \checkmark & \checkmark &  \\
+Venue $\times$ year FE &  &  & \checkmark &  &  & \checkmark \\
+Observations & 7,284,220 & 7,284,220 & 6,746,023 & 9,011,010 & 9,011,010 & 8,371,348 \\
+Within $R^2$ & 0.004 & 0.200 & 0.085 & 0.004 & 0.142 & 0.058 \\
+\hline
+\end{tabular}
+
+\vspace{0.5em}
+\parbox{\linewidth}{\footnotesize Standard errors clustered by field (24 clusters) in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$. The implied premium is $100(e^{\beta}-1)$, the percentage difference in $1+i_k$ between papers reporting use and other papers. Columns (1)--(2) and (4)--(5) use all papers with a field (115,821 and 204,568 reporting use); columns (3) and (6) use papers with a journal or conference name, excluding venue-year cells with a single paper. On that venue sample, the field and year fixed-effects estimates with controls are $0.435$ (54.5\%) for $i_3$ and $0.298$ (34.7\%) for $i_1$. Papers that mention an accelerator without reporting its use are excluded.}
+\end{table}

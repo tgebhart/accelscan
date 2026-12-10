@@ -1,0 +1,229 @@
+
+% blackboard bold for naturals, integers, etc.
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\renewcommand\vec{\bm}
+\newcommand{\mat}[1]{{\bm{#1}}}
+\newcommand{\lap}{{\mat{\mathcal{L}}}}
+\newcommand{\vol}[1]{{\nu(#1)}}
+\newcommand{\Expectation}{\mathop{{}\mathbb{E}}}
+\newcommand{\Var}{\mathop{{}\mathrm{Var}}}
+\newcommand{\Cov}{\mathop{{}\mathrm{Cov}}}
+\newcommand{\PMI}{{\text{PMI}}}
+
+\newcommand{\ID}{{\mathbb{I}}}
+\newcommand{\Nbd}[1]{{\mathcal{N}(#1)}}
+\newcommand{\Nbdin}[1]{{\mathcal{N}_{\mathrm{in}}(#1)}}
+\newcommand{\Nbdout}[1]{{\mathcal{N}_{\mathrm{out}}(#1)}}
+
+\newcommand{\CD}{\mathop{{}D}}
+\newcommand{\CDnok}{\mathop{{}D^{\mathrm{nk}}}}
+\newcommand{\Din}[1]{{\mathcal{D}_{\mathrm{in}}(#1)}}
+\newcommand{\degin}[1]{{d_{\mathrm{in}}(#1)}}
+\newcommand{\degout}[1]{{d_{\mathrm{out}}(#1)}}
+\newcommand{\Dout}[1]{{\mathcal{D}_{\mathrm{out}}(#1)}}
+\newcommand{\Kcd}[1]{{\mathcal{K}(#1)}}
+\newcommand{\Cnet}{\mathop{{}\mathcal{G}}}
+\newcommand{\BC}{\mathop{{}B}}
+\newcommand{\IDC}{\mathop{{}Q}}
+\newcommand{\PR}{\mathop{{}\Pi}}
+\newcommand{\BCnorm}{\mathop{{}B^{\mathrm{CD}}}}
+\newcommand{\BCnormnok}{\mathop{{}B^{\mathrm{nk}}}}
+\newcommand{\pnorm}{\mathop{{}p^{\mathrm{CD}}}}
+\newcommand{\pnormnok}{\mathop{{}p^{\mathrm{nk}}}}
+\newcommand{\cls}{\mathop{{}\mathrm{Cls}}}
+\newcommand{\shortestp}{\sigma}
+
+%comments shown
+\newcommand{\russ}[1]{\textcolor{orange}{(Russ: {#1})}}
+\newcommand{\tom}[1]{\textcolor{blue}{(Tom: {#1})}}
+\newcommand{\alex}[1]{\textcolor{red}{(Alex: {#1})}}
+\newcommand{\percentile}{\mathscr{P}}
+
+\newcommand{\beginsupplement}{%
+        \setcounter{table}{0}
+        \renewcommand{\thetable}{S\arabic{table}}%
+        \setcounter{figure}{0}
+        \renewcommand{\thefigure}{S\arabic{figure}}%
+     }
+
+
+% text commands
+\newcommand{\mc}{\mathcal}
+\newcommand{\mb}{\mathbb}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\tn}[1]{\textnormal{#1}}
+
+
+% greek lower case
+\renewcommand{\a}{\alpha}
+\renewcommand{\b}{\beta}
+\newcommand{\g}{\gamma}
+\renewcommand{\d}{\delta}
+\newcommand{\e}{\varepsilon}
+\newcommand{\w}{\omega}
+\newcommand{\s}{\sigma}
+\newcommand{\ph}{\varphi}
+\newcommand{\p}{\partial}
+\renewcommand{\t}{\tau}
+\renewcommand{\th}{\theta}
+\newcommand{\z}{\zeta}
+
+% greek upper case
+\newcommand{\Om}{\Omega}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\Si}{\Sigma}
+\newcommand{\La}{\Lambda}
+
+% script upper case
+\newcommand{\A}{\mathscr{A}}
+\newcommand{\B}{\mathscr{B}}
+
+
+%% counter for labels in description env
+\newcounter{desccount}
+\newcommand{\descitem}[1]{%
+  \item[#1] \refstepcounter{desccount}\label{#1}
+}
+\newcommand{\descref}[1]{\hyperref[#1]{#1}}
+
+
+% pullback functions
+\newcommand{\fst}{f^{*}}
+\newcommand{\gst}{g^{*}}
+
+
+% misc
+
+\newcommand{\uniflim}{\operatorname{unif}\lim}
+\newcommand{\unifr}{\xrightarrow{\operatorname{unif.}}}
+
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\hr}{\hookrightarrow}
+\newcommand{\li}{\lambda_I}
+\newcommand{\lp}{\left(}
+\newcommand{\rp}{\right)}
+\newcommand{\lbar}{\left|}
+\newcommand{\rbar}{\right|}
+\newcommand{\lnorm}{\left\|}
+\newcommand{\rnorm}{\right\|}
+
+\newcommand\mattwo[4]{\left(\begin{smallmatrix}
+			{#1} & {#2}\\
+     			{#3} & {#4}
+                     \end{smallmatrix}\right)}
+\newcommand\mattres[9]{\left(\begin{smallmatrix}
+			{#1} & {#2}&{#3}\\
+     			{#4} & {#5}&{#6}\\
+     				{#7} &{#8} &{#9}
+                     \end{smallmatrix}\right)}
+                     
+\newcommand{\linf}{l^{\infty}}		%l-infinity norm
+\newcommand{\borel}{\operatorname{Borel}}	
+\newcommand{\fa}{\forall}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\ip}[2]{\left\la #1,#2 \right\ra}
+\renewcommand{\o}{\overline}
+\renewcommand{\u}{\underline}
+\newcommand{\h}{\hat}
+\renewcommand{\r}{\rightarrow}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\de}[2]{\frac{d #1}{d #2}}
+\newcommand{\ddx}{\frac{d}{dx}}
+\newcommand{\norm}[1]{\|#1\|} 
+\newcommand{\tnorm}[1]{||#1||} % two-norm, i.e., with two bars
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\rw}{\rightharpoonup}
+\renewcommand{\emptyset}{\varnothing}
+\newcommand{\pair}[1]{\left(#1\right)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\renewcommand{\div}{\operatorname{div}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\pv}{\operatorname{PV}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\inv}{^{-1}}
+\newcommand{\dg}[1]{\textnormal{deg(#1)}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ind}{\operatorname{Ind}}
+\newcommand{\im}{\operatorname{im}}
+
+%% In an integral, for the differential term
+%\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand{\diff}{\, d}
+%% For denoting powers of a differential term
+\newcommand*\Diff[1]{\mathop{}\!\mathrm{d^#1}}
+
+%% integral with space removed
+\newcommand{\myint}{\int\!}
+
+\newcommand{\ceil}[1]{\left \lceil{#1}\right \rceil }
+\newcommand{\floor}[1]{\left \lfloor{#1}\right \rfloor }
+
+
+%% PH stuff?
+\newcommand{\pathhom}{\mathbf{PathHom}}
+\newcommand{\dfchom}{\mathbf{DFCHom}}
+
+\newcommand{\mlp}[1]{K^{\rightarrow}_{n_1,\ldots,n_{#1}}} 
+\newcommand{\mlpgraph}[1]{K_{n_1,\ldots,n_{#1}}} 
+
+
+\newcommand{\db}{d_{\operatorname{B}}}
+\newcommand{\dgm}{\operatorname{Dgm}}
+\newcommand{\vr}{\operatorname{VR}}
+\newcommand{\cech}{\check{\operatorname{C}}}
+\newcommand{\pvec}{{\operatorname{\mathbf{PVec}}}}
+\newcommand{\pers}{{\operatorname{\mathbf{Pers}}}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\di}{d_{\operatorname{I}}}
+
+\newcommand{\src}{\mf{D}^{\operatorname{so}}}
+\newcommand{\sink}{\mf{D}^{\operatorname{si}}}
+
+\newcommand{\so}{\operatorname{so}}
+\newcommand{\si}{\operatorname{si}}
+
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{question}{Question}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem*{defn}{Definition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}{Claim}
+\newtheorem*{comments}{Comments}
+%
+
+\newenvironment{subproof}[1][\proofname]{%
+  \renewcommand{\qedsymbol}{$\blacksquare$}%
+  \begin{proof}[#1]%
+}{%
+  \end{proof}%
+}
+
+%% for align right within equation
+\makeatletter
+\newcommand{\pushright}[1]{\ifmeasuring@#1\else\omit\hfill$\displaystyle#1$\fi\ignorespaces}
+\newcommand{\pushleft}[1]{\ifmeasuring@#1\else\omit$\displaystyle#1$\hfill\fi\ignorespaces}
+\makeatother
+

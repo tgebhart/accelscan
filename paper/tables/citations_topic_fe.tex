@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\caption{Per-device capacity and device count with progressively finer topic controls (S2ORC, 2010--2022). OLS of $\log(1+i_3)$ on $\log_2$ per-device capacity and $\log_2$ device count with log author and reference counts. Neighborhoods are spherical $k$-means clusters of SPECTER2 abstract embeddings fit on all S2ORC papers. Each row is estimated on the same papers.}
+\label{tab:citations-topic-fe}
+\begin{tabular}{l c c c c c c r}
+\hline
+ & \multicolumn{3}{c}{Memory} & \multicolumn{3}{c}{Compute (FP32)} & \\
+Fixed effects & Per device & Devices & Difference & Per device & Devices & Difference & $N$ \\
+\hline
+Field + year & $0.131$ (0.015) & $0.054$ (0.009) & $+0.077^{***}$ & $0.101$ (0.015) & $0.072$ (0.011) & $+0.030^{***}$ & 63,149 \\
+Venue + year & $0.105$ (0.006) & $0.065$ (0.006) & $+0.040^{***}$ & $0.070$ (0.006) & $0.078$ (0.006) & $-0.008$ & 60,646 \\
+Nbhd 250 + year & $0.126$ (0.016) & $0.057$ (0.010) & $+0.068^{***}$ & $0.090$ (0.016) & $0.073$ (0.012) & $+0.017$ & 63,136 \\
+Nbhd 1000 + year & $0.123$ (0.012) & $0.064$ (0.008) & $+0.059^{***}$ & $0.084$ (0.009) & $0.079$ (0.009) & $+0.006$ & 63,026 \\
+Nbhd 4000 + year & $0.117$ (0.008) & $0.065$ (0.007) & $+0.052^{***}$ & $0.080$ (0.007) & $0.079$ (0.007) & $+0.001$ & 62,552 \\
+Nbhd 1000 $\times$ year & $0.116$ (0.012) & $0.069$ (0.008) & $+0.048^{***}$ & $0.073$ (0.010) & $0.083$ (0.009) & $-0.009$ & 61,871 \\
+\hline
+\end{tabular}
+
+\vspace{0.5em}
+\parbox{\linewidth}{\footnotesize Standard errors in parentheses, clustered by field (first two rows) or by neighborhood. Stars on the difference test equality of the two coefficients: $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\end{table}
