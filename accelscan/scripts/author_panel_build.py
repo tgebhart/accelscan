@@ -6,7 +6,8 @@ tables, the capacity table, the extraction mentions). There are no per-paper
 affiliations in S2AG at usable coverage, so the panel carries DOI and MAG for a later
 OpenAlex join (see the README this writes).
 
-Outputs (output/author_panel/v1/, uploaded to s3://<bucket>/accelscan/shared/author_panel/v1/):
+Outputs (output/author_panel/<VERSION>/, uploaded to s3://<bucket>/accelscan/shared/author_panel/<VERSION>/):
+(v2: registry 0.4.4 specs; `stated_memory_gb` is the registry size the paper's stated memory names.)
     papers.parquet           one row per paper
     paper_devices.parquet    one row per (paper, registry model) in the capacity population
     authorships.parquet      one row per (paper, byline position)
@@ -29,11 +30,20 @@ from accelscan.paths import analytic_base, capacity_key, get_corpus, s3_uri
 from accelscan.registry import load_registry
 from accelscan.s3 import make_s3_client, storage_options
 
-VERSION = 'v1'
+VERSION = 'v2'
 MODEL_TAG, PROMPT_VERSION, COUNT_POLICY = 'qwen3-14b', 'p1', 'floor1'
 OUT = Path(f'output/author_panel/{VERSION}')
 S3_PREFIX = f'{OUT_PREFIX}/shared/author_panel/{VERSION}'
 KEY = 'corpusid'
+
+
+def semi_join_parts(prefix: str, keep: pl.DataFrame, key: str, cols=None) -> pl.DataFrame:
+    """Rows of the `prefix` part files whose `key` is in `keep`, filtered one file at a time:
+    a single lazy scan over all parts peaks above 100 GB (the login-node cap), per-file ~6 GB."""
+    files = sorted(Path(prefix).glob('*.parquet'))
+    assert files, f'no parquet parts under {prefix}'
+    lf = lambda f: pl.scan_parquet(f).select(cols) if cols else pl.scan_parquet(f)
+    return pl.concat([lf(f).join(keep.lazy(), on=key, how='semi').collect() for f in files])
 
 
 def main() -> None:
@@ -65,12 +75,11 @@ def main() -> None:
 
     # --- paper metadata and ids ---------------------------------------------
     nonempty = lambda e: e.str.strip_chars().replace('', None)
-    meta = (pl.scan_parquet(f'{PAPERS_PREFIX}*.parquet')
-            .join(ids.lazy(), on=KEY, how='semi')
-            .select(KEY, 'title', 'doi', 'magid', 'year', 'publicationdate', 'publicationtypes',
-                    'authors', 'journal', 'conference', 's2fieldsofstudy',
-                    'referencecount', 'citationcount', 'influentialcitationcount')
-            .collect())
+    meta = semi_join_parts(PAPERS_PREFIX, ids, KEY,
+                           [KEY, 'title', 'doi', 'magid', 'year', 'publicationdate',
+                            'publicationtypes', 'authors', 'journal', 'conference',
+                            's2fieldsofstudy', 'referencecount', 'citationcount',
+                            'influentialcitationcount'])
     print(f'papers metadata: {meta.height:,}', flush=True)
     papers = (meta
               .with_columns(
@@ -100,12 +109,11 @@ def main() -> None:
               .with_columns(pl.col('n_authors').fill_null(0)))
 
     aids = authorships.select('s2_authorid').drop_nulls().unique()
-    authors = (pl.scan_parquet(f'{AUTHORS_PREFIX}*.parquet')
-               .rename({'authorid': 's2_authorid'})
-               .join(aids.lazy(), on='s2_authorid', how='semi')
-               .rename({'affiliations': 's2_affiliations', 'papercount': 's2_papercount',
-                        'citationcount': 's2_citationcount', 'hindex': 's2_hindex'})
-               .collect()
+    authors = (semi_join_parts(AUTHORS_PREFIX, aids.rename({'s2_authorid': 'authorid'}),
+                               'authorid')
+               .rename({'authorid': 's2_authorid', 'affiliations': 's2_affiliations',
+                        'papercount': 's2_papercount', 'citationcount': 's2_citationcount',
+                        'hindex': 's2_hindex'})
                .unique('s2_authorid'))
     print(f'authorships: {authorships.height:,}; distinct author ids: {aids.height:,}; '
           f'found in authors table: {authors.height:,}', flush=True)
@@ -252,8 +260,11 @@ Built {date} by `accelscan/scripts/author_panel_build.py`.
 **paper_devices**: one row per paper and registry model the paper reports using. `n_dev` is the
 device count (largest count stated for that model in the paper; winsorized at the per-year
 99.9th percentile; 1 when unstated). Per-device specs come from the hardware registry;
-`memory_gb_per_device` uses the memory stated in the paper when given (e.g. A100 40 vs 80 GB),
-else the registry value. Summing `n_dev x spec` over a paper's rows reproduces the paper's
+`stated_memory_gb` is the per-device memory stated in the paper, kept only when it names one
+of the model's listed memory sizes within 5% (read as GB, or as MiB/MB, so "49140 MB" on an RTX
+A6000 becomes 48); it is null otherwise (machine RAM, totals across GPUs, workload memory).
+`memory_gb_per_device` uses `stated_memory_gb` when present (e.g. A100 40 vs 80 GB), else the
+registry value (the largest listed size). Summing `n_dev x spec` over a paper's rows reproduces the paper's
 `reported_*` columns exactly.
 
 **authorships**: one row per byline slot, in byline order (`author_pos` from 0). `s2_authorid`
