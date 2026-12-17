@@ -7,28 +7,28 @@
  & (1) & (2) & (3) & (4) & (5) & (6) & (7) \\
  & FP32 & VRAM & Both & FP32 split & VRAM split & FP32 + ctrl. & VRAM + ctrl. \\
 \hline
-$\log_2$ FP32 & $0.114^{***}$ &  & $0.034^{***}$ &  &  & $0.083^{***}$ &  \\
- & (0.010) &  & (0.006) &  &  & (0.007) &  \\
-$\log_2$ VRAM &  & $0.119^{***}$ & $0.092^{***}$ &  &  &  & $0.087^{***}$ \\
- &  & (0.009) & (0.011) &  &  &  & (0.007) \\
-$\log_2$ FP32 per device &  &  &  & $0.112^{***}$ &  &  &  \\
- &  &  &  & (0.012) &  &  &  \\
-$\log_2$ VRAM per device &  &  &  &  & $0.154^{***}$ &  &  \\
- &  &  &  &  & (0.015) &  &  \\
-$\log_2$ devices &  &  &  & $0.115^{***}$ & $0.097^{***}$ &  &  \\
+$\log_2$ FP32 & $0.130^{***}$ &  & $0.036^{***}$ &  &  & $0.095^{***}$ &  \\
+ & (0.010) &  & (0.011) &  &  & (0.008) &  \\
+$\log_2$ VRAM &  & $0.125^{***}$ & $0.095^{***}$ &  &  &  & $0.091^{***}$ \\
+ &  & (0.010) & (0.014) &  &  &  & (0.007) \\
+$\log_2$ FP32 per device &  &  &  & $0.169^{***}$ &  &  &  \\
+ &  &  &  & (0.016) &  &  &  \\
+$\log_2$ VRAM per device &  &  &  &  & $0.177^{***}$ &  &  \\
+ &  &  &  &  & (0.017) &  &  \\
+$\log_2$ devices &  &  &  & $0.111^{***}$ & $0.093^{***}$ &  &  \\
  &  &  &  & (0.010) & (0.009) &  &  \\
-$\log(1+\text{authors})$ &  &  &  &  &  & $0.489^{***}$ & $0.480^{***}$ \\
+$\log(1+\text{authors})$ &  &  &  &  &  & $0.484^{***}$ & $0.478^{***}$ \\
  &  &  &  &  &  & (0.031) & (0.030) \\
-$\log(1+\text{references})$ &  &  &  &  &  & $0.743^{***}$ & $0.741^{***}$ \\
- &  &  &  &  &  & (0.025) & (0.024) \\
+$\log(1+\text{references})$ &  &  &  &  &  & $0.741^{***}$ & $0.740^{***}$ \\
+ &  &  &  &  &  & (0.024) & (0.024) \\
 \hline
 Topic FE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
 Year FE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Observations & 72,573 & 72,573 & 72,573 & 72,573 & 72,573 & 72,573 & 72,573 \\
-Within $R^2$ & 0.018 & 0.022 & 0.022 & 0.018 & 0.022 & 0.127 & 0.129 \\
+Observations & 72,572 & 72,572 & 72,572 & 72,572 & 72,572 & 72,572 & 72,572 \\
+Within $R^2$ & 0.021 & 0.023 & 0.023 & 0.022 & 0.024 & 0.129 & 0.130 \\
 \hline
 \end{tabular}
 
 \vspace{0.5em}
-\parbox{\linewidth}{\footnotesize Standard errors clustered by topic (755 clusters) in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$. The sample is the papers of Table~\ref{tab:citations-main} with an abstract embedding (72,694 of 75,986). Per device minus devices: $-0.003$ ($p=0.83$) for FP32 and $+0.057$ ($p=<0.001$) for VRAM. On this sample, the field and year fixed-effects estimates are $0.117$ (FP32) and $0.116$ (VRAM). Observation counts exclude papers that are the only one in their topic.}
+\parbox{\linewidth}{\footnotesize Standard errors clustered by topic (755 clusters) in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$. The sample is the papers of Table~\ref{tab:citations-main} with an abstract embedding (72,693 of 75,986). Per device minus devices: $+0.058$ ($p=<0.001$) for FP32 and $+0.083$ ($p=<0.001$) for VRAM. On this sample, the field and year fixed-effects estimates are $0.131$ (FP32) and $0.121$ (VRAM). Observation counts exclude papers that are the only one in their topic.}
 \end{table}

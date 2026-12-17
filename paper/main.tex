@@ -53,7 +53,7 @@ This dataset provides a novel resource to examine the diffusion of accelerator u
 We find that growth in GPU usage has far outpaced the growth of papers following the deep learning renaissance of 2014, with substantial differences in prevalence and growth across fields.
 There is significant dispersion in the distribution of reported capacity, and this dispersion has widened since the mid-2010s, particularly in terms of memory access.
 The widening is driven by increased dispersion in device counts, though an increasing association between device counts and average memory per device is also observable.
-Higher compute and memory capacity is associated with more citations after adjustment for field and publication year---an approximately $12\%$ increase in citations for each doubling of compute or memory capacity, although the association varies across disciplines and may be weakening in recent publication cohorts compared to its peak in 2016.
+Higher compute and memory capacity is associated with more citations after adjustment for field and publication year---an approximately $13\%$ increase in citations for each doubling of compute or memory capacity, although the association varies across disciplines and may be weakening in recent publication cohorts compared to its peak in 2016.
 These findings reflect a major transition towards hardware-accelerated science in the mid-2010s. 
 This transition has been unequally distributed across papers, and access to higher-capacity hardware is associated with higher scientific visibility.
 \end{abstract}
@@ -96,8 +96,8 @@ Dispersion in reported capacity has widened since the mid-2010s, particularly in
 As of 2025, the 90th percentile of reported memory per paper is over $10$ times larger than the median paper's, while the 90th percentile of reported compute per paper is over $5$ times larger.
 
 This dispersion in reported capacity has an effect on scientific visibility, as measured by citations.
-Each doubling of capacity is associated with an approximately $12\%$ increase in citations after adjustment for field and publication year. 
-The relationship is close to log-linear and the top quantile of capacity accrues about $150\%$ more citations after three years than the bottom quantile. 
+Each doubling of capacity is associated with an approximately $13\%$ increase in citations after adjustment for field and publication year. 
+The relationship is close to log-linear and the top quantile of capacity accrues about $160\%$ more citations after three years than the bottom quantile. 
 Access to high-memory hardware appears especially important for the production of high-impact work, as per-device memory capacity is about twice as strongly associated with increased citation attention as device count. 
 Different fields show differing citation responses to capacity changes.
 Computer Science has remained relatively stable near its 2016 peak of approximately $15\%$ more citations per doubling of capacity, while Biology and Materials Science have seen a recent increase in the association between capacity and citations in recent years. 
@@ -755,9 +755,9 @@ Thus, we can see that the widening in compute and memory capacity between the me
 % Changing composition therefore contributes to the widening in S2ORC, but it does not account for most of it in either corpus, and the two counterfactuals need not sum to the observed change.
 The approximate variance decomposition in Appendix Figure~\ref{fig:variance_decomposition} makes this association between increasing device count and per-device capacity explicit.
 Writing total memory as device count times average memory per device, the variance of log memory is the sum of the two component variances and twice their covariance.
-In S2ORC, this covariance term accounts for $14\%$ of total log-memory variance in 2017 and $26\%$ in 2025.
+In S2ORC, this covariance term accounts for $13\%$ of total log-memory variance in 2017 and $26\%$ in 2025.
 Larger device counts are increasingly associated with higher average memory per device, adding to dispersion in total memory.
-The covariance term is much smaller for FP32 throughput, at $8\%$ of log-compute variance in 2025, so the growth in compute dispersion since 2015 is primarily due to the increasing device counts.
+The covariance term is much smaller for FP32 throughput, at $9\%$ of log-compute variance in 2025, so the growth in compute dispersion since 2015 is primarily due to the increasing device counts.
 
 \begin{figure}
     \centering
@@ -814,15 +814,15 @@ This citation premium has increased noticeably over time, peaking in 2016 and re
 \end{figure}
 
 The capacity differences documented above are associated with differences in citation outcomes.
-Among $75{,}986$ S2ORC papers published in 2010--2022 with matched specifications and citation data, a doubling of reported FP32 capacity is associated with a $0.113$ increase in log three-year citations after adjustment for field and publication year (SE $0.019$; Table~\ref{tab:citations-main}).
-Exponentiating, this amounts to an $11.9\%$ increase in three-year citations ($95\%$ CI $7.9$--$16.1\%$) with a doubling of compute capacity.
-The corresponding change in three-year citations for a doubling of memory capacity is similar: $11.9\%$ ($\beta=0.112$, SE $0.016$).
-At the sample median of $13$ citations, the FP32 and memory estimates correspond to about $1.7$ additional citations for a doubling in either capacity at the paper level.
+Among $75{,}985$ S2ORC papers published in 2010--2022 with matched specifications and citation data, a doubling of reported FP32 capacity is associated with a $0.126$ increase in log three-year citations after adjustment for field and publication year (SE $0.020$; Table~\ref{tab:citations-main}).
+Exponentiating, this amounts to a $13.4\%$ increase in three-year citations ($95\%$ CI $9.2$--$17.9\%$) with a doubling of compute capacity.
+The corresponding change in three-year citations for a doubling of memory capacity is similar: $12.4\%$ ($\beta=0.117$, SE $0.016$).
+At the sample median of $13$ citations, the FP32 and memory estimates correspond to about $1.6$--$1.9$ additional citations for a doubling in either capacity at the paper level.
 
 \input{tables/citations_main}
 
 Figure~\ref{fig:citation_dose_response} shows that the relationship between paper-level device capacity and citation outcomes is approximately log-linear.
-Papers in the highest FP32 or VRAM quantile are associated with about a $150\%$ increase in three-year citations compared to the lowest quantile.
+Papers in the highest FP32 or VRAM quantile are associated with about a $160\%$ increase in three-year citations compared to the lowest quantile.
 Note that although these associations control for field and year effects, substantial variation in the pace and citation habits of subfields may drive these associations along with the capacity differences themselves. 
 
 \begin{figure}
@@ -837,11 +837,12 @@ Note that although these associations control for field and year effects, substa
 \end{figure}
 
 Decomposing compute and memory capacity into per-device and number of device effects on citation outcomes reveals that single-device memory is more strongly associated with citation accrual than an equivalent memory capacity supported by more devices. 
-Holding device count fixed, a doubling of average per-device FP32 capacity is associated with $13.9\%$ higher three-year citations; the corresponding memory estimate is $17.4\%$ (Table~\ref{tab:citations-main}, columns 4--5).
-Holding average per-device capacity fixed, doubling device count is associated with $8.4$--$10.7\%$ higher three-year citations.
+Holding device count fixed, a doubling of average per-device FP32 capacity is associated with $20.6\%$ higher three-year citations; the corresponding memory estimate is $19.8\%$ (Table~\ref{tab:citations-main}, columns 4--5).
+Holding average per-device capacity fixed, doubling device count is associated with $8.0$--$10.1\%$ higher three-year citations.
 % The single-measure estimates in columns 1--2 constrain these two coefficients to be equal, so they lie between the per-device and device-count estimates rather than equalling their sum.
-Wald tests with standard errors clustered by field indicate that the citation effect of memory capacity per device is significantly larger than that for number of devices (difference $0.080$ log points, $\chi^2(1)=41.2$, $p<10^{-9}$) and, more narrowly, for FP32 (difference $0.028$, $\chi^2(1)=4.9$, $p=0.03$).
+Wald tests with standard errors clustered by field indicate that the citation effect of memory capacity per device is significantly larger than that for number of devices (difference $0.104$ log points, $\chi^2(1)=29.0$, $p<10^{-7}$) and for FP32 (difference $0.091$, $\chi^2(1)=10.4$, $p=0.001$).
 
+\textbf{NOTE: RE-WRITE THIS PARAGRAPH GIVEN THE SQUASHED REGISTRY BUG (GTX 1660 TI FP32). PER-DEVICE COMPUTE NOW ALSO EXCEEDS DEVICE COUNT ($0.187$ VS $0.096$, $p=0.001$), SO COMPUTE AND MEMORY NO LONGER CONTRAST.}
 The contrast between compute and memory per-device citation effects is consistent with how the two resources scale in applications.
 Throughput generally aggregates arithmetically across devices: data-parallel training and many simulation workloads are easily divided among GPUs, themselves highly parallelized chips, so a given total FP32 capacity serves similar purposes whether it comes from a few fast devices or many slower ones.
 Memory aggregates less readily for many modern uses of GPUs.
@@ -851,12 +852,13 @@ Per-device memory therefore bounds which models and batch sizes are practical wi
 Consistent with this distinction, a doubling of per-device memory is associated with roughly twice the citation difference of a doubling of device count, whereas for compute the two routes are close to interchangeable.
 
 The contrast holds when papers are compared with others on similar research problems.
-With fixed effects for $1{,}000$ embedding-based topics in place of field fixed effects (Appendix Table~\ref{tab:citations-topic}), per-device memory remains more strongly associated with citations than device count ($0.154$ versus $0.097$, $p<0.001$), whereas per-device compute and device count have nearly identical coefficients ($0.112$ versus $0.115$, $p=0.83$).
-As topic controls become finer, the memory difference narrows only modestly, from $0.077$ with field fixed effects to $0.048$ with topic $\times$ year fixed effects, while the compute difference disappears (Appendix Table~\ref{tab:citations-topic-fe}).
+With fixed effects for $1{,}000$ embedding-based topics in place of field fixed effects (Appendix Table~\ref{tab:citations-topic}), per-device memory remains more strongly associated with citations than device count ($0.177$ versus $0.093$, $p<0.001$), whereas per-device compute and device count have nearly identical coefficients ($0.112$ versus $0.115$, $p=0.83$).
+As topic controls become finer, the memory difference narrows only modestly, from $0.097$ with field fixed effects to $0.068$ with topic $\times$ year fixed effects, while the compute difference disappears (Appendix Table~\ref{tab:citations-topic-fe}).
+\textbf{NOTE: RE-WRITE GIVEN THE SQUASHED REGISTRY BUG. WITH TOPIC FE PER-DEVICE COMPUTE NOW EXCEEDS DEVICE COUNT ($0.169$ VS $0.111$, $p<0.001$), AND THE COMPUTE DIFFERENCE NO LONGER DISAPPEARS ($+0.039$, $p<0.01$, WITH TOPIC $\times$ YEAR FE).}
 
 The device-count association is specific to AI research.
-Allowing separate slopes for AI and non-AI papers (Appendix Table~\ref{tab:citations-ai}), device count is unrelated to citations among non-AI papers ($0.005$, SE $0.007$, with topic fixed effects), whereas a doubling of per-device memory is associated with $14.2\%$ more three-year citations; the same pattern holds for compute ($0.107$ per device versus $0.016$ for device count).
-Among AI papers, both are associated with citations, with per-device memory ($0.113$) still exceeding device count ($0.081$).
+Allowing separate slopes for AI and non-AI papers (Appendix Table~\ref{tab:citations-ai}), device count is unrelated to citations among non-AI papers ($0.004$, SE $0.007$, with topic fixed effects), whereas a doubling of per-device memory is associated with $16.4\%$ more three-year citations; the same pattern holds for compute ($0.144$ per device versus $0.012$ for device count).
+Among AI papers, both are associated with citations, with per-device memory ($0.131$) still exceeding device count ($0.078$).
 For non-AI accelerator work such as simulation, imaging, and molecular modeling, citation differences therefore track the capability of each device rather than the number of devices, while device count is associated with citations mainly in AI research, where training and inference are commonly distributed across devices.
 % Larger-memory devices also tend to be newer and more often datacenter parts, so per-device memory may partly proxy for hardware generation, market segment, or the institutions able to obtain such hardware.
 
@@ -865,15 +867,15 @@ For non-AI accelerator work such as simulation, imaging, and molecular modeling,
 % Their joint coefficients should therefore be read as conditional associations within closely related hardware characteristics, rather than isolated contributions of throughput and memory.
 
 Some of the hardware capacity association appears to be shared with other observable features of project scale or available resources. 
-Adding author count and reference-list length reduces the FP32 and memory coefficients to $0.086$ and $0.084$, corresponding to $9.0\%$ and $8.8\%$ differences per doubling (Table~\ref{tab:citations-main}, columns 6--7).
+Adding author count and reference-list length reduces the FP32 and memory coefficients to $0.096$ and $0.088$, corresponding to $10.1\%$ and $9.2\%$ differences per doubling (Table~\ref{tab:citations-main}, columns 6--7).
 
 
 The relationship between per-paper hardware capacity and citation accrual differs across fields (Figure~\ref{fig:citation_fields}).
-% Joint tests reject equal slopes for FP32 ($\chi^2_8=66.2$, $p<10^{-10}$) and memory ($\chi^2_8=80.5$, $p<10^{-13}$).
-For compute, the estimated difference in citations per doubling is $14.1\%$ in Computer Science versus $6.9\%$ in Physics and $4.1\%$ in Medicine, the two fields least responsive to capacity differences over the study period.
-%  Chemistry has a larger point estimate, $15.5\%$, but its $493$ papers yield much less precision than the $52{,}126$ Computer Science papers.
+% Joint tests reject equal slopes for FP32 ($\chi^2_8=78.4$, $p<10^{-12}$) and memory ($\chi^2_8=77.0$, $p<10^{-12}$).
+For compute, the estimated difference in citations per doubling is $15.6\%$ in Computer Science versus $7.0\%$ in Physics and $4.4\%$ in Medicine, the two fields least responsive to capacity differences over the study period.
+%  Chemistry has a larger point estimate, $15.8\%$, but its $493$ papers yield much less precision than the $52{,}126$ Computer Science papers.
 Computer Science constitutes $69\%$ of the estimation sample. 
-Because its citation response is above the pooled estimate, excluding the field reduces the pooled estimates to $6.3\%$ for compute and $6.4\%$ for memory (Appendix Table~\ref{tab:citations-robustness}).
+Because its citation response is above the pooled estimate, excluding the field reduces the pooled estimates to $7.0\%$ for compute and $6.5\%$ for memory (Appendix Table~\ref{tab:citations-robustness}).
 
 % The comparison with adoption is instructive.
 % Medicine has the fastest proportional growth in reported use in S2ORC but one of the weakest capacity--citation associations.
@@ -916,9 +918,10 @@ Since 2019, the capacity--citation association for Biology and Materials Science
 \end{figure}
 
 The positive capacity association persists under the alternative specifications in Appendix Table~\ref{tab:citations-robustness}, including field $\times$ year fixed effects, explicit device counts, exclusion of the largest configurations, and five-year citation windows.
-A Poisson specification estimates approximately $21\%$ higher expected citation counts per doubling, while a within-field-year citation-rank outcome yields a difference of $2.2$ percentile points.
-Replacing field with venue fixed effects, so that capacity is compared among papers in the same journal or conference, reduces the estimates to $9.5\%$ for compute and $10.4\%$ for memory per doubling (Appendix Table~\ref{tab:citations-venue}).
+A Poisson specification estimates approximately $22$--$23\%$ higher expected citation counts per doubling, while a within-field-year citation-rank outcome yields a difference of $2.3$--$2.5$ percentile points.
+Replacing field with venue fixed effects, so that capacity is compared among papers in the same journal or conference, reduces the estimates to $10.8\%$ for compute and $10.7\%$ for memory per doubling (Appendix Table~\ref{tab:citations-venue}).
 Within venues, per-device memory remains more strongly associated with citations than device count, while the device-count coefficient slightly exceeds the per-device compute coefficient.
+\textbf{NOTE: RE-WRITE GIVEN THE SQUASHED REGISTRY BUG. WITHIN VENUES PER-DEVICE COMPUTE NOW EXCEEDS DEVICE COUNT ($0.118$ VS $0.096$, $p=0.006$).}
 The agreement in direction supports the descriptive relationship, although these models estimate different quantities.
 None removes the possibility that topic, funding, institutional resources, or team characteristics account for part of the association.
 

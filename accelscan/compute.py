@@ -45,6 +45,7 @@ from accelscan.registry import CompiledRegistry, load_registry
 
 HARD_DEVICE_CAP = 65_536      # beyond any real single-paper deployment
 WINSOR_QUANTILE = 0.999
+STATED_MEMORY_TOL = 0.05     # stated memory must be within 5% of a listed size (11 GB vs '12GB' is not)
 USED = 'used-in-this-work'
 AXES = {'fp32': 'fp32_gflops', 'fp64': 'fp64_gflops', 'tensor': 'fp16_tensor_gflops'}
 
@@ -62,13 +63,16 @@ def spec_frame(reg: CompiledRegistry) -> pl.DataFrame:
         'fp64_gflops': m.fp64_gflops,
         'fp16_tensor_gflops': m.fp16_tensor_gflops,
         'vram_gb': m.vram_gb,
+        # memory sizes a paper may name for this model (one, unless the source lists several)
+        'vram_variants_gb': m.vram_variants_gb or ([m.vram_gb] if m.vram_gb is not None else None),
         'tdp_w': m.tdp_w,
     } for m in reg.models.values() if m.kind == 'model']
     return pl.DataFrame(rows, schema={
         'canonical_model': pl.Utf8, 'display': pl.Utf8, 'manufacturer': pl.Utf8,
         'segment': pl.Utf8, 'architecture': pl.Utf8, 'release_year': pl.Int32,
         'fp32_gflops': pl.Float64, 'fp64_gflops': pl.Float64,
-        'fp16_tensor_gflops': pl.Float64, 'vram_gb': pl.Float64, 'tdp_w': pl.Float64})
+        'fp16_tensor_gflops': pl.Float64, 'vram_gb': pl.Float64,
+        'vram_variants_gb': pl.List(pl.Float64), 'tdp_w': pl.Float64})
 
 
 def winsorize_counts(mentions: pl.DataFrame, year_col: str = 'year',
@@ -100,12 +104,36 @@ def winsorize_counts(mentions: pl.DataFrame, year_col: str = 'year',
     return out.drop('cap')
 
 
+def resolve_stated_memory(d: pl.DataFrame) -> pl.Series:
+    """The registry memory variant a mention's stated `memory_gb` names, else null.
+
+    The extractor's `memory_gb` is meant to be per-device memory ("V100 32GB"), but it
+    also picks up MiB written as GB (RTX A6000 '49140'), machine RAM ("RTX 3080, 64 GB
+    memory"), totals across GPUs, and the memory a workload used ("about 3GB of GPU
+    memory"). It is trusted only when it names one of the model's listed sizes,
+    within STATED_MEMORY_TOL, read as GB or as MiB/MB; the registry size it matches is
+    returned (so 49140 MiB -> 48). `d` needs `memory_gb` and `vram_variants_gb`."""
+    x = (d.select('memory_gb', 'vram_variants_gb').with_row_index('_r')
+         .filter(pl.col('memory_gb').is_not_null() & (pl.col('memory_gb') > 0))
+         .explode('vram_variants_gb', empty_as_null=False).rename({'vram_variants_gb': 'variant'})
+         .filter(pl.col('variant').is_not_null())
+         .with_columns(cand=pl.concat_list(pl.col('memory_gb').cast(pl.Float64),
+                                           pl.col('memory_gb') / 1024, pl.col('memory_gb') / 1000))
+         .explode('cand', empty_as_null=False)
+         .with_columns(err=(pl.col('cand') - pl.col('variant')).abs() / pl.col('variant'))
+         .filter(pl.col('err') <= STATED_MEMORY_TOL)
+         .sort('_r', 'err').unique('_r', keep='first'))
+    return (pl.DataFrame({'_r': pl.int_range(d.height, eager=True, dtype=pl.UInt32)})
+            .join(x.select('_r', 'variant'), on='_r', how='left')['variant'])
+
+
 def paper_models(mentions: pl.DataFrame, specs: pl.DataFrame,
                  key: str = 'corpusid') -> pl.DataFrame:
     """Mention-level (already canonicalized, usage-filtered, winsorized)
     -> one row per (paper, model) with its device count and per-device specs:
     the rows `paper_capacity` sums."""
     d = mentions.join(specs, on='canonical_model', how='left')
+    d = d.with_columns(memory_gb=resolve_stated_memory(d))
     # dedup: one row per (paper, model) using the max reported device count,
     # so a model repeated across passages is not double-counted
     d = (d.group_by(key, 'canonical_model')

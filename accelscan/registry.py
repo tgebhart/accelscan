@@ -56,6 +56,9 @@ class Model:
     fp64_gflops: float | None = None
     fp16_tensor_gflops: float | None = None
     vram_gb: float | None = None
+    # every per-device memory size the source lists for this model (only when there
+    # are several; vram_gb is the largest): stated memory must name one of them
+    vram_variants_gb: list | None = None
     tdp_w: float | None = None
     spec_source: str | None = None
     aliases: list = field(default_factory=list)
@@ -203,7 +206,8 @@ def load_registry(registry_dir: Path | str = REGISTRY_DIR) -> CompiledRegistry:
             release_source=e.get('release_source'), notes=e.get('notes'),
             fp32_gflops=e.get('fp32_gflops'), fp64_gflops=e.get('fp64_gflops'),
             fp16_tensor_gflops=e.get('fp16_tensor_gflops'),
-            vram_gb=e.get('vram_gb'), tdp_w=e.get('tdp_w'),
+            vram_gb=e.get('vram_gb'), vram_variants_gb=e.get('vram_variants_gb'),
+            tdp_w=e.get('tdp_w'),
             spec_source=e.get('spec_source'),
         )
         models[model.id] = model

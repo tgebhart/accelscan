@@ -353,14 +353,74 @@ def classify_spec_cols(cols: list[str]) -> dict[str, tuple[int, float]]:
     return spec
 
 
-def parse_spec_value(cell, factor: float) -> float | None:
-    s = FOOTNOTE.sub(' ', str(cell)).replace(',', '').replace('\xa0', ' ').strip()
+# a number (commas only as thousands separators) and an optional unit written in the cell
+# not a number: digits inside words (HBM2, GDDR6)
+SPEC_NUMBER = re.compile(r'(?<![\w.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(TiB|TB|GiB|GB|MiB|MB|KiB|KB)?\b')
+# a GPU count on multi-GPU boards ('2× 512', '512×2', '4× 1.5'): specs are per GPU, so the count is dropped
+GPU_COUNT = re.compile(r'(?<![\w.])\d\s*[×xX]\s*(?=\d)|(?<=\d)\s*[×xX]\s*\d(?![\w.])')
+MEMORY_UNIT_GB = {'tib': None, 'tb': None, 'gib': 1.0, 'gb': 1.0,   # TB: on-board SSD ('16 GB +2 TB SSD'), not memory
+                  'mib': 1 / 1024, 'mb': 1 / 1024, 'kib': 1 / 1024**2, 'kb': 1 / 1024**2}
+
+
+# 'GeForce RTX 3060 12 GB': a memory-size variant listed as its own row. clean_model_name
+# strips the trailing 'GB' but not the number, so it becomes its own entry (kept, so
+# aliases do not change); its size is recorded as a variant of the base model too.
+MEMORY_SIZED_NAME = re.compile(r'^(.*?)\s+\d+(?:\.\d+)?\s*(?:GB|GiB)$', re.IGNORECASE)
+
+
+def finalize_vram_variants(entries: dict) -> None:
+    """Per-device memory sizes seen for a model -> `vram_variants_gb` (only when there
+    are several), and `vram_gb` = the largest (the registry's top-config default).
+    compute.paper_models uses the list to accept a paper's stated memory only when it
+    names one of these sizes."""
+    for mid, e in list(entries.items()):
+        sizes = e.pop('_vram_sizes', set())
+        if e.get('vram_gb') is not None:
+            sizes.add(e['vram_gb'])
+        if len(sizes) < 2:
+            continue
+        out = {}
+        for k, v in e.items():
+            out[k] = v
+            if k == 'vram_gb':
+                out['vram_gb'] = max(sizes)
+                out['vram_variants_gb'] = sorted(sizes)
+        entries[mid] = out
+
+
+def parse_spec_value(cell, factor: float, field: str | None = None) -> float | None:
+    """Largest number in a spec cell (boost over base clock; top memory config)."""
+    vals = parse_spec_values(cell, factor, field)
+    return max(vals) if vals else None
+
+
+def parse_spec_values(cell, factor: float, field: str | None = None) -> list[float]:
+    """Every number in a spec cell, scaled to the field's unit ('40 or 80' -> [40, 80]).
+    Digits inside words (HBM2, GDDR6) are not numbers.
+
+    Each number is scaled on its own, because cells mix units: the GeForce GTX 16
+    table's TFLOPS column holds '4.608 (5,437)', base in TFLOPS and boost in GFLOPS,
+    which a single header factor turned into 5,437,000 GFLOPS. So:
+    - memory: a unit written in the cell ('512 MB') overrides the header's
+      (a unitless 'Memory Size' header otherwise reads it as 512 GB);
+    - FP32/FP64 in a TFLOPS column: a number >= 1000 is already GFLOPS (no device
+      reaches 1000 TFLOPS on these axes; tensor/TPU columns can, so they are exempt).
+    """
+    s = FOOTNOTE.sub(' ', str(cell)).replace('\xa0', ' ').strip()
     if not s or SPEC_NULL.match(s):
-        return None
-    nums = re.findall(r'\d+(?:\.\d+)?', s)
-    if not nums:
-        return None
-    return round(max(float(x) for x in nums) * factor, 3)
+        return []
+    s = GPU_COUNT.sub(' ', s)
+    vals = []
+    for num, unit in SPEC_NUMBER.findall(s):
+        x = float(num.replace(',', ''))
+        if field == 'vram_gb' and unit:
+            if MEMORY_UNIT_GB[unit.lower()] is not None:
+                vals.append(x * MEMORY_UNIT_GB[unit.lower()])
+        elif field in ('fp32_gflops', 'fp64_gflops') and factor == 1000.0 and x >= 1000:
+            vals.append(x)
+        else:
+            vals.append(x * factor)
+    return [round(v, 3) for v in vals]
 
 
 def flatten_columns(df: pd.DataFrame) -> list[str]:
@@ -461,13 +521,20 @@ def parse_gpu_page(html: str, manufacturer: str, url: str, entries: dict, stats:
             if arch is None and arch_i is not None:
                 arch = parse_arch(str(row.iloc[arch_i]), manufacturer)
 
-            specs = {f: parse_spec_value(row.iloc[i], factor)
+            specs = {f: parse_spec_value(row.iloc[i], factor, f)
                      for f, (i, factor) in spec_cols.items()}
             specs = {f: v for f, v in specs.items() if v is not None}
+            sizes = (set(parse_spec_values(row.iloc[spec_cols['vram_gb'][0]], spec_cols['vram_gb'][1], 'vram_gb'))
+                     if 'vram_gb' in spec_cols else set())
 
             brand = 'NVIDIA' if manufacturer == 'nvidia' else 'AMD'
             display = f'{brand} {name}'
             mid = f'{manufacturer}-{slugify(name)}'
+            sized = MEMORY_SIZED_NAME.match(FOOTNOTE.sub(' ', raw_name).replace('\xa0', ' ').strip())
+            if sized and 'vram_gb' in specs:
+                base = entries.get(f'{manufacturer}-{slugify(clean_model_name(sized.group(1)))}')
+                if base is not None and base['id'] != mid:
+                    base.setdefault('_vram_sizes', set()).update(sizes)
             prev = entries.get(mid)
             if prev is None:
                 entries[mid] = {
@@ -478,12 +545,14 @@ def parse_gpu_page(html: str, manufacturer: str, url: str, entries: dict, stats:
                     **{f: specs.get(f) for f in SPEC_FIELDS},
                     'spec_source': spec_src if specs else None,
                     'aliases': build_aliases(name, manufacturer, release, entries),
+                    '_vram_sizes': set(sizes),
                 }
             else:
                 prev['release'] = merge_release(prev['release'], release)
                 if prev['architecture'] is None:
                     prev['architecture'] = arch
                 # variant rows (V100 16/32GB, PCIe/SXM) collapse to top config
+                prev.setdefault('_vram_sizes', set()).update(sizes)
                 for f, v in specs.items():
                     prev[f] = v if prev.get(f) is None else max(prev[f], v)
                 if specs and not prev.get('spec_source'):
@@ -534,7 +603,7 @@ def parse_tpu_page(html: str, url: str, entries: dict) -> None:
             'release_source': url,
             'fp32_gflops': None, 'fp64_gflops': None,
             'fp16_tensor_gflops': tops,
-            'vram_gb': parse_spec_value(at(mem, i) or '', 1.0),
+            'vram_gb': parse_spec_value(at(mem, i) or '', 1.0, 'vram_gb'),
             'tdp_w': parse_spec_value(at(tdp, i) or '', 1.0),
             'spec_source': url,
             'aliases': aliases,
@@ -608,8 +677,8 @@ def parse_xeon_phi_page(html: str, url: str, entries: dict, stats: dict) -> None
             code = m.group(1)
             mid = f'intel-xeon-phi-{code.lower()}'
             specs = {
-                'fp64_gflops': parse_spec_value(cells[i_dp], 1.0),
-                'vram_gb': parse_spec_value(cells[i_mem], 1.0) if i_mem is not None else None,
+                'fp64_gflops': parse_spec_value(cells[i_dp], 1.0, 'fp64_gflops'),
+                'vram_gb': parse_spec_value(cells[i_mem], 1.0, 'vram_gb') if i_mem is not None else None,
                 'tdp_w': parse_spec_value(cells[i_tdp], 1.0) if i_tdp is not None else None,
             }
             prev = entries.get(mid)
@@ -949,6 +1018,7 @@ def main() -> None:
             raise SystemExit(f'EXTRA_MODEL_ALIASES targets {mid}, which the scrape '
                              f'no longer produces')
         entries[mid]['aliases'].extend(extra)
+    finalize_vram_variants(entries)
     drop_contested_aliases(entries, stats)
     build_vendor_entries(entries)
     models = sorted(entries.values(), key=lambda m: (m['release'] or '', m['id']))

@@ -1,8 +1,8 @@
 {
   "files": {
     "generated/epoch.yaml": "9eda1d0c65b9ffff069a4c5c97fd50849c03da19550e7d5383a0c8212ef5da14",
-    "generated/wikipedia.yaml": "11485ab42e18cf68d732fabe37f8fe434308bc5edee7c4fbb1a9f7377974b4ca",
-    "hardware.yaml": "1f8b35c6213e4ca741be0b8d279fc1de02d026ccf24240c3e8bddd1cf3e14b3d"
+    "generated/wikipedia.yaml": "189c2f1ac3680d439d23d6f1eddeb6d0d664b2e303d58dbbaf345a011951b585",
+    "hardware.yaml": "8c45d22ff5a4d7546e4f1c743450fddc6df96402ae67ebcf5f0f9581af595f87"
   },
-  "version": "0.4.3"
+  "version": "0.4.4"
 }

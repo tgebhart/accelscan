@@ -48,7 +48,7 @@ sources:
     bytes: 382892
     revision_id: 1356924633
     retrieved: '2026-08-03'
-built: '2026-08-04'
+built: '2026-12-17'
 models:
 - id: vendor-amd
   display: AMD (brand mention)
@@ -121,6 +121,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.016
+  vram_variants_gb:
+  - 0.008
+  - 0.016
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Pre-GeForce
   aliases:
@@ -139,6 +142,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.062
+  vram_variants_gb:
+  - 0.031
+  - 0.062
   tdp_w: 13.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R100 series
@@ -355,6 +361,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.062
+  vram_variants_gb:
+  - 0.031
+  - 0.062
   tdp_w: 10.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R100 series
@@ -391,6 +400,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.062
+  vram_variants_gb:
+  - 0.031
+  - 0.062
   tdp_w: 1.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce2
     series
@@ -499,6 +511,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.031
+  - 0.062
+  - 0.125
   tdp_w: 23.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R100 series
@@ -517,6 +533,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: 33.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -535,6 +554,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -571,6 +593,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce3
     series
@@ -733,6 +758,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: 13.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce4
     series
@@ -751,6 +779,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: 22.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce4
     series
@@ -769,6 +800,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: 33.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce4
     series
@@ -787,6 +821,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: 34.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce4
     series
@@ -859,6 +896,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -877,6 +917,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -895,6 +938,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.031
+  - 0.062
+  - 0.125
   tdp_w: 19.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce4
     series
@@ -913,6 +960,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: 29.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1057,6 +1107,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 17.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1075,6 +1128,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1165,6 +1222,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -1183,6 +1244,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 19.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1201,6 +1265,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 53.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1219,6 +1286,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1256,6 +1326,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 21.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     FX (5xxx) series
@@ -1389,6 +1462,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     FX (5xxx) series
@@ -1445,6 +1521,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 49.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     FX (5xxx) series
@@ -1481,6 +1560,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -1499,6 +1581,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -1595,6 +1681,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 20.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1653,6 +1742,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 25.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     FX (5xxx) series
@@ -1729,6 +1821,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -1801,6 +1896,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -1819,6 +1918,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1837,6 +1940,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -1909,6 +2016,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     R200 series
@@ -1927,6 +2038,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     FX (5xxx) series
@@ -1946,6 +2061,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 21.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     FX (5xxx) series
@@ -1965,6 +2083,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 40.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -1983,6 +2104,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 67.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -2181,6 +2305,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -2217,6 +2344,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: 26.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -2235,6 +2366,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 47.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -2271,6 +2405,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: 26.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -2291,6 +2428,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -2309,6 +2449,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.062
+  - 0.125
   tdp_w: 25.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -2327,6 +2470,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 30.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -2347,6 +2493,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 31.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -2365,6 +2514,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -2383,6 +2535,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -2655,6 +2810,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -2745,6 +2904,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 39.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (X7xx, X8xx)
@@ -2763,6 +2925,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (X7xx, X8xx)
@@ -2783,6 +2948,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 57.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (X7xx, X8xx)
@@ -3053,6 +3221,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 31.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (X7xx, X8xx)
@@ -3091,6 +3262,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.125
+  vram_variants_gb:
+  - 0.031
+  - 0.062
+  - 0.125
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -3127,6 +3302,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -3147,6 +3325,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -3346,6 +3528,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -3366,6 +3551,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -3384,6 +3573,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 31.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -3402,6 +3594,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: 41.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -3420,6 +3616,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 42.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -3456,6 +3655,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 113.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -3492,6 +3694,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 59.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -3762,6 +3967,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 100.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -3888,6 +4096,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 75.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     7 (7xxx) series
@@ -3907,6 +4118,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 48.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -3961,6 +4175,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     7 (7xxx) series
@@ -3979,6 +4196,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     7 (7xxx) series
@@ -4235,6 +4456,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 24.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     7 (7xxx) series
@@ -4253,6 +4477,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: 24.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     7 (7xxx) series
@@ -4307,6 +4535,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 27.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     7 (7xxx) series
@@ -4325,6 +4556,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 22.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -4343,6 +4577,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 44.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -4379,6 +4616,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     7 (7xxx) series
@@ -4469,6 +4709,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 55.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -4487,6 +4730,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 66.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -4505,6 +4751,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 96.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -4595,6 +4844,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 20.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#PCIe
     (X3xx, X5xx, X6xx, X1000 series)
@@ -4615,6 +4867,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#AGP
     (9000 series, X1000 series)
@@ -4759,6 +5014,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: 27.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -4779,6 +5038,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 57.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -4833,6 +5095,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 40.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     7 (7xxx) series
@@ -4851,6 +5116,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -5001,6 +5269,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 40.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     8 (8xxx) series
@@ -5037,6 +5308,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.25
+  - 0.5
+  - 1.0
   tdp_w: 30.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     8 (8xxx) series
@@ -5073,6 +5348,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 47.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     8 (8xxx) series
@@ -5109,6 +5387,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 60.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     8 (8xxx) series
@@ -5127,6 +5408,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 215.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 2000 series
@@ -5148,6 +5432,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     X1000 series
@@ -5224,7 +5511,7 @@ models:
   fp32_gflops: 1382.0
   fp64_gflops: null
   fp16_tensor_gflops: null
-  vram_gb: 4.0
+  vram_gb: 1.5
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
   aliases:
@@ -5246,7 +5533,10 @@ models:
   fp32_gflops: 48.0
   fp64_gflops: null
   fp16_tensor_gflops: null
-  vram_gb: 256.0
+  vram_gb: 0.25
+  vram_variants_gb:
+  - 0.125
+  - 0.25
   tdp_w: 13.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     Instinct series
@@ -5267,6 +5557,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.25
+  vram_variants_gb:
+  - 0.062
+  - 0.25
   tdp_w: 20.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 2000 series
@@ -5286,6 +5579,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: 20.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 2000 series
@@ -5326,6 +5623,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 35.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 2000 series
@@ -5345,6 +5645,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 2000 series
@@ -5404,6 +5707,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 200.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 2000 series
@@ -5589,6 +5895,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 150.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 2000 series
@@ -5608,6 +5917,10 @@ models:
   fp64_gflops: 85.4
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.25
+  - 0.5
+  - 1.0
   tdp_w: 75.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 3000 series
@@ -5627,6 +5940,9 @@ models:
   fp64_gflops: 99.2
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 106.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 3000 series
@@ -5844,6 +6160,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 25.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 3000 series
@@ -5863,6 +6182,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 30.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 3000 series
@@ -5882,6 +6204,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.25
+  - 0.5
+  - 1.0
   tdp_w: 65.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 3000 series
@@ -5920,6 +6246,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 20.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -5938,6 +6267,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     6 (6xxx) series
@@ -5974,6 +6306,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.75
+  vram_variants_gb:
+  - 0.375
+  - 0.75
   tdp_w: 105.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     8 (8xxx) series
@@ -6047,6 +6382,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 95.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     9 (9xxx) series
@@ -6065,6 +6403,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 59.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     9 (9xxx) series
@@ -6083,6 +6424,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 95.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     9 (9xxx) series
@@ -6195,6 +6539,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.5
+  vram_variants_gb:
+  - 0.375
+  - 0.75
+  - 1.5
   tdp_w: 84.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     9 (9xxx) series
@@ -6322,6 +6670,10 @@ models:
   fp64_gflops: 200.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -6341,6 +6693,10 @@ models:
   fp64_gflops: 240.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -6450,6 +6806,9 @@ models:
   fp64_gflops: 59.616
   fp16_tensor_gflops: null
   vram_gb: 1.75
+  vram_variants_gb:
+  - 0.875
+  - 1.75
   tdp_w: 182.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     200 series
@@ -6640,6 +6999,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 125.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     9 (9xxx) series
@@ -6803,6 +7165,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     8 (8xxx) series
@@ -6821,6 +7187,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     9 (9xxx) series
@@ -6857,6 +7227,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     9 (9xxx) series
@@ -7006,6 +7379,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.25
+  - 0.5
+  - 1.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -7025,6 +7402,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.25
+  - 0.5
+  - 1.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -7044,6 +7425,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.25
+  - 0.5
+  - 1.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -7063,6 +7448,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -7101,6 +7489,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 65.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 3000 series
@@ -7139,6 +7530,9 @@ models:
   fp64_gflops: 147.2
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -7214,6 +7608,9 @@ models:
   fp64_gflops: 400.0
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -7720,6 +8117,9 @@ models:
   fp64_gflops: 272.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -7761,6 +8161,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.5
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 1.5
   tdp_w: 75.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     200 series
@@ -7874,7 +8278,7 @@ models:
   fp32_gflops: 384.0
   fp64_gflops: null
   fp16_tensor_gflops: null
-  vram_gb: 512.0
+  vram_gb: 0.5
   tdp_w: 25.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     Instinct series
@@ -8008,6 +8412,11 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
+  - 1.0
   tdp_w: 30.5
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     200 series
@@ -8026,6 +8435,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 35.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 3000 series
@@ -8064,6 +8476,9 @@ models:
   fp64_gflops: 179.2
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 4000 series
@@ -8083,6 +8498,9 @@ models:
   fp64_gflops: 417.6
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 27.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8102,6 +8520,9 @@ models:
   fp64_gflops: 544.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 27.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8121,6 +8542,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 30.5
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     200 series
@@ -8139,6 +8563,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 16.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8158,6 +8585,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 18.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8213,6 +8643,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 58.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     200 series
@@ -8232,6 +8665,9 @@ models:
   fp64_gflops: 928.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 51.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8398,6 +8834,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: 15.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8455,6 +8895,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: 6.4
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8474,6 +8918,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: 10.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8493,6 +8941,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: 10.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 5000 series
@@ -8550,6 +9002,12 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+  - 2.0
   tdp_w: 75.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     300 series
@@ -8588,6 +9046,9 @@ models:
   fp64_gflops: 77.76
   fp16_tensor_gflops: null
   vram_gb: 0.875
+  vram_variants_gb:
+  - 0.375
+  - 0.875
   tdp_w: 219.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     200 series
@@ -8607,6 +9068,11 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.125
+  - 0.25
+  - 0.5
+  - 1.0
   tdp_w: 33.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     300 series
@@ -8845,6 +9311,9 @@ models:
   fp64_gflops: 75.6
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.75
+  - 1.0
   tdp_w: 160.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     400 series
@@ -8900,6 +9369,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 25.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     400 series
@@ -8918,6 +9390,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 32.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     400 series
@@ -8956,6 +9431,10 @@ models:
   fp64_gflops: 50.11
   fp16_tensor_gflops: null
   vram_gb: 1.5
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 1.5
   tdp_w: 106.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     400 series
@@ -8994,6 +9473,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 19.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 6000 series
@@ -9013,6 +9495,11 @@ models:
   fp64_gflops: 22.4
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
   tdp_w: 49.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     400 series
@@ -9032,6 +9519,12 @@ models:
   fp64_gflops: 38.88
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 1.5
+  - 2.0
   tdp_w: 65.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     400 series
@@ -9126,6 +9619,9 @@ models:
   fp64_gflops: 563.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 20.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 6000 series
@@ -9256,6 +9752,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 17.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#FirePro
     (Multi-View) series
@@ -9328,6 +9827,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 16.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 6000 series
@@ -9347,6 +9849,9 @@ models:
   fp64_gflops: 105.28
   fp16_tensor_gflops: null
   vram_gb: 1.25
+  vram_variants_gb:
+  - 1.0
+  - 1.25
   tdp_w: 210.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     500 series
@@ -9423,6 +9928,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: 9.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 6000 series
@@ -9442,6 +9951,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
+  - 4.0
   tdp_w: 11.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 6000 series
@@ -9684,7 +10197,7 @@ models:
   fp32_gflops: 192.0
   fp64_gflops: null
   fp16_tensor_gflops: null
-  vram_gb: 512.0
+  vram_gb: 0.5
   tdp_w: 21.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     Instinct series
@@ -9724,6 +10237,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: 12.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 6000 series
@@ -9743,6 +10260,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 18.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 6000 series
@@ -9781,6 +10301,9 @@ models:
   fp64_gflops: 12.96
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 29.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     500 series
@@ -9893,6 +10416,9 @@ models:
   fp64_gflops: 22.4
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     500 series
@@ -9912,6 +10438,10 @@ models:
   fp64_gflops: 41.784
   fp16_tensor_gflops: null
   vram_gb: 3.0
+  vram_variants_gb:
+  - 1.0
+  - 1.5
+  - 3.0
   tdp_w: 105.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     500 series
@@ -9950,6 +10480,9 @@ models:
   fp64_gflops: 90.72
   fp16_tensor_gflops: null
   vram_gb: 1.25
+  vram_variants_gb:
+  - 1.0
+  - 1.25
   tdp_w: 150.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     500 series
@@ -10132,7 +10665,7 @@ models:
   fp32_gflops: 4122.0
   fp64_gflops: 2061.0
   fp16_tensor_gflops: null
-  vram_gb: 4.0
+  vram_gb: 3.0
   tdp_w: 900.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
   aliases:
@@ -10177,6 +10710,9 @@ models:
   fp64_gflops: 8.368
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 25.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     500 series
@@ -10289,6 +10825,9 @@ models:
   fp64_gflops: 480.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 18.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 6000 series
@@ -10308,6 +10847,9 @@ models:
   fp64_gflops: 947.2
   fp16_tensor_gflops: null
   vram_gb: 6.0
+  vram_variants_gb:
+  - 3.0
+  - 6.0
   tdp_w: 15.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10381,6 +10923,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 6.4
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10400,6 +10945,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 9.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10419,6 +10967,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 9.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10438,6 +10989,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 11.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10457,6 +11011,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 12.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10513,6 +11070,10 @@ models:
   fp64_gflops: 57.6
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
+  - 4.0
   tdp_w: 10.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10532,6 +11093,9 @@ models:
   fp64_gflops: 80.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 10.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10570,6 +11134,9 @@ models:
   fp64_gflops: 110.08
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 10.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -10627,6 +11194,9 @@ models:
   fp64_gflops: 8.368
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 25.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     600 series
@@ -10645,6 +11215,10 @@ models:
   fp64_gflops: 12.96
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
+  - 2.0
   tdp_w: 29.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     600 series
@@ -10664,6 +11238,9 @@ models:
   fp64_gflops: 22.4
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 49.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     600 series
@@ -10683,6 +11260,9 @@ models:
   fp64_gflops: 25.92
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 65.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     600 series
@@ -10702,6 +11282,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
+  - 4.0
   tdp_w: 65.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     600 series
@@ -10740,6 +11324,9 @@ models:
   fp64_gflops: 74.496
   fp16_tensor_gflops: null
   vram_gb: 1.5
+  vram_variants_gb:
+  - 1.0
+  - 1.5
   tdp_w: 102.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     600 series
@@ -10945,6 +11532,9 @@ models:
   fp64_gflops: 1075.0
   fp16_tensor_gflops: null
   vram_gb: 6.0
+  vram_variants_gb:
+  - 3.0
+  - 6.0
   tdp_w: 15.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -11156,6 +11746,10 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 3.0
+  vram_variants_gb:
+  - 1.5
+  - 2.0
+  - 3.0
   tdp_w: 140.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     600 series
@@ -11273,6 +11867,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 110.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     600 series
@@ -11510,6 +12107,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 0.5
+  vram_variants_gb:
+  - 0.25
+  - 0.5
   tdp_w: 19.1
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 8000 series
@@ -11681,6 +12281,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 1.0
+  vram_variants_gb:
+  - 0.5
+  - 1.0
   tdp_w: 25.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     500 series
@@ -11774,6 +12377,9 @@ models:
   fp64_gflops: 128.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 10.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     HD 7000 series
@@ -12231,6 +12837,9 @@ models:
   fp64_gflops: 117.2
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.5
+  - 2.0
   tdp_w: 170.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     700 series
@@ -12429,6 +13038,9 @@ models:
   fp64_gflops: 29.2
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -12448,6 +13060,9 @@ models:
   fp64_gflops: 48.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -12467,6 +13082,9 @@ models:
   fp64_gflops: 123.2
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -12486,6 +13104,9 @@ models:
   fp64_gflops: 168.0
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -12583,6 +13204,9 @@ models:
   fp64_gflops: 173.18
   fp16_tensor_gflops: null
   vram_gb: 6.0
+  vram_variants_gb:
+  - 3.0
+  - 6.0
   tdp_w: 250.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     700 series
@@ -12602,6 +13226,9 @@ models:
   fp64_gflops: 704.0
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -12662,6 +13289,9 @@ models:
   fp64_gflops: 29.2
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -12816,6 +13446,9 @@ models:
   fp64_gflops: 51.2
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -13001,6 +13634,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -13022,6 +13658,9 @@ models:
   fp64_gflops: 80.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -13079,6 +13718,9 @@ models:
   fp64_gflops: 39.65
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 60.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     700 series
@@ -13138,6 +13780,9 @@ models:
   fp64_gflops: 2618.9
   fp16_tensor_gflops: null
   vram_gb: 32.0
+  vram_variants_gb:
+  - 16.0
+  - 32.0
   tdp_w: 275.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#FirePro
     Workstation series (Wx100)
@@ -13194,6 +13839,9 @@ models:
   fp64_gflops: 15.26
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 29.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     700 series
@@ -13213,6 +13861,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     200 series
@@ -13270,6 +13921,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -13291,6 +13945,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -13312,6 +13969,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -13333,6 +13993,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -13431,6 +14094,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -13452,6 +14118,9 @@ models:
   fp64_gflops: 28.9
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 64.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     700 series
@@ -13511,6 +14180,9 @@ models:
   fp64_gflops: 12.48
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 41.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Quadro
     Kxxx series
@@ -13830,6 +14502,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -13966,6 +14641,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: 18.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M300 series
@@ -13987,6 +14665,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M300 series
@@ -14008,6 +14689,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M300 series
@@ -14214,6 +14898,10 @@ models:
   fp64_gflops: 83.04
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 3.0
+  - 4.0
   tdp_w: 120.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     900 series
@@ -14253,6 +14941,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: 75.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -14294,6 +14985,9 @@ models:
   fp64_gflops: 190.0
   fp16_tensor_gflops: null
   vram_gb: 24.0
+  vram_variants_gb:
+  - 12.0
+  - 24.0
   tdp_w: 250.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Quadro
     Mxxx series
@@ -14314,6 +15008,9 @@ models:
   fp64_gflops: 34.2
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -14333,6 +15030,9 @@ models:
   fp64_gflops: 39.6
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -14371,6 +15071,10 @@ models:
   fp64_gflops: 35.0
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -14390,6 +15094,9 @@ models:
   fp64_gflops: 59.2
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -14447,6 +15154,9 @@ models:
   fp64_gflops: 124.8
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -14466,6 +15176,9 @@ models:
   fp64_gflops: 217.3
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -14525,6 +15238,9 @@ models:
   fp64_gflops: 124.8
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -14720,6 +15436,9 @@ models:
   fp64_gflops: 160.0
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -14978,6 +15697,9 @@ models:
   fp64_gflops: 213.9
   fp16_tensor_gflops: null
   vram_gb: 24.0
+  vram_variants_gb:
+  - 12.0
+  - 24.0
   tdp_w: 250.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
   aliases:
@@ -15018,6 +15740,9 @@ models:
   fp64_gflops: null
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     M200 series
@@ -15189,6 +15914,9 @@ models:
   fp64_gflops: 1024.0
   fp16_tensor_gflops: null
   vram_gb: 16.0
+  vram_variants_gb:
+  - 4.0
+  - 16.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     300 series
@@ -15229,6 +15957,9 @@ models:
   fp64_gflops: 5304.0
   fp16_tensor_gflops: null
   vram_gb: 16.0
+  vram_variants_gb:
+  - 12.0
+  - 16.0
   tdp_w: 300.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
   aliases:
@@ -15560,6 +16291,9 @@ models:
   fp64_gflops: 40.0
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     400 series
@@ -15598,6 +16332,10 @@ models:
   fp64_gflops: 40.0
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     400 series
@@ -15636,6 +16374,9 @@ models:
   fp64_gflops: 65.2
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     400 series
@@ -15674,6 +16415,9 @@ models:
   fp64_gflops: 365.0
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     400 series
@@ -15856,6 +16600,9 @@ models:
   fp64_gflops: 768.0
   fp16_tensor_gflops: null
   vram_gb: 16.0
+  vram_variants_gb:
+  - 4.0
+  - 16.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     PRO series
@@ -15894,6 +16641,9 @@ models:
   fp64_gflops: 132.0
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: 35.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     400 series
@@ -15913,6 +16663,9 @@ models:
   fp64_gflops: 309.0
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: 85.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     400 series
@@ -15932,6 +16685,10 @@ models:
   fp64_gflops: 136.72
   fp16_tensor_gflops: null
   vram_gb: 6.0
+  vram_variants_gb:
+  - 3.0
+  - 5.0
+  - 6.0
   tdp_w: 120.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     10 series
@@ -16104,6 +16861,10 @@ models:
   fp64_gflops: 72.86
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 3.0
+  - 4.0
   tdp_w: 75.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     10 series
@@ -16277,6 +17038,9 @@ models:
   fp64_gflops: 163.2
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: 65.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -16417,6 +17181,9 @@ models:
   fp64_gflops: 41.2
   fp16_tensor_gflops: null
   vram_gb: 2.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -16435,6 +17202,10 @@ models:
   fp64_gflops: 49.152
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 1.0
+  - 2.0
+  - 4.0
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -16471,6 +17242,9 @@ models:
   fp64_gflops: 78.016
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -16490,6 +17264,9 @@ models:
   fp64_gflops: 85.68
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -16509,6 +17286,9 @@ models:
   fp64_gflops: 318.4
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: 85.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -16528,6 +17308,9 @@ models:
   fp64_gflops: 385.9
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: 100.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -16584,6 +17367,9 @@ models:
   fp64_gflops: 7450.0
   fp16_tensor_gflops: 119200.0
   vram_gb: 32.0
+  vram_variants_gb:
+  - 16.0
+  - 32.0
   tdp_w: 300.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
   aliases:
@@ -16696,6 +17482,9 @@ models:
   fp64_gflops: 512.0
   fp16_tensor_gflops: null
   vram_gb: 16.0
+  vram_variants_gb:
+  - 8.0
+  - 16.0
   tdp_w: 230.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     Pro V series
@@ -16786,9 +17575,12 @@ models:
   release: 2017-07
   release_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165
   fp32_gflops: 2106.0
-  fp64_gflops: 1220.0
+  fp64_gflops: 131.6
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -17090,6 +17882,9 @@ models:
   fp64_gflops: 7450.0
   fp16_tensor_gflops: 119190.0
   vram_gb: 32.0
+  vram_variants_gb:
+  - 12.0
+  - 32.0
   tdp_w: 250.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Volta
     series
@@ -17222,6 +18017,9 @@ models:
   fp64_gflops: 85.68
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -17469,6 +18267,9 @@ models:
   fp64_gflops: 6624.0
   fp16_tensor_gflops: null
   vram_gb: 32.0
+  vram_variants_gb:
+  - 16.0
+  - 32.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/AMD_Instinct?oldid=1361556227
   aliases:
@@ -17679,6 +18480,9 @@ models:
   fp64_gflops: 224.0
   fp16_tensor_gflops: 57450.0
   vram_gb: 12.0
+  vram_variants_gb:
+  - 6.0
+  - 12.0
   tdp_w: 184.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     RTX 20 series
@@ -17713,7 +18517,7 @@ models:
   segment: consumer
   release: 2019-02
   release_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497
-  fp32_gflops: 5437000.0
+  fp32_gflops: 5437.0
   fp64_gflops: 169.92
   fp16_tensor_gflops: null
   vram_gb: 6.0
@@ -17828,6 +18632,9 @@ models:
   fp64_gflops: 240.4
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     500 series
@@ -18049,6 +18856,9 @@ models:
   fp64_gflops: 41.2
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     600 series
@@ -18067,6 +18877,9 @@ models:
   fp64_gflops: 49.15
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     600 series
@@ -18085,6 +18898,9 @@ models:
   fp64_gflops: 49.15
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     600 series
@@ -18103,6 +18919,9 @@ models:
   fp64_gflops: 78.01
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     600 series
@@ -18121,6 +18940,9 @@ models:
   fp64_gflops: 102.9
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     600 series
@@ -18298,6 +19120,9 @@ models:
   fp64_gflops: 324.7
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     RX 5000 series
@@ -18435,6 +19260,9 @@ models:
   fp64_gflops: 9700.0
   fp16_tensor_gflops: 312000.0
   vram_gb: 80.0
+  vram_variants_gb:
+  - 40.0
+  - 80.0
   tdp_w: 250.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
   aliases:
@@ -18567,7 +19395,10 @@ models:
   fp32_gflops: 29768.0
   fp64_gflops: 465.0
   fp16_tensor_gflops: 119070.0
-  vram_gb: 10.0
+  vram_gb: 12.0
+  vram_variants_gb:
+  - 10.0
+  - 12.0
   tdp_w: 320.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     RTX 30 series
@@ -18846,7 +19677,11 @@ models:
   fp32_gflops: 14223.0
   fp64_gflops: 222.0
   fp16_tensor_gflops: 56890.0
-  vram_gb: 8.0
+  vram_gb: 12.0
+  vram_variants_gb:
+  - 6.0
+  - 8.0
+  - 12.0
   tdp_w: 195.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     RTX 30 series
@@ -19025,6 +19860,9 @@ models:
   fp64_gflops: 78.1
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: 50.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Quadro
     RTX x000 / Tx00 / Tx000 series
@@ -19046,6 +19884,9 @@ models:
   fp64_gflops: 34.1
   fp16_tensor_gflops: null
   vram_gb: 4.0
+  vram_variants_gb:
+  - 2.0
+  - 4.0
   tdp_w: 30.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Quadro
     RTX x000 / Tx00 / Tx000 series
@@ -19146,7 +19987,10 @@ models:
   fp32_gflops: 34099.0
   fp64_gflops: 533.0
   fp16_tensor_gflops: 136400.0
-  vram_gb: 12.0
+  vram_gb: 20.0
+  vram_variants_gb:
+  - 12.0
+  - 20.0
   tdp_w: 350.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     RTX 30 series
@@ -19227,6 +20071,9 @@ models:
   fp64_gflops: 124.8
   fp16_tensor_gflops: null
   vram_gb: 12.0
+  vram_variants_gb:
+  - 6.0
+  - 12.0
   tdp_w: 70.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#RTX
     Ax000 series
@@ -19308,6 +20155,9 @@ models:
   fp64_gflops: 45260.0
   fp16_tensor_gflops: null
   vram_gb: 128.0
+  vram_variants_gb:
+  - 64.0
+  - 128.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/AMD_Instinct?oldid=1361556227
   aliases:
@@ -19329,6 +20179,9 @@ models:
   fp64_gflops: 47870.0
   fp16_tensor_gflops: null
   vram_gb: 128.0
+  vram_variants_gb:
+  - 64.0
+  - 128.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/AMD_Instinct?oldid=1361556227
   aliases:
@@ -19448,6 +20301,9 @@ models:
   fp64_gflops: 360.3
   fp16_tensor_gflops: null
   vram_gb: 8.0
+  vram_variants_gb:
+  - 4.0
+  - 8.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     RX 6000 series
@@ -19628,6 +20484,10 @@ models:
   fp64_gflops: 33500.0
   fp16_tensor_gflops: 989400.0
   vram_gb: 96.0
+  vram_variants_gb:
+  - 64.0
+  - 80.0
+  - 96.0
   tdp_w: 700.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
   aliases:
@@ -20204,6 +21064,9 @@ models:
   fp64_gflops: 1414.0
   fp16_tensor_gflops: null
   vram_gb: 48.0
+  vram_variants_gb:
+  - 32.0
+  - 48.0
   tdp_w: 281.0
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     Pro W7000 series
@@ -20281,7 +21144,10 @@ models:
   fp32_gflops: 22065.0
   fp64_gflops: 345.0
   fp16_tensor_gflops: 88259.0
-  vram_gb: 8.0
+  vram_gb: 16.0
+  vram_variants_gb:
+  - 8.0
+  - 16.0
   tdp_w: 160.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     RTX 40 series
@@ -20537,6 +21403,9 @@ models:
   fp64_gflops: 825.9
   fp16_tensor_gflops: null
   vram_gb: 12.0
+  vram_variants_gb:
+  - 10.0
+  - 12.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     RX 6000 series
@@ -21371,6 +22240,9 @@ models:
   fp64_gflops: 1151.0
   fp16_tensor_gflops: null
   vram_gb: 72.0
+  vram_variants_gb:
+  - 48.0
+  - 72.0
   tdp_w: 300.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#RTX
     PRO Blackwell series
@@ -21406,7 +22278,10 @@ models:
   fp32_gflops: 23704.0
   fp64_gflops: 370.0
   fp16_tensor_gflops: 94814.0
-  vram_gb: 8.0
+  vram_gb: 16.0
+  vram_variants_gb:
+  - 8.0
+  - 16.0
   tdp_w: 180.0
   spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#GeForce
     RTX 50 series
@@ -21527,6 +22402,9 @@ models:
   fp64_gflops: 400.0
   fp16_tensor_gflops: null
   vram_gb: 16.0
+  vram_variants_gb:
+  - 8.0
+  - 16.0
   tdp_w: null
   spec_source: https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units?oldid=1356898165#Radeon
     RX 9000 series

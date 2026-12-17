@@ -39,12 +39,13 @@ SPECS = pl.DataFrame({
     'fp64_gflops': [7_000.0, None],
     'fp16_tensor_gflops': [112_000.0, None],
     'vram_gb': [16.0, None],
+    'vram_variants_gb': [[16.0, 32.0], None],
     'tdp_w': [300.0, None],
 }, schema={'canonical_model': pl.Utf8, 'display': pl.Utf8, 'manufacturer': pl.Utf8,
            'segment': pl.Utf8, 'architecture': pl.Utf8, 'release_year': pl.Int32,
            'fp32_gflops': pl.Float64, 'fp64_gflops': pl.Float64,
            'fp16_tensor_gflops': pl.Float64, 'vram_gb': pl.Float64,
-           'tdp_w': pl.Float64})
+           'vram_variants_gb': pl.List(pl.Float64), 'tdp_w': pl.Float64})
 
 
 @pytest.fixture
@@ -180,3 +181,29 @@ def test_paper_models_rows_sum_to_paper_capacity(mentions):
     assert (ok['fp32'] == ok['reported_fp32_gflops']).all()
     assert (ok['vram'] == ok['reported_vram_gb']).all()
     assert (s['devices'] == s['total_devices']).all()
+
+
+@pytest.mark.parametrize('stated, resolved', [
+    (32.0, 32.0),        # names a listed size
+    (16.0, 16.0),
+    (32768.0, 32.0),     # MiB written as GB (RTX A6000 '49140' -> 48)
+    (32000.0, 32.0),     # MB written as GB
+    (64.0, None),        # machine RAM ("V100, 64 GB memory")
+    (3.0, None),         # memory a workload used ("about 3GB of GPU memory")
+    (30.0, None),        # not within 5% of a listed size
+    (None, None),
+])
+def test_stated_memory_must_name_a_listed_size(stated, resolved):
+    d = pl.DataFrame({'canonical_model': ['nvidia-v100'], 'memory_gb': [stated]},
+                     schema={'canonical_model': pl.Utf8, 'memory_gb': pl.Float64}
+                     ).join(SPECS, on='canonical_model', how='left')
+    assert cp.resolve_stated_memory(d).to_list() == [resolved]
+
+
+def test_rejected_stated_memory_falls_back_to_registry():
+    m = pl.DataFrame({'corpusid': [7], 'canonical_model': ['nvidia-v100'], 'device_count': [2],
+                      'device_count_basis': ['explicit'], 'memory_gb': [49140.0], 'year': [2023]},
+                     schema={'corpusid': pl.Int64, 'canonical_model': pl.Utf8, 'device_count': pl.Int64,
+                             'device_count_basis': pl.Utf8, 'memory_gb': pl.Float64, 'year': pl.Int32})
+    pm = cp.paper_models(cp.winsorize_counts(m), SPECS)
+    assert pm['stated_memory_gb'].to_list() == [None] and pm['vram_eff'].to_list() == [16.0]

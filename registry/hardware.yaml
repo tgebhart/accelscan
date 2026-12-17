@@ -23,7 +23,7 @@
 #     match itself).
 #   - kind: model (default) | architecture | generic.
 
-version: "0.4.3"
+version: "0.4.4"
 
 context_terms:
   gpu: ["GPU", "GPUs", "GPGPU", "graphics card", "graphics cards", "video card",
@@ -109,6 +109,8 @@ models:
   # this old, so rather than guess a /2 or /4 correction, segment is nulled:
   # these stay matchable (a paper saying "Tesla S1070" still counts as
   # accelerator use) but drop out of every segment=='datacenter' frontier calc.
+  # (0.4.4: S870/S2050 vram corrected to per-GPU 1.5/3 GB; the scrape had read the
+  # '4×' GPU count as gigabytes.)
   # ------------------------------------------------------------------
   - id: nvidia-s870
     display: NVIDIA S870
@@ -122,7 +124,7 @@ models:
     fp32_gflops: 1382.0
     fp64_gflops: null
     fp16_tensor_gflops: null
-    vram_gb: 4.0
+    vram_gb: 1.5
     tdp_w: null
     spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
     aliases:
@@ -188,7 +190,7 @@ models:
     fp32_gflops: 4122.0
     fp64_gflops: 2061.0
     fp16_tensor_gflops: null
-    vram_gb: 4.0
+    vram_gb: 3.0
     tdp_w: 900.0
     spec_source: https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units?oldid=1363236497#Tesla
     aliases:

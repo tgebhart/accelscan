@@ -7,28 +7,28 @@
  & (1) & (2) & (3) & (4) & (5) & (6) & (7) \\
  & FP32 & VRAM & Both & FP32 split & VRAM split & FP32 + ctrl. & VRAM + ctrl. \\
 \hline
-$\log_2$ FP32 & $0.091^{***}$ &  & $0.020^{***}$ &  &  & $0.071^{***}$ &  \\
- & (0.012) &  & (0.004) &  &  & (0.006) &  \\
-$\log_2$ VRAM &  & $0.099^{***}$ & $0.083^{***}$ &  &  &  & $0.077^{***}$ \\
- &  & (0.010) & (0.011) &  &  &  & (0.004) \\
-$\log_2$ FP32 per device &  &  &  & $0.079^{***}$ &  &  &  \\
- &  &  &  & (0.009) &  &  &  \\
-$\log_2$ VRAM per device &  &  &  &  & $0.122^{***}$ &  &  \\
- &  &  &  &  & (0.010) &  &  \\
-$\log_2$ devices &  &  &  & $0.099^{***}$ & $0.083^{***}$ &  &  \\
- &  &  &  & (0.014) & (0.012) &  &  \\
-$\log(1+\text{authors})$ &  &  &  &  &  & $0.364^{***}$ & $0.356^{***}$ \\
- &  &  &  &  &  & (0.081) & (0.078) \\
-$\log(1+\text{references})$ &  &  &  &  &  & $0.566^{***}$ & $0.561^{***}$ \\
- &  &  &  &  &  & (0.073) & (0.073) \\
+$\log_2$ FP32 & $0.103^{***}$ &  & $0.016^{**}$ &  &  & $0.081^{***}$ &  \\
+ & (0.013) &  & (0.006) &  &  & (0.006) &  \\
+$\log_2$ VRAM &  & $0.102^{***}$ & $0.088^{***}$ &  &  &  & $0.080^{***}$ \\
+ &  & (0.011) & (0.011) &  &  &  & (0.005) \\
+$\log_2$ FP32 per device &  &  &  & $0.118^{***}$ &  &  &  \\
+ &  &  &  & (0.017) &  &  &  \\
+$\log_2$ VRAM per device &  &  &  &  & $0.136^{***}$ &  &  \\
+ &  &  &  &  & (0.014) &  &  \\
+$\log_2$ devices &  &  &  & $0.096^{***}$ & $0.081^{***}$ &  &  \\
+ &  &  &  & (0.014) & (0.011) &  &  \\
+$\log(1+\text{authors})$ &  &  &  &  &  & $0.361^{***}$ & $0.355^{***}$ \\
+ &  &  &  &  &  & (0.079) & (0.078) \\
+$\log(1+\text{references})$ &  &  &  &  &  & $0.563^{***}$ & $0.561^{***}$ \\
+ &  &  &  &  &  & (0.072) & (0.073) \\
 \hline
 Venue FE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
 Year FE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Observations & 63,733 & 63,733 & 63,733 & 63,733 & 63,733 & 63,733 & 63,733 \\
-Within $R^2$ & 0.014 & 0.018 & 0.018 & 0.014 & 0.018 & 0.075 & 0.077 \\
+Observations & 63,732 & 63,732 & 63,732 & 63,732 & 63,732 & 63,732 & 63,732 \\
+Within $R^2$ & 0.016 & 0.018 & 0.018 & 0.016 & 0.019 & 0.076 & 0.078 \\
 \hline
 \end{tabular}
 
 \vspace{0.5em}
-\parbox{\linewidth}{\footnotesize Standard errors clustered by field (23 clusters) in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$. The sample is the papers of Table~\ref{tab:citations-main} with a journal or conference name (66,410 of 75,986; 5,208 venues). On this sample, the field and year fixed-effects estimates are $0.107$ (FP32) and $0.110$ (VRAM). Observation counts exclude papers that are the only one in their venue.}
+\parbox{\linewidth}{\footnotesize Standard errors clustered by field (23 clusters) in parentheses. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$. The sample is the papers of Table~\ref{tab:citations-main} with a journal or conference name (66,409 of 75,985; 5,208 venues). On this sample, the field and year fixed-effects estimates are $0.121$ (FP32) and $0.114$ (VRAM). Observation counts exclude papers that are the only one in their venue.}
 \end{table}
